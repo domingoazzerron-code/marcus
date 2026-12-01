@@ -68,20 +68,21 @@ $("pc").onclick=()=>$("pl").close();
 $("pl").addEventListener("close",()=>$("yt").removeAttribute("src"));
 $("pl").addEventListener("click",e=>{if(e.target===$("pl"))$("pl").close()});
 
-/* How we work: swipe cards on phones (counter, progress and arrows) */
-(()=>{const ol=$("schList"),nav=$("schNav");if(!ol||!nav)return;
-const li=[...ol.children],n=li.length,prev=$("schPrev"),next=$("schNext"),count=$("schCount"),fill=$("schFill");let cur=-1,tick=0;
-const pos=i=>Math.min(li[i].offsetLeft-li[0].offsetLeft,ol.scrollWidth-ol.clientWidth);
-const update=()=>{tick=0;const x=ol.scrollLeft,max=ol.scrollWidth-ol.clientWidth;let i=0;
- if(max>0&&x>=max-2)i=n-1;else li.forEach((_,k)=>{if(Math.abs(pos(k)-x)<Math.abs(pos(i)-x))i=k});
- if(i===cur)return;cur=i;count.textContent=(i+1)+" / "+n;fill.style.width=(i+1)*100/n+"%";prev.disabled=i===0;next.disabled=i===n-1};
-const go=i=>ol.scrollTo({left:pos(Math.max(0,Math.min(n-1,i))),behavior:reduce?"auto":"smooth"});
-/* the list is keyboard-focusable only while it actually scrolls */
-const fit=()=>{if(ol.scrollWidth>ol.clientWidth+1)ol.tabIndex=0;else ol.removeAttribute("tabindex");cur=-1;update()};
-prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);
-ol.addEventListener("scroll",()=>{if(!tick)tick=requestAnimationFrame(update)},{passive:true});
-ol.addEventListener("keydown",e=>{if(e.target!==ol||(e.key!=="ArrowRight"&&e.key!=="ArrowLeft"))return;e.preventDefault();go(cur+(e.key==="ArrowRight"?1:-1))});
-nav.hidden=false;if(window.ResizeObserver)new ResizeObserver(fit).observe(ol);else addEventListener("resize",fit);fit()})();
+/* How we work: stepper (tabs with auto-play that stops on first interaction) */
+(()=>{const root=$("stp");if(!root)return;
+const tabs=[...root.querySelectorAll('[role="tab"]')],panels=[...root.querySelectorAll(".stp-p")],strip=root.querySelector(".stp-tabs"),n=tabs.length;
+let cur=0,auto=!reduce,vis=false,hov=false;
+const sync=()=>root.classList.toggle("paused",!vis||hov);
+const show=i=>{cur=i;tabs.forEach((t,j)=>{const on=j===i;t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1;t.classList.toggle("on",on);t.classList.toggle("done",auto?j<i:j<=i)});
+ panels.forEach((p,j)=>p.classList.toggle("on",j===i));
+ if(strip.scrollWidth>strip.clientWidth+1){const t=tabs[i];strip.scrollTo({left:t.offsetLeft-(strip.clientWidth-t.offsetWidth)/2,behavior:reduce?"auto":"smooth"})}};
+const stop=()=>{auto=false;root.classList.remove("auto");show(cur)};
+root.classList.add("js");if(auto)root.classList.add("auto");show(0);sync();
+tabs.forEach((t,i)=>t.addEventListener("click",()=>{if(auto)stop();show(i)}));
+strip.addEventListener("keydown",e=>{const k=e.key,m={ArrowRight:cur+1,ArrowLeft:cur-1,Home:0,End:n-1};if(!(k in m))return;e.preventDefault();const i=(m[k]+n)%n;if(auto)stop();show(i);tabs[i].focus()});
+strip.addEventListener("animationend",e=>{if(!auto||e.animationName!=="stpfill")return;if(cur===n-1)stop();else show(cur+1)});
+root.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"){hov=true;sync()}});root.addEventListener("pointerleave",()=>{hov=false;sync()});
+if(window.IntersectionObserver)new IntersectionObserver(es=>{vis=es[0].isIntersecting;sync()},{threshold:.4}).observe(root);else{vis=true;sync()}})();
 
 /* Film hover preview: cycles YouTube's own frames while the pointer is over a card (mouse devices only) */
 (()=>{if(reduce||!matchMedia("(hover:hover) and (pointer:fine)").matches)return;
