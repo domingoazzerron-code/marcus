@@ -56,7 +56,7 @@
 .brief.pd .opt:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--bg))}
 .brief.pd .opt:has(input:focus-visible){outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:2px}
 .pd .grp[aria-invalid="true"] .opt{border-color:var(--accent)}
-.pd .opt input,.pd .agree input{-webkit-appearance:none;appearance:none;flex:none;display:grid;place-content:center;width:1.25rem;height:1.25rem;margin:0;border:1.5px solid color-mix(in srgb,var(--muted) 75%,transparent);border-radius:6px;background:transparent;cursor:pointer;transition:background .25s var(--ease),border-color .25s var(--ease)}
+.pd .opt input,.pd .agree input{-webkit-appearance:none;appearance:none;flex:none;display:grid;place-content:center;width:1.25rem;height:1.25rem;min-height:0;margin:0;border:1.5px solid color-mix(in srgb,var(--muted) 75%,transparent);border-radius:6px;background:transparent;cursor:pointer;transition:background .25s var(--ease),border-color .25s var(--ease)}
 .pd .opt input[type=radio]{border-radius:50%}
 .pd .opt input::after,.pd .agree input::after{content:"";width:.6rem;height:.32rem;border-left:2px solid var(--bg);border-bottom:2px solid var(--bg);rotate:-45deg;translate:0 -1px;scale:0;transition:scale .2s var(--ease)}
 .pd .opt input[type=radio]::after{width:.5rem;height:.5rem;border:0;border-radius:50%;background:var(--bg);rotate:0;translate:none}
@@ -70,8 +70,18 @@
 .pd .nav.one{grid-template-columns:minmax(0,1fr)}
 .pd .nav .btn{min-height:3.25rem;display:flex;align-items:center;justify-content:center;width:100%;font-size:1rem}
 .pd #pmsg{margin:0;min-height:1.2rem;font-size:.9rem;line-height:1.4;color:var(--accent)}
+.pd .step #pmsg{margin-top:-1rem;font-weight:500}
+.pd .step .grp #pmsg{margin:0}
 .pd #pdone h2{font-family:var(--f-display);font-weight:400;font-size:1.7rem;line-height:1.2;letter-spacing:-.02em;margin:0 0 .8rem}
-.pd #pdone .btn{margin-top:1.2rem}
+.pd #pdone .btn{margin-top:1.2rem;width:100%;line-height:1.35;white-space:normal;text-align:center}
+.pd #pdone{text-align:center}
+.pd #pdone ol{text-align:left}
+.pd #pdone p{margin:0 0 1.2rem;color:var(--muted);overflow-wrap:anywhere}
+.pd #pdone p strong{color:var(--ink);font-weight:600}
+.pd .pd-ok{display:grid;place-items:center;width:3.5rem;height:3.5rem;margin:.2rem auto 1rem;border-radius:50%;background:var(--ink)}
+.pd .pd-ok svg{width:1.75rem;height:1.75rem;fill:none;stroke:var(--bg);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pd .two>label{grid-template-rows:auto auto;align-content:space-between}
+.pd #pmsg .mailalt,#bmsg .mailalt{font:inherit;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:0;min-height:0;display:inline}
 @keyframes stepin{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
 .pd .step:not([hidden]){animation:stepin .5s var(--ease)}
 @media(prefers-reduced-motion:reduce){.pd .step:not([hidden]){animation:none}.pd .pbar span,.brief.pd .opt,.pd .opt input,.pd .agree input{transition:none}}
@@ -92,7 +102,7 @@
 <div class="cgrid">
 <div class="chead rv">
 <h1>Project details</h1>
-<p class="lead">Tell us about the couple, the footage and the feel of the film. One form per wedding, about five minutes.</p>
+<p class="lead">Tell us about the couple, the footage and the feel of the film, so we can confirm your price and timing. One form per wedding, about five minutes.</p>
 </div>
 <form class="brief pd rv" id="pd" aria-labelledby="pdt" novalidate style="--d:120ms">
 <h3 class="sr" id="pdt">Project details form</h3>
@@ -101,21 +111,21 @@
 <div class="step" data-s="0">
 <h2>The wedding</h2>
 <div class="two">
-<label>Your name or studio<input type="text" id="pn" autocomplete="organization"></label>
-<label>Your email (the one you used for your brief)<input type="email" id="pe" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required></label>
+<label><span>Your name or studio <small>(optional)</small></span><input type="text" id="pn" autocomplete="organization"></label>
+<label><span>Your email (the one you used for your brief)</span><input type="email" id="pe" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required></label>
 </div>
 <div class="two">
-<label>Couple’s names<input type="text" id="pc" autocapitalize="words" required></label>
-<label>Wedding date<input type="text" id="pwd" placeholder="e.g. 14 June 2027"></label>
+<label><span>Couple’s names <small class="opt-test" hidden>(optional)</small></span><input type="text" id="pc" autocapitalize="words" required></label>
+<label><span>Wedding date <small>(optional)</small></span><input type="text" id="pwd" placeholder="e.g. 14 June 2027"></label>
 </div>
-<fieldset class="grp" id="g-edit"><legend>What should we edit?</legend><div class="opts"><label class="opt"><input type="checkbox" name="edit" value="Teaser"><span>Teaser</span></label><label class="opt"><input type="checkbox" name="edit" value="Highlights film"><span>Highlights film</span></label><label class="opt"><input type="checkbox" name="edit" value="Ceremony film"><span>Ceremony film</span></label><label class="opt"><input type="checkbox" name="edit" value="Speeches film"><span>Speeches film</span></label><label class="opt"><input type="checkbox" name="edit" value="Full-length film"><span>Full-length film</span></label><label class="opt"><input type="checkbox" name="edit" value="Other (tell us below)"><span>Other</span></label></div></fieldset>
-<label>Target lengths <small>(optional)</small><input type="text" id="pl" placeholder="e.g. 1 min teaser, 5 min highlights"></label>
+<fieldset class="grp" id="g-edit"><legend>What should we edit?</legend><div class="opts"><label class="opt wide"><input type="checkbox" name="edit" value="Test edit (30-60 sec)"><span>Test edit (30–60 sec)</span></label><label class="opt"><input type="checkbox" name="edit" value="Teaser"><span>Teaser</span></label><label class="opt"><input type="checkbox" name="edit" value="Highlights film"><span>Highlights film</span></label><label class="opt"><input type="checkbox" name="edit" value="Ceremony film"><span>Ceremony film</span></label><label class="opt"><input type="checkbox" name="edit" value="Speeches film"><span>Speeches film</span></label><label class="opt"><input type="checkbox" name="edit" value="Full-length film"><span>Full-length film</span></label><label class="opt"><input type="checkbox" name="edit" value="Other (tell us below)"><span>Other</span></label></div></fieldset>
+<label><span>Target lengths <small>(optional)</small></span><input type="text" id="ptl" placeholder="e.g. 1 min teaser, 5 min highlights"></label>
 <div class="two">
-<label>Footage link<input type="url" id="pf" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Dropbox, Drive or other"></label>
-<label>Deadline<input type="text" id="pdl" placeholder="e.g. 21 June, or ASAP"></label>
+<label><span>Footage link <small>(optional, can follow)</small></span><input type="url" id="pf" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Dropbox, Drive or other"></label>
+<label><span>Deadline <small class="opt-test" hidden>(optional)</small></span><input type="text" id="pdl" placeholder="e.g. 21 June, or ASAP" required></label>
 </div>
-<label>Must-have moments<textarea id="pm" rows="3" placeholder="First look, speeches, a special guest, a surprise"></textarea></label>
-<label>Names to spell or pronounce<textarea id="pnm" rows="2" placeholder="Couple, parents, venue, anyone named in speeches"></textarea></label>
+<label><span>Must-have moments <small>(optional)</small></span><textarea id="pm" rows="3" placeholder="First look, speeches, a special guest, a surprise"></textarea></label>
+<label><span>Names to spell or pronounce <small>(optional)</small></span><textarea id="pnm" rows="2" placeholder="Couple, parents, venue, anyone named in speeches"></textarea></label>
 </div>
 
 <div class="step" data-s="1" hidden>
@@ -123,28 +133,28 @@
 <fieldset class="grp" id="g-vibe"><legend>What vibe does the couple want?</legend><div class="opts"><label class="opt"><input type="checkbox" name="vibe" value="Fun"><span>Fun</span></label><label class="opt"><input type="checkbox" name="vibe" value="Romantic"><span>Romantic</span></label><label class="opt"><input type="checkbox" name="vibe" value="Serious"><span>Serious</span></label><label class="opt"><input type="checkbox" name="vibe" value="Dramatic"><span>Dramatic</span></label><label class="opt"><input type="checkbox" name="vibe" value="Silly"><span>Silly</span></label><label class="opt"><input type="checkbox" name="vibe" value="A bit of everything"><span>A bit of everything</span></label></div></fieldset>
 <fieldset class="grp" id="g-music"><legend>What kind of music?</legend><div class="opts"><label class="opt wide"><input type="checkbox" name="music" value="You pick a track that matches the day"><span>You pick a track that matches the day</span></label><label class="opt"><input type="checkbox" name="music" value="Folk"><span>Folk</span></label><label class="opt"><input type="checkbox" name="music" value="Country"><span>Country</span></label><label class="opt"><input type="checkbox" name="music" value="Rock"><span>Rock</span></label><label class="opt"><input type="checkbox" name="music" value="Pop"><span>Pop</span></label><label class="opt"><input type="checkbox" name="music" value="Dance"><span>Dance</span></label><label class="opt"><input type="checkbox" name="music" value="Orchestral"><span>Orchestral</span></label><label class="opt"><input type="checkbox" name="music" value="Alternative"><span>Alternative</span></label><label class="opt"><input type="checkbox" name="music" value="Music without words"><span>Music without words</span></label></div></fieldset>
 <fieldset class="grp" id="g-src"><legend>Music source <small>(optional)</small></legend><div class="opts"><label class="opt"><input type="radio" name="msrc" value="I'll use my own music account"><span>I'll use my own music account</span></label><label class="opt"><input type="radio" name="msrc" value="Please provide licensed music"><span>Please provide licensed music</span></label></div></fieldset>
-<fieldset class="grp" id="g-vows"><legend>Vows over the footage?</legend><div class="opts"><label class="opt"><input type="radio" name="vows" value="Yes"><span>Yes</span></label><label class="opt"><input type="radio" name="vows" value="No"><span>No</span></label><label class="opt wide"><input type="radio" name="vows" value="Whatever is best for the edit"><span>Whatever is best for the edit</span></label></div></fieldset>
+<fieldset class="grp" id="g-vows"><legend>Vows over the footage? <small class="opt-test" hidden>(optional)</small></legend><div class="opts"><label class="opt"><input type="radio" name="vows" value="Yes"><span>Yes</span></label><label class="opt"><input type="radio" name="vows" value="No"><span>No</span></label><label class="opt wide"><input type="radio" name="vows" value="Whatever is best for the edit"><span>Whatever is best for the edit</span></label></div></fieldset>
 <p class="note">Mainstream songs by artists like Coldplay, Katy Perry or The Beatles need licenses we don’t hold, so we suggest licensed tracks with a similar feel. Music is the foundation of the edit, and changing the song later means re-editing, which may cost extra.</p>
-<label>Song inspiration <small>(optional)</small><textarea id="ps" rows="3" placeholder="Songs the couple loves, so we can match the style"></textarea></label>
+<label><span>Song inspiration <small>(optional)</small></span><textarea id="ps" rows="3" placeholder="Songs the couple loves, so we can match the style"></textarea></label>
 <label class="agree"><input type="checkbox" id="pok" aria-describedby="pmsg"><span>I understand that changing the music after the edit may cost extra.</span></label>
 </div>
 
 <div class="step" data-s="2" hidden>
 <h2>Final details</h2>
-<label>Audio notes<textarea id="pa" rows="3" placeholder="Which speeches have clean audio, lapel mic problems, wind noise"></textarea></label>
-<label>Reference films <small>(optional)</small><textarea id="pr" rows="2" placeholder="Links to films with a style you like"></textarea></label>
+<label><span>Audio notes <small>(optional)</small></span><textarea id="pa" rows="3" placeholder="Which speeches have clean audio, lapel mic problems, wind noise"></textarea></label>
+<label><span>Reference films <small>(optional)</small></span><textarea id="pr" rows="2" placeholder="Links to films with a style you like"></textarea></label>
 <div class="two">
-<label>Delivery format<select id="px"><option value="">Choose one</option><option>1080p</option><option>4K</option><option>1080p plus vertical for social</option><option>4K plus vertical for social</option><option>Not sure</option></select></label>
-<label>Logo or watermark<input type="text" id="pg" placeholder="Link to your logo, or “none”"></label>
+<label><span>Delivery format <small>(optional)</small></span><select id="px"><option value="">Choose one</option><option>1080p</option><option>4K</option><option>1080p plus vertical for social</option><option>4K plus vertical for social</option><option>Not sure</option></select></label>
+<label><span>Logo or watermark <small>(optional)</small></span><input type="text" id="pg" placeholder="Link to your logo, or “none”"></label>
 </div>
-<label>Anything else we should know<textarea id="po" rows="3"></textarea></label>
+<label><span>Anything else we should know <small>(optional)</small></span><textarea id="po" rows="3"></textarea></label>
 <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
 </div>
 
 <p id="pmsg" role="status"></p>
 <div class="nav one" id="pnav"><button class="btn ghost" type="button" id="pback" hidden>Back</button><button class="btn" type="submit" id="pnext">Next</button></div>
 
-<div class="next" id="pdone" hidden tabindex="-1"><h2>Thank you, your details are in</h2><ol><li>We read your details and reply within a day if anything is unclear.</li><li>We start the edit once your footage is ready to download.</li><li>Your first draft is shared on Frame.io for your comments.</li></ol><button class="btn ghost" type="button" id="pagain">Send details for another wedding</button></div>
+<div class="next" id="pdone" hidden tabindex="-1"><span class="pd-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h2>Thank you, your details are in</h2><p>We’ll reply to <strong id="pmail"></strong>.</p><ol><li>We confirm your price and timing by email within a day.</li><li>Once you agree, we start the edit as soon as your footage is ready to download.</li><li>Your first draft is shared on Frame.io for your comments.</li></ol><button class="btn ghost" type="button" id="pagain">Send details for another wedding</button></div>
 </form>
 </div>
 </section>
@@ -171,7 +181,7 @@
 <button class="btn ghost" type="button" id="pvc">Close</button>
 </div></dialog>
 <script src="js/config.js?v=20261130d"></script>
-<script src="js/site.js?v=20261130d"></script>
+<script src="js/site.js?v=20261201d"></script>
 <script ></script>
 <script src="js/sidebar.js?v=20261130d"></script>
 <div id="page-ready" hidden></div>

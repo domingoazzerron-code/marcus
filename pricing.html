@@ -65,17 +65,17 @@
 <ul class="bp-chips" id="bpChips"></ul>
 <div class="bp-nudge" id="bpNudge" hidden><p id="bpNt"></p><button type="button" id="bpNb" class="bp-nb">Upgrade my pick</button></div>
 <a class="btn bp-go" id="bpGo" href="contact.html" data-ev="CTA Click" data-label="Pricing: Get my exact price">Get my exact price</a>
-<p class="bp-fine">Starting prices. Your exact quote comes after we see your footage. Pay only after you approve. <a href="terms.html">Read the full terms</a>.</p>
+<p class="bp-fine">Starting prices. Your exact quote comes after your project details form. Pay only after you approve. <a href="terms.html">Read the full terms</a>.</p>
 </aside>
 </div>
 <div class="ptrust rv">
 <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg><div><strong>Pay after you approve</strong><span>Only pay once the draft is signed off.</span></div></div>
 <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg><div><strong>2–3 revision rounds</strong><span>Included with every project.</span></div></div>
 <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><div><strong>Style matched to you</strong><span>We adapt to your brand &amp; music.</span></div></div>
-<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><div><strong>Reply within a day</strong><span>Quick price &amp; timeline confirmation.</span></div></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><div><strong>Reply within a day</strong><span>Price &amp; timing after your project details.</span></div></div>
 </div>
-<div class="pnotes rv"><div class="pnote"><h4><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Rush projects</h4><p>Need your film sooner than our usual turnaround? Put your deadline in your brief. We will confirm if we can fit it, and the price, before we start.</p></div><div class="pnote"><h4><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/></svg>Have your own rate?</h4><p>Tell us what you have in mind and we can talk about it. We are happy to meet you at your price.</p></div></div>
-<div class="pcta rv"><p>New to us? <a href="contact.html" data-test data-ev="CTA Click" data-label="Pricing: Request a test edit">Try a 30–60 second test edit</a> first. A small fee applies, confirmed when we reply.</p></div>
+<div class="pnotes rv"><div class="pnote"><h4><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Rush projects</h4><p>Need your film sooner than our usual turnaround? Add your deadline to your project details form. We will confirm if we can fit it, and the price, before we start.</p></div><div class="pnote"><h4><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/></svg>Have your own rate?</h4><p>Tell us what you have in mind and we can talk about it. We are happy to meet you at your price.</p></div></div>
+<div class="pcta rv"><p>New to us? <a href="contact.html" data-test data-ev="CTA Click" data-label="Pricing: Request a test edit">Try a 30–60 second test edit</a> first. A small fee applies, confirmed before we start.</p></div>
 </div></section>
 </main>
 <div class="wrap"><footer class="foot">
@@ -99,7 +99,7 @@
 <button class="btn ghost" type="button" id="pvc">Close</button>
 </div></dialog>
 <script src="js/config.js?v=20261130d"></script>
-<script src="js/site.js?v=20261130d"></script>
+<script src="js/site.js?v=20261201d"></script>
 <script>
 (()=>{const root=document.getElementById("bp");if(!root)return;
 const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -139,7 +139,7 @@ function render(){
 ins.forEach(i=>i.addEventListener("change",render));
 pres.forEach(b=>b.addEventListener("click",()=>apply(b.dataset.set)));
 $("bpNb").addEventListener("click",()=>apply($("bpNudge").dataset.set));
-$("bpGo").addEventListener("click",()=>{try{const v=$("bpGo").dataset.pick;if(v)sessionStorage.setItem("mws_pick",v);else sessionStorage.removeItem("mws_pick")}catch(e){}});
+$("bpGo").addEventListener("click",()=>{try{const o=JSON.parse(localStorage.getItem("briefDraft")||"{}")||{},v=$("bpGo").dataset.pick;if(v)o.pick=v;else delete o.pick;localStorage.setItem("briefDraft",JSON.stringify(o))}catch(e){}});
 apply("h");
 })();
 </script>
