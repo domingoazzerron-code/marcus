@@ -151,7 +151,11 @@
     function aim() {
       if (!target) { /* greeting spot */
         var h = D.getElementById("hero").getBoundingClientRect(), wide = innerWidth >= 900;
-        point(wide ? h.left + h.width * .64 : innerWidth * .38, wide ? h.top + h.height * .34 : Math.min(h.top + 100, innerHeight * .4));
+        if (wide) { point(h.left + h.width * .64, h.top + h.height * .34); return; }
+        /* phones: keep the greeting above the small line over the headline, so it covers no text */
+        var y = Math.min(h.top + 100, innerHeight * .4), eb = D.querySelector("#hero .eyebrow");
+        if (eb) y = Math.min(y, eb.getBoundingClientRect().top - bubble.offsetHeight - 24 - 14);   /* 24 = gap from pointer to bubble */
+        point(innerWidth * .38, Math.max(y, 8));
         return;
       }
       var r = target.getBoundingClientRect();
