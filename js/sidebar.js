@@ -79,7 +79,7 @@ aside.innerHTML=
  '</div>'+
  '<div class="sb-ft">'+
   '<button class="sb-btn sb-theme" id="sbTheme" type="button" aria-label="Switch to dark mode" data-tip="Toggle theme" data-tip-always>'+svg("moon","moon")+svg("sun","sun")+'</button>'+
-  '<button class="sb-btn sb-snd" id="sbSnd" type="button" aria-pressed="true" aria-label="Turn tap sounds off" data-tip="Tap sounds" data-tip-always>'+svg("on","on")+svg("off","off")+'</button>'+
+  '<button class="sb-btn sb-snd" id="sbSnd" type="button" aria-pressed="true" aria-label="Turn sounds off" data-tip="Sounds" data-tip-always>'+svg("on","on")+svg("off","off")+'</button>'+
  '</div>';
 D.body.insertBefore(aside,D.body.firstChild);
 
@@ -124,7 +124,7 @@ var syncTheme=function(){var b=D.getElementById("sbTheme"),d=R.getAttribute("dat
 new MutationObserver(syncTheme).observe(R,{attributes:true,attributeFilter:["data-theme"]});syncTheme();
 var syncSnd=function(){var b=D.getElementById("sbSnd"),o=D.getElementById("snd"),v;
  if(o)v=o.getAttribute("aria-pressed")!=="false";else{try{v=localStorage.getItem("sound")!=="off"}catch(e){v=true}}
- b.setAttribute("aria-pressed",v);b.setAttribute("aria-label",v?"Turn tap sounds off":"Turn tap sounds on")};
+ b.setAttribute("aria-pressed",v);b.setAttribute("aria-label",v?"Turn sounds off":"Turn sounds on")};
 var watchSnd=function(){var o=D.getElementById("snd");if(o)new MutationObserver(syncSnd).observe(o,{attributes:true,attributeFilter:["aria-pressed"]});syncSnd()};
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",watchSnd);else watchSnd();
 

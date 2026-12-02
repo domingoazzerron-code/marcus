@@ -160,14 +160,9 @@ els.forEach(el=>io.observe(el))})();
 
 
 /* Price carousel: arrows and dots drive the native scroll-snap row */;
-/* ===== Tap sound: a soft click on every tap (synthesised, no audio file) ===== */
-(()=>{let ctx=null;
-const play=hi=>{try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=ctx||new AC();if(ctx.state==="suspended")ctx.resume();
- const t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain(),f=hi?880:560;
- o.type="sine";o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.62,t+.07);
- g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.09,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+.1);
- o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.11)}catch(e){}};
-/* click fires for taps and key presses, not for scroll gestures */
+/* ===== Sounds button (tap sound and other cues are in fx.js) ===== */
+(()=>{
+/* the sounds themselves are made in fx.js; this block is the Sounds on/off button */
 let on=true;try{on=localStorage.getItem("sound")!=="off"}catch(e){}
 /* Sound on/off button, placed beside the dark-mode toggle on every page */
 const th=document.getElementById("theme"),nv=document.getElementById("nav");
@@ -175,12 +170,12 @@ if(th){const ic='<svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d=
  const mk=(cls,html)=>{const x=document.createElement("button");x.type="button";x.className=cls;x.innerHTML=html;return x};
  /* Wide screens: round button beside the dark-mode toggle. Phones and tablets: a row inside the menu. */
  const b=mk("theme snd",ic);b.id="snd";
- const r=nv?mk("snd-row",ic+'<span>Tap sounds</span><em class="st"></em>'):null;if(r)r.id="sndrow";
- const set=v=>{on=v;b.setAttribute("aria-pressed",v);b.setAttribute("aria-label",v?"Turn tap sounds off":"Turn tap sounds on");if(r){r.setAttribute("aria-pressed",v);r.querySelector(".st").textContent=v?"On":"Off"}try{localStorage.setItem("sound",v?"on":"off")}catch(e){}};
+ const r=nv?mk("snd-row",ic+'<span>Sounds</span><em class="st"></em>'):null;if(r)r.id="sndrow";
+ const set=v=>{on=v;b.setAttribute("aria-pressed",v);b.setAttribute("aria-label",v?"Turn sounds off":"Turn sounds on");if(r){r.setAttribute("aria-pressed",v);r.querySelector(".st").textContent=v?"On":"Off"}try{localStorage.setItem("sound",v?"on":"off")}catch(e){}};
  set(on);th.parentNode.insertBefore(b,th);
  if(r){const pf=$("prefs");if(pf)pf.appendChild(r);else nv.insertBefore(r,nv.querySelector("a:last-child")||null)}
- [b,r].forEach(x=>x&&x.addEventListener("click",()=>set(!on)))}
-document.addEventListener("click",e=>{if(on)play(!!e.target.closest("a,button,summary,select,label,input,[role=button]"))},{passive:true})})();
+ [b,r].forEach(x=>x&&x.addEventListener("click",()=>{set(!on);if(on&&window.SFX)SFX.play("toggleOn")}))}
+})();
 /* Pause the hero button glow while the hero is off-screen */
 (()=>{const s=document.getElementById("hero");if(!s||!("IntersectionObserver" in window))return;
 new IntersectionObserver(e=>document.documentElement.classList.toggle("stage-off",!e[0].isIntersecting)).observe(s)})();

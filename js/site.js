@@ -5,6 +5,8 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 /* ===== Analytics (Umami) + click tracking ===== */
 if(CFG.umamiId){const sc=document.createElement("script");sc.defer=true;sc.src="https://cloud.umami.is/script.js";sc.setAttribute("data-website-id",CFG.umamiId);document.head.appendChild(sc)}
 const track=(n,p)=>{try{if(window.umami)window.umami.track(n,p)}catch(e){}};
+/* Sound cues (made in fx.js): success, error, notify, toggleOn, toggleOff */
+const sfx=(n,a)=>{try{if(window.SFX)SFX.play(n,a)}catch(e){}};
 document.addEventListener("click",e=>{const a=e.target.closest("[data-ev]");if(a)track(a.dataset.ev,a.dataset.label?{label:a.dataset.label}:undefined)});
 /* Free test edit: any [data-test] link notes the request in the brief form */
 document.addEventListener("click",e=>{if(!e.target.closest("[data-test]"))return;try{const o=JSON.parse(localStorage.getItem("briefDraft")||"{}")||{};o.brq="Test edit (30-60 sec)";localStorage.setItem("briefDraft",JSON.stringify(o))}catch(x){}track("Free Test Edit Request")},true);
@@ -56,14 +58,9 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
 els.forEach(el=>io.observe(el))})();
 
 
-/* ===== Tap sound: a soft click on every tap (synthesised, no audio file) ===== */
-(()=>{let ctx=null;
-const play=hi=>{try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=ctx||new AC();if(ctx.state==="suspended")ctx.resume();
- const t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain(),f=hi?880:560;
- o.type="sine";o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.62,t+.07);
- g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.09,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+.1);
- o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.11)}catch(e){}};
-/* click fires for taps and key presses, not for scroll gestures */
+/* ===== Sounds button (tap sound and other cues are in fx.js) ===== */
+(()=>{
+/* the sounds themselves are made in fx.js; this block is the Sounds on/off button */
 let on=true;try{on=localStorage.getItem("sound")!=="off"}catch(e){}
 /* Sound on/off button, placed beside the dark-mode toggle on every page */
 const th=document.getElementById("theme"),nv=document.getElementById("nav");
@@ -71,12 +68,12 @@ if(th){const ic='<svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d=
  const mk=(cls,html)=>{const x=document.createElement("button");x.type="button";x.className=cls;x.innerHTML=html;return x};
  /* Wide screens: round button beside the dark-mode toggle. Phones and tablets: a row inside the menu. */
  const b=mk("theme snd",ic);b.id="snd";
- const r=nv?mk("snd-row",ic+'<span>Tap sounds</span><em class="st"></em>'):null;if(r)r.id="sndrow";
- const set=v=>{on=v;b.setAttribute("aria-pressed",v);b.setAttribute("aria-label",v?"Turn tap sounds off":"Turn tap sounds on");if(r){r.setAttribute("aria-pressed",v);r.querySelector(".st").textContent=v?"On":"Off"}try{localStorage.setItem("sound",v?"on":"off")}catch(e){}};
+ const r=nv?mk("snd-row",ic+'<span>Sounds</span><em class="st"></em>'):null;if(r)r.id="sndrow";
+ const set=v=>{on=v;b.setAttribute("aria-pressed",v);b.setAttribute("aria-label",v?"Turn sounds off":"Turn sounds on");if(r){r.setAttribute("aria-pressed",v);r.querySelector(".st").textContent=v?"On":"Off"}try{localStorage.setItem("sound",v?"on":"off")}catch(e){}};
  set(on);th.parentNode.insertBefore(b,th);
  if(r){const pf=$("prefs");if(pf)pf.appendChild(r);else nv.insertBefore(r,nv.querySelector("a:last-child")||null)}
- [b,r].forEach(x=>x&&x.addEventListener("click",()=>set(!on)))}
-document.addEventListener("click",e=>{if(on)play(!!e.target.closest("a,button,summary,select,label,input,[role=button]"))},{passive:true})})();
+ [b,r].forEach(x=>x&&x.addEventListener("click",()=>{set(!on);if(on&&window.SFX)SFX.play("toggleOn")}))}
+})();
 
 /* ===== Pricing page: peek cards ===== */
 (()=>{
@@ -112,7 +109,7 @@ const goodEmail=el=>el.checkValidity()&&/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(el
 const postForm=async data=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);
  try{const r=await fetch(CFG.formEndpoint,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data),signal:c.signal});if(!r.ok)throw new Error(r.status)}finally{clearTimeout(t)}};
 /* If sending fails, nothing is lost: the visitor can try again or choose to email instead */
-const sendFailed=(box,href,to)=>{const a=document.createElement("a");a.href=href;a.className="linkbtn mailalt";a.textContent="email it to us instead";
+const sendFailed=(box,href,to)=>{sfx("error");const a=document.createElement("a");a.href=href;a.className="linkbtn mailalt";a.textContent="email it to us instead";
  box.textContent="That didn’t send. Your answers are still here: check your connection and try again, or ";box.append(a," ("+to+").");box.scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"})};
 /* Enter or the phone keyboard's "next" key moves to the next field instead of sending a half-finished form */
 const enterMovesOn=f=>f.addEventListener("keydown",e=>{if(e.key!=="Enter"||e.isComposing||!e.target.matches("input[type=text],input[type=email],input[type=url]"))return;
@@ -159,7 +156,7 @@ const pop=$("bdone");
 const thanks=(who,mail)=>{if(!pop||!pop.showModal)return;$("bdt").textContent="Thank you, "+who+"!";$("bde").textContent=mail;pop.showModal();pop.scrollTop=0};
 if(pop){$("bdx").onclick=()=>pop.close();pop.addEventListener("click",e=>{if(e.target===pop)pop.close()});pop.addEventListener("close",()=>btn.focus({preventScroll:true}))}
 const ok=()=>{["bn","bln","be","bt2"].forEach(i=>$(i).removeAttribute("aria-invalid"));home();
- const bad=(el,t)=>{(el.closest("label")||el).after(msg);msg.classList.add("at");msg.textContent=t;el.setAttribute("aria-invalid","true");el.focus({preventScroll:true});msg.scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"});return false};
+ const bad=(el,t)=>{sfx("error");(el.closest("label")||el).after(msg);msg.classList.add("at");msg.textContent=t;el.setAttribute("aria-invalid","true");el.focus({preventScroll:true});msg.scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"});return false};
  if(!$("bn").value.trim())return bad($("bn"),"Please add your first name.");
  if(!$("bln").value.trim())return bad($("bln"),"Please add your last name.");
  const m=$("be");if(!goodEmail(m))return bad(m,"Please add a valid email so we can reply.");
@@ -178,7 +175,7 @@ f.addEventListener("submit",async e=>{e.preventDefault();if(!ok())return;
  let sent=false;
  try{await postForm(payload());
   sent=true;const who=$("bn").value.trim(),mail=$("be").value.trim();
-  home();msg.textContent="Thank you! Your brief is in.";track("Brief Submit",{method:"form"});f.reset();try{localStorage.removeItem(KEY)}catch(e){}thanks(who,mail)}
+  home();msg.textContent="Thank you! Your brief is in.";sfx("success");track("Brief Submit",{method:"form"});f.reset();try{localStorage.removeItem(KEY)}catch(e){}thanks(who,mail)}
  catch(err){if(sent)return;track("Brief Error");sendFailed(msg,mailto(),TO)}
  finally{btn.disabled=false;btn.textContent=SEND}})})();
 
@@ -200,7 +197,7 @@ const excl=(name,val)=>{const all=[...f.querySelectorAll('input[name="'+name+'"]
 excl("vibe","A bit of everything");excl("music","You pick a track that matches the day");
 const clear=()=>{f.querySelectorAll("[aria-invalid]").forEach(e=>e.removeAttribute("aria-invalid"));home()};
 f.addEventListener("input",clear);f.addEventListener("change",()=>{clear();mode()});enterMovesOn(f);
-const bad=(el,t)=>{const group=el.matches("fieldset"),box=group?el:el.closest("label"),row=box.parentElement;
+const bad=(el,t)=>{sfx("error");const group=el.matches("fieldset"),box=group?el:el.closest("label"),row=box.parentElement;
  if(group)el.querySelector("legend").after(msg);else(row.classList.contains("two")&&matchMedia("(min-width:34rem)").matches?row:box).after(msg);
  msg.textContent=t;el.setAttribute("aria-invalid","true");(group?el.querySelector("input"):el).focus({preventScroll:true});
  msg.scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"});return false};
@@ -253,7 +250,7 @@ f.addEventListener("submit",async e=>{e.preventDefault();if(busy||!valid(cur))re
  if(f.elements._gotcha&&f.elements._gotcha.value){finish();return}
  if(!CFG.formEndpoint){track("Details Submit",{method:"email"});msg.textContent="Opening your email app. If nothing opens, email us at "+TO+".";location.href=mailto();return}
  busy=true;nxt.disabled=back.disabled=true;nxt.textContent="Sending…";let sent=false;
- try{await postForm(payload());sent=true;track("Details Submit",{method:"form"});finish()}
+ try{await postForm(payload());sent=true;track("Details Submit",{method:"form"});sfx("success");finish()}
  catch(err){if(sent)return;track("Details Error");sendFailed(msg,mailto(),TO)}
  finally{busy=false;nxt.disabled=back.disabled=false;nxt.textContent=SEND}});
 /* come back to the step the visitor was on, as long as the earlier ones are complete */
