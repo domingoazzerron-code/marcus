@@ -40,3 +40,10 @@ img.sk-in,.cb-logo.sk-in{animation:skIn .5s ease both}
  .sk-hero i:last-child{animation-delay:.35s}
 }
 @keyframes skSweepTs{to{background-position:-200% 0,center}}
+
+/* touch: bigger invisible hit areas for tiny controls and inline links (looks unchanged) */
+@media(pointer:coarse){
+.dots2 button::before{inset:-18px -10px}
+a[data-test],.faq-cta,.stp-r dd a,.abx-cta p a{position:relative}
+a[data-test]::after,.faq-cta::after,.stp-r dd a::after,.abx-cta p a::after{content:"";position:absolute;inset:-12px -6px}
+}
