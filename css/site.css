@@ -47,3 +47,21 @@ img.sk-in,.cb-logo.sk-in{animation:skIn .5s ease both}
 a[data-test],.faq-cta,.stp-r dd a,.abx-cta p a{position:relative}
 a[data-test]::after,.faq-cta::after,.stp-r dd a::after,.abx-cta p a::after{content:"";position:absolute;inset:-12px -6px}
 }
+
+/* hover polish: only on devices with a real pointer, and only when motion is allowed.
+   Buttons, cards, films and pricing already had hover states, so this fills the gaps. */
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+.kw-feature{transition:opacity .9s var(--ease),translate .9s var(--ease),transform .5s var(--ease),border-color .4s var(--ease),box-shadow .5s var(--ease)}
+.kw-feature:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 22px 38px -24px rgba(var(--shadow-rgb,17,17,17),.45)}
+.abx-tags li{transition:transform .35s var(--ease),border-color .35s var(--ease),background .35s var(--ease)}
+.abx-tags li:hover{transform:translateY(-2px);border-color:var(--accent);background:var(--card)}
+.abx-stats dd{transition:color .35s var(--ease)}
+.abx-stats>div:hover dd{color:var(--accent)}
+.abx-btn:not(:disabled):not(.abx-next):hover{border-color:var(--accent)}
+.stp-tabs button{transition:color .3s var(--ease)}
+.stp-tabs button:not([aria-selected="true"]):hover{color:var(--ink)}
+.faq-dot{transition:transform .35s var(--ease)}
+.faq summary:hover .faq-dot{transform:scale(1.35)}
+.f-links a{transition:color .25s var(--ease),transform .3s var(--ease)}
+.f-links a:hover{transform:translateX(3px)}
+}
