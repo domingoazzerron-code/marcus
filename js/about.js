@@ -53,7 +53,7 @@
   var team = sec.querySelector(".abx-team");
   if (team && team.children.length > 1) {
     var cards = [].slice.call(team.children), n = cards.length;
-    var cur = Math.min(1, n - 1), pos = cur, raf = 0, dragging = false;
+    var cur = 0, pos = cur, raf = 0, dragging = false;
     team.classList.add("abx-flow");
     team.tabIndex = 0;
     team.setAttribute("aria-roledescription", "carousel");
