@@ -191,6 +191,9 @@ dlg.innerHTML=
  '<p class="sb-sr-empty" id="sbEmpty" hidden>No match. Try \u201cpricing\u201d, \u201cfaq\u201d or \u201cworkflow\u201d.</p>';
 D.body.appendChild(dlg);
 var q=D.getElementById("sbQ"),list=D.getElementById("sbList"),empty=D.getElementById("sbEmpty"),shown=[],sel=0;
+/* voice.js loads after this file, so the mic is added the first time search opens */
+var micS=null,micTried=false;
+dlg.addEventListener("close",function(){if(micS)micS.abort()});
 
 var score=function(it,toks){
  var lab=it.l.toLowerCase(),hay=(it.l+" "+it.d+" "+it.w+" "+it.type).toLowerCase(),s=0;
@@ -209,7 +212,7 @@ var pick=function(i){
  if(!shown.length)return;sel=(i+shown.length)%shown.length;
  [].forEach.call(list.children,function(li,n){li.setAttribute("aria-selected",n===sel)});
  var li=list.children[sel];q.setAttribute("aria-activedescendant",li.id);li.scrollIntoView({block:"nearest"})};
-var openS=function(){if(dlg.open)return;closeDrawer(false);q.value="";render();dlg.showModal();q.focus();hideTip()};
+var openS=function(){if(dlg.open)return;closeDrawer(false);q.value="";render();if(!micTried&&window.MicInput){micTried=true;micS=window.MicInput.attach(q,{before:dlg.querySelector("kbd")})}dlg.showModal();q.focus();hideTip()};
 var closeS=function(){if(dlg.open)dlg.close()};
 D.getElementById("sbOpen").addEventListener("click",openS);
 q.addEventListener("input",render);

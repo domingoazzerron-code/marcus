@@ -1,0 +1,14 @@
+/* Tap-to-speak microphone button (see js/voice.js). Colours come from the box it sits in. */
+.mic{flex:none;display:inline-grid;place-items:center;width:40px;height:40px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:var(--mic-c,var(--muted));cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .2s,background-color .2s}
+.mic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mic:hover,.mic:focus-visible{color:var(--mic-h,var(--ink))}
+.mic:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.mic.on{background:var(--mic-h,var(--ink));color:var(--mic-on,var(--bg));animation:micPulse 1.5s ease-out infinite}
+@keyframes micPulse{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--mic-h,var(--ink)) 38%,transparent)}to{box-shadow:0 0 0 14px transparent}}
+.mic-lang{flex:none;margin:0 -2px 0 0;padding:.28rem .5rem;border:1px solid color-mix(in srgb,var(--mic-c,var(--muted)) 55%,transparent);border-radius:999px;background:transparent;color:var(--mic-c,var(--muted));font:600 .6875rem/1 var(--f-body,system-ui,sans-serif);letter-spacing:.06em;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .2s,border-color .2s}
+.mic-lang:hover,.mic-lang:focus-visible{color:var(--mic-h,var(--ink));border-color:currentColor}
+.mic-lang:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.mic-live{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ai-panel .mic,.ai-panel .mic-lang{--mic-c:var(--ai-dim);--mic-h:var(--ai-fg);--mic-on:var(--ai-on)}
+.sb-sr-in .mic{width:36px;height:36px;margin:-4px 0}
+@media(prefers-reduced-motion:reduce){.mic.on{animation:none}}

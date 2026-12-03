@@ -20,6 +20,7 @@ var form=el("form","ai-form");form.setAttribute("autocomplete","off");
 var inp=el("input","ai-in");inp.type="text";inp.maxLength=MAX;inp.placeholder="pricing, turnaround…";inp.setAttribute("aria-label","Your question");
 var go=el("button","ai-go","send ↵");go.type="submit";
 form.appendChild(inp);form.appendChild(go);
+var mic=window.MicInput?window.MicInput.attach(inp,{before:go}):null;
 var note=el("p","ai-note","AI assistant. Answers come from this website and can be wrong. For an exact price or deadline, send your brief.");
 panel.appendChild(head);panel.appendChild(log);panel.appendChild(form);panel.appendChild(note);
 var hist=[],busy=false,last=0,asked=0,started=false;
@@ -49,12 +50,12 @@ var send=function(q){q=String(q||"").trim().slice(0,MAX);if(!q||busy)return;
  .then(function(){clearTimeout(to);busy=false;go.disabled=false;inp.focus()})};
 var open=function(){if(!panel.hidden&&!closing)return;if(!closing)from=D.activeElement;closing=0;panel.classList.remove("ai-out");panel.hidden=false;start();D.documentElement.classList.add("ai-open");setTimeout(function(){inp.focus()},30);track("AI Chat Open")};
 var rm=matchMedia("(prefers-reduced-motion:reduce)"),closing=0;
-var close=function(){if(panel.hidden||closing)return;
+var close=function(){if(panel.hidden||closing)return;if(mic)mic.abort();
  var done=function(){closing=0;panel.classList.remove("ai-out");panel.hidden=true;D.documentElement.classList.remove("ai-open");if(from&&from.offsetParent&&from.focus)from.focus()};
  if(rm.matches){done();return}
  closing=1;panel.classList.add("ai-out");setTimeout(done,220)};
 cl.onclick=close;
-form.addEventListener("submit",function(e){e.preventDefault();send(inp.value)});
+form.addEventListener("submit",function(e){e.preventDefault();if(mic)mic.abort();send(inp.value)});
 D.addEventListener("keydown",function(e){if(panel.hidden)return;
  if(e.key==="Escape"){close();return}
  if(e.key==="Tab"){var f=panel.querySelectorAll("a[href],button:not([disabled]),input:not([disabled])");if(!f.length)return;var a=f[0],z=f[f.length-1];
