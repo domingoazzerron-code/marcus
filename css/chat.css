@@ -1,9 +1,12 @@
-/* Studio assistant. The button keeps the site colours; the open chat is a full-screen dimmed layer with pixel type and no bubbles. */
+/* Studio assistant. The button keeps the site colours; the open chat is a full-screen dimmed layer with the site font and no bubbles. */
 .ai-fab{position:fixed;right:1.25rem;bottom:calc(9.75rem + env(safe-area-inset-bottom,0px));z-index:21;display:flex;align-items:center;gap:.45rem;height:46px;padding:0 1rem 0 .85rem;border:1px solid var(--line,#DADAD6);border-radius:999px;background:var(--bg,#F5F5F3);color:var(--ink,#111);font:600 .875rem/1 var(--f-body,inherit);cursor:pointer;box-shadow:0 10px 24px -10px rgba(17,17,17,.4);transition:transform .3s var(--ease,ease),border-color .3s}
 .ai-fab:hover,.ai-fab:focus-visible{transform:translateY(-2px);border-color:var(--ink,#111)}
 .ai-fab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* Sidebar entry sits right under Search; the floating button is only for screens without the sidebar */
+.sb-i.sb-ask{margin-top:8px}
+@media(min-width:1024px){html.ai-sb .ai-fab{display:none}}
 /* Open chat: dimmed full-screen layer, always dark so it reads the same in light and dark mode */
-.ai-panel{--ai-fg:#F5F5F3;--ai-dim:rgba(245,245,243,.5);--ai-faint:rgba(245,245,243,.32);position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;box-sizing:border-box;padding:max(.75rem,env(safe-area-inset-top,0px)) max(1.25rem,env(safe-area-inset-right,0px)) max(1rem,env(safe-area-inset-bottom,0px)) max(1.25rem,env(safe-area-inset-left,0px));background:rgba(10,10,10,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ai-fg);font-family:"Pixelify Sans",ui-monospace,Menlo,Consolas,monospace;animation:aiIn .35s ease both}
+.ai-panel{--ai-fg:#F5F5F3;--ai-dim:rgba(245,245,243,.5);--ai-faint:rgba(245,245,243,.32);position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;box-sizing:border-box;padding:max(.75rem,env(safe-area-inset-top,0px)) max(1.25rem,env(safe-area-inset-right,0px)) max(1rem,env(safe-area-inset-bottom,0px)) max(1.25rem,env(safe-area-inset-left,0px));background:rgba(10,10,10,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ai-fg);font-family:var(--f-body,system-ui,sans-serif);animation:aiIn .35s ease both}
 .ai-panel[hidden],.ai-fab[hidden]{display:none}
 .ai-panel>*{width:100%;max-width:56rem;margin-left:auto;margin-right:auto}
 @keyframes aiIn{from{opacity:0}}
@@ -19,7 +22,7 @@ html.ai-open .wa-fab,html.ai-open .tk-fab,html.ai-open .top{display:none!importa
 .ai-log>:first-child{margin-top:auto}
 .ai-fresh .ai-log{justify-content:center}
 .ai-fresh .ai-log>:first-child{margin-top:0}
-.ai-prompt{margin:0;font-family:inherit;font-weight:400;font-size:clamp(2rem,1.1rem + 4.6vw,4rem);line-height:1.1;letter-spacing:0;text-wrap:balance;animation:aiFade .6s ease both}
+.ai-prompt{margin:0;font-family:inherit;font-weight:300;font-size:clamp(2rem,1.1rem + 4.6vw,4rem);line-height:1.1;letter-spacing:-.03em;text-wrap:balance;animation:aiFade .6s ease both}
 .ai-m{max-width:100%;padding:0;border-radius:0;background:none;font-size:clamp(1.15rem,1.02rem + .7vw,1.5rem);line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;animation:aiFade .45s ease both}
 .ai-bot{align-self:flex-start;color:var(--ai-fg);background:none}
 .ai-user{align-self:flex-start;color:var(--ai-dim);background:none;font-size:clamp(1rem,.95rem + .4vw,1.2rem)}
