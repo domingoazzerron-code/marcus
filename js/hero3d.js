@@ -46,10 +46,23 @@
         dprCap = small ? 1.75 : 2, acc = 0, frames = 0;
 
     /* ---- ring, spark and studio-light colors (black and white) ---- */
-    var COLORS = { "ring-a": "#c9c9c9", "ring-b": "#ececec", spark: "#ffffff",
+    var DARK = { "ring-a": "#c9c9c9", "ring-b": "#ececec", spark: "#ffffff",
       "env-1": "#0a0a0a", "env-2": "#2b2b2b", "env-3": "#8c8c8c", "env-4": "#f2f2f2",
       "box-1": "#f5f5f5", "box-2": "#dcdcdc", "box-3": "#ffffff", "box-4": "#e8e8e8" },
-        sparkRGB = "235,235,235", envRT = null;
+        LIGHT = { "ring-a": "#3a3a37", "ring-b": "#6b6b67", spark: "#555555",
+      "env-1": "#0a0a0a", "env-2": "#2b2b2b", "env-3": "#8c8c8c", "env-4": "#f2f2f2",
+      "box-1": "#f5f5f5", "box-2": "#dcdcdc", "box-3": "#ffffff", "box-4": "#e8e8e8" },
+        COLORS = DARK, sparkRGB = "235,235,235", envRT = null;
+    function isLight() {
+      var t = root.getAttribute("data-theme");
+      return t ? t !== "dark" : !matchMedia("(prefers-color-scheme:dark)").matches;
+    }
+    function setPalette() {
+      var l = isLight();
+      COLORS = l ? LIGHT : DARK;
+      sparkRGB = l ? "85,85,85" : "235,235,235";
+    }
+    setPalette();
     function pick(name) { return COLORS[name]; }
     function metal(name) { return new THREE.Color(pick(name)); }
     function sparkMap() {
@@ -63,6 +76,9 @@
     function recolor() {
       if (!scene) return;
       try {
+        setPalette();
+        sparks.material.blending = isLight() ? THREE.NormalBlending : THREE.AdditiveBlending;
+        sparks.material.needsUpdate = true;
         gold.color.copy(metal("ring-a")); champ.color.copy(metal("ring-b"));
         sparks.material.color.set(pick("spark"));
         if (sparks.material.map) sparks.material.map.dispose();
@@ -77,6 +93,8 @@
     function cl(v) { return Math.max(0, Math.min(1, v)); }
 
     try { init(); } catch (e) { console.warn("3D disabled:", e); fallback(); return; }
+    /* rings follow the light/dark theme switch */
+    new MutationObserver(function () { recolor(); }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
 
     function buildEnv() {
       /* a tiny "studio" (gradient dome + soft boxes) that the metal reflects */
@@ -137,7 +155,7 @@
       for (var i = 0; i < spN; i++) { sp[i * 3] = (Math.random() - .5) * 18; sp[i * 3 + 1] = (Math.random() - .5) * 11.6; sp[i * 3 + 2] = -5 + Math.random() * 7; }
       var g = new THREE.BufferGeometry();
       g.setAttribute("position", new THREE.BufferAttribute(sp, 3));
-      sparks = new THREE.Points(g, new THREE.PointsMaterial({ size: .14, map: sparkMap(), transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, color: new THREE.Color(pick("spark")) }));
+      sparks = new THREE.Points(g, new THREE.PointsMaterial({ size: .14, map: sparkMap(), transparent: true, opacity: 0, depthWrite: false, blending: isLight() ? THREE.NormalBlending : THREE.AdditiveBlending, color: new THREE.Color(pick("spark")) }));
       scene.add(sparks);
 
       layout(); update(0, 0); R.render(scene, cam);   /* warm up shaders before the clock starts */
