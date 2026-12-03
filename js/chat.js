@@ -8,7 +8,6 @@ var pv=D.getElementById("pv-ai");if(pv)pv.hidden=false;
 var wa=CFG.whatsapp?"https://wa.me/"+String(CFG.whatsapp).replace(/\D/g,""):"";
 var MAIL="marcusweddingstudio@gmail.com";
 var ok=/^(contact|pricing|terms|privacy|portfolio|how-to-prep-wedding-footage-for-an-editor)\.html$/;
-var fontOn=false,loadFont=function(){if(fontOn)return;fontOn=true;var l=D.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500&display=swap";D.head.appendChild(l)};
 var el=function(t,c,x){var n=D.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
 var ic='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5h16v10H12l-4.5 4v-4H4z"/><path d="M8.5 10.5h7"/></svg>';
 var fab=el("button","ai-fab no-pop");fab.type="button";fab.setAttribute("aria-label","Ask the studio assistant");fab.setAttribute("aria-haspopup","dialog");fab.innerHTML=ic+'<span>Ask</span>';
@@ -48,11 +47,14 @@ var send=function(q){q=String(q||"").trim().slice(0,MAX);if(!q||busy)return;
   bubble("bot",j.reply);hist.push({role:"assistant",content:j.reply});addLinks(j.links);track("AI Chat Answer")})
  .catch(function(){wait.remove();fallback()})
  .then(function(){clearTimeout(to);busy=false;go.disabled=false;inp.focus()})};
-var open=function(){loadFont();panel.hidden=false;fab.hidden=true;start();D.documentElement.classList.add("ai-open");setTimeout(function(){inp.focus()},30);track("AI Chat Open")};
-var close=function(){panel.hidden=true;fab.hidden=false;D.documentElement.classList.remove("ai-open");fab.focus()};
-fab.addEventListener("pointerenter",loadFont);fab.addEventListener("focus",loadFont);fab.onclick=open;cl.onclick=close;
+var open=function(){panel.hidden=false;fab.hidden=true;start();D.documentElement.classList.add("ai-open");setTimeout(function(){inp.focus()},30);track("AI Chat Open")};
+var sbAsk=null;
+var close=function(){panel.hidden=true;fab.hidden=false;D.documentElement.classList.remove("ai-open");(sbAsk&&sbAsk.offsetParent?sbAsk:fab).focus()};
+fab.onclick=open;cl.onclick=close;
 form.addEventListener("submit",function(e){e.preventDefault();send(inp.value)});
 D.addEventListener("keydown",function(e){if(e.key==="Escape"&&!panel.hidden)close()});
-var mount=function(){D.body.appendChild(fab);D.body.appendChild(panel)};
+var mount=function(){D.body.appendChild(fab);D.body.appendChild(panel);
+ var so=D.getElementById("sbOpen");
+ if(so){sbAsk=el("button","sb-i sb-search sb-ask");sbAsk.type="button";sbAsk.setAttribute("aria-haspopup","dialog");sbAsk.setAttribute("aria-label","Ask the studio assistant");sbAsk.setAttribute("data-tip","Ask the assistant");sbAsk.innerHTML='<span class="sb-ic">'+ic+'</span><span class="sb-tx">Ask the assistant</span>';sbAsk.onclick=open;so.insertAdjacentElement("afterend",sbAsk);D.documentElement.classList.add("ai-sb")}};
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",mount);else mount();
 })();

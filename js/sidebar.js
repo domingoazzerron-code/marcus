@@ -75,7 +75,7 @@ aside.innerHTML=
  '<a class="sb-i sb-cta" href="contact.html" data-tip="Start your brief" data-ev="CTA Click" data-label="Sidebar: Start your brief"><span class="sb-ic">'+svg("mail")+'</span><span class="sb-tx">Start your brief</span></a>'+
  '<div class="sb-nav" role="navigation" aria-label="Primary">'+
   '<div class="sb-lbl" aria-hidden="true"><span>Pages</span></div>'+
-  pages.filter(function(p){return p.k!=="mail"}).concat(pages.filter(function(p){return p.k==="mail"})).map(function(p){return link(p)}).join("")+
+  pages.filter(function(p){return p.k!=="mail"&&p.k!=="guide"}).concat(pages.filter(function(p){return p.k==="mail"})).map(function(p){return link(p)}).join("")+
   '<div class="sb-lbl" aria-hidden="true"><span>Sections</span></div>'+
   sections.map(function(s){return '<a class="sb-i" data-sec="'+s.id+'" href="'+sec(s.id)+'" data-tip="'+s.l+'"><span class="sb-ic">'+svg(s.k)+'</span><span class="sb-tx">'+s.l+'</span></a>'}).join("")+
  '</div>'+
