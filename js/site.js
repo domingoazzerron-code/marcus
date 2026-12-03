@@ -215,19 +215,8 @@ const missing=n=>{const t=testOnly();
 const valid=n=>{clear();const m=missing(n);return m?bad(...m):true};
 const subj=()=>"Project details: "+(v("pc")||(testOnly()?"test edit":"new wedding"));
 const rows=()=>[["Couple",v("pc")],["Wedding date",v("pwd")],["Studio or name",v("pn")],["Edits wanted",vals("edit").join(", ")],["Target lengths",v("ptl")],["Footage link",url("pf")],["Deadline",v("pdl")],["Must-have moments",v("pm")],["Names to spell",v("pnm")],["Vibe",vals("vibe").join(", ")],["Music",vals("music").join(", ")],["Music source",rad("msrc")],["Vows over footage",rad("vows")],["Song inspiration",v("ps")],["Audio notes",v("pa")],["Reference films",v("pr")],["Delivery format",v("px")],["Logo or watermark",v("pg")],["Anything else",v("po")]].filter(r=>r[1]);
-/* The email body is laid out like a printed sheet: three numbered sections, aligned labels, a dash for anything left blank */
-const sheet=()=>{const W=20,dbl="=".repeat(46),ln="-".repeat(46),
- fmt=(k,x)=>{const L=(x||"\u2014").split(/\n+/).map(t=>t.trim()).filter(Boolean);return(k+":").padEnd(W)+(L[0]||"\u2014")+L.slice(1).map(t=>"\n"+" ".repeat(W)+t).join("")},
- /* every option is listed, ticked or empty, like a printed form */
- chk=(t,n,radio)=>t+"\n"+[...f.querySelectorAll('input[name="'+n+'"]')].map(i=>"   "+(radio?(i.checked?"\u25C9":"\u25CB"):(i.checked?"\u2611":"\u2610"))+"  "+i.value).join("\n"),
- sec=(t,r)=>"\n"+ln+"\n"+t+"\n"+ln+"\n"+r.map(a=>typeof a==="string"?a:fmt(a[0],a[1])).join("\n")+"\n";
- return dbl+"\nPROJECT DETAILS\nMarcus Wedding Studio\n"+dbl+"\nReceived: "+new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})+"\n"
- +sec("1. THE WEDDING",[["Couple",v("pc")],["Wedding date",v("pwd")],["Client / studio",v("pn")],["Client email",v("pe")],chk("\nWhat should we edit?","edit"),"",["Target lengths",v("ptl")],["Footage link",url("pf")],["Deadline",v("pdl")],["Must-have moments",v("pm")],["Names to spell",v("pnm")]])
- +sec("2. VIBE AND MUSIC",[chk("What vibe does the couple want?","vibe"),"",chk("What kind of music?","music"),"",chk("Music source","msrc",1),"",chk("Vows over the footage?","vows",1),"",["Song inspiration",v("ps")]])
- +sec("3. FINAL DETAILS",[["Audio notes",v("pa")],["Reference films",v("pr")],["Delivery format",v("px")],["Logo or watermark",v("pg")],["Anything else",v("po")]])
- +"\n"+dbl+"\nReply to: "+v("pe")+"\n"+dbl};
-const mailto=()=>"mailto:"+TO+"?subject="+encodeURIComponent(subj())+"&body="+encodeURIComponent(sheet());
-const payload=()=>{const o={email:v("pe"),_subject:subj(),message:sheet()};if(CFG.formKey){o.access_key=CFG.formKey;o.subject=o._subject}return o};
+const mailto=()=>"mailto:"+TO+"?subject="+encodeURIComponent(subj())+"&body="+encodeURIComponent("Hi Marcus Wedding Studio,\n\nHere are the project details.\n\nEmail: "+v("pe")+"\n"+rows().map(r=>r[0]+": "+r[1]).join("\n")+"\n\nThanks!");
+const payload=()=>{const o={email:v("pe"),_subject:subj(),...Object.fromEntries(rows())};if(CFG.formKey){o.access_key=CFG.formKey;o.subject=o._subject}return o};
 /* Remember a half-finished form in this browser until it is sent */
 const keyOf=e=>e.type==="checkbox"||e.type==="radio"?e.name+"|"+e.value:e.id;
 const fields=()=>[...f.querySelectorAll("input,select,textarea")].filter(e=>e.name!=="_gotcha"&&(e.id||e.name));
