@@ -8,6 +8,7 @@ var pv=D.getElementById("pv-ai");if(pv)pv.hidden=false;
 var wa=CFG.whatsapp?"https://wa.me/"+String(CFG.whatsapp).replace(/\D/g,""):"";
 var MAIL="marcusweddingstudio@gmail.com";
 var ok=/^(contact|pricing|terms|privacy|portfolio|how-to-prep-wedding-footage-for-an-editor)\.html$/;
+var fontOn=false,loadFont=function(){if(fontOn)return;fontOn=true;var l=D.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500&display=swap";D.head.appendChild(l)};
 var el=function(t,c,x){var n=D.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
 var ic='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5h16v10H12l-4.5 4v-4H4z"/><path d="M8.5 10.5h7"/></svg>';
 var fab=el("button","ai-fab no-pop");fab.type="button";fab.setAttribute("aria-label","Ask the studio assistant");fab.setAttribute("aria-haspopup","dialog");fab.innerHTML=ic+'<span>Ask</span>';
@@ -17,11 +18,11 @@ var cl=el("button","ai-x","×");cl.type="button";cl.setAttribute("aria-label","C
 var log=el("div","ai-log");log.setAttribute("role","log");log.setAttribute("aria-live","polite");
 var chips=el("div","ai-chips");
 var form=el("form","ai-form");form.setAttribute("autocomplete","off");
-var inp=el("input","ai-in");inp.type="text";inp.maxLength=MAX;inp.placeholder="Ask about pricing, turnaround…";inp.setAttribute("aria-label","Your question");
-var go=el("button","ai-go","Send");go.type="submit";
+var inp=el("input","ai-in");inp.type="text";inp.maxLength=MAX;inp.placeholder="pricing, turnaround…";inp.setAttribute("aria-label","Your question");
+var go=el("button","ai-go","send ↵");go.type="submit";
 form.appendChild(inp);form.appendChild(go);
-var note=el("p","ai-note","AI can make mistakes. For an exact price or deadline, send your brief.");
-panel.appendChild(head);panel.appendChild(log);panel.appendChild(chips);panel.appendChild(form);panel.appendChild(note);
+var note=el("p","ai-note","AI assistant. Answers come from this website and can be wrong. For an exact price or deadline, send your brief.");
+panel.appendChild(head);panel.appendChild(log);panel.appendChild(form);panel.appendChild(note);
 var hist=[],busy=false,last=0,asked=0,started=false;
 var bubble=function(who,text){var b=el("div","ai-m ai-"+who,text);log.appendChild(b);log.scrollTop=log.scrollHeight;return b};
 var addLinks=function(links){if(!links||!links.length)return;var r=el("div","ai-links");
@@ -32,13 +33,13 @@ var addLinks=function(links){if(!links||!links.length)return;var r=el("div","ai-
   if(!h)return;var a=el("a","ai-a",String(t).slice(0,40));a.href=h;if(/^https?:/.test(h)){a.target="_blank";a.rel="noopener"}r.appendChild(a)});
  if(r.childNodes.length){log.appendChild(r);log.scrollTop=log.scrollHeight}};
 var start=function(){if(started)return;started=true;
- bubble("bot","Hi! I'm the studio's AI assistant. Ask me about our services, pricing, turnaround or how we work. For an exact quote, send your brief.");
+ panel.classList.add("ai-fresh");log.appendChild(el("h2","ai-prompt","what do you want to ask?"));log.appendChild(chips);
  ["How much is a highlight film?","How long does it take?","How do revisions work?","Can I try a test edit?"].forEach(function(q){var c=el("button","ai-chip",q);c.type="button";c.onclick=function(){send(q)};chips.appendChild(c)})};
 var fallback=function(){bubble("bot","Sorry, I couldn't reach the assistant. You can send your brief or email "+MAIL+".");addLinks([{key:"brief",label:"Send your brief",href:"contact.html"},{key:"email",label:"Email us"}])};
 var send=function(q){q=String(q||"").trim().slice(0,MAX);if(!q||busy)return;
  var now=Date.now();if(now-last<700)return;last=now;
  if(asked>=CAP){bubble("bot","That's a lot of questions for one visit. Please send your brief or email "+MAIL+" and we'll reply within a day.");addLinks([{key:"brief",label:"Send your brief",href:"contact.html"}]);return}
- asked++;chips.hidden=true;bubble("user",q);hist.push({role:"user",content:q});inp.value="";busy=true;go.disabled=true;
+ asked++;chips.hidden=true;panel.classList.remove("ai-fresh");var pr=log.querySelector(".ai-prompt");if(pr)pr.remove();bubble("user",q);hist.push({role:"user",content:q});inp.value="";busy=true;go.disabled=true;
  var wait=bubble("bot","Typing…");wait.classList.add("ai-wait");
  var ac=new AbortController(),to=setTimeout(function(){ac.abort()},25000);
  fetch(CFG.aiEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:hist.slice(-7)}),signal:ac.signal})
@@ -47,9 +48,9 @@ var send=function(q){q=String(q||"").trim().slice(0,MAX);if(!q||busy)return;
   bubble("bot",j.reply);hist.push({role:"assistant",content:j.reply});addLinks(j.links);track("AI Chat Answer")})
  .catch(function(){wait.remove();fallback()})
  .then(function(){clearTimeout(to);busy=false;go.disabled=false;inp.focus()})};
-var open=function(){panel.hidden=false;fab.hidden=true;start();D.documentElement.classList.add("ai-open");setTimeout(function(){inp.focus()},30);track("AI Chat Open")};
+var open=function(){loadFont();panel.hidden=false;fab.hidden=true;start();D.documentElement.classList.add("ai-open");setTimeout(function(){inp.focus()},30);track("AI Chat Open")};
 var close=function(){panel.hidden=true;fab.hidden=false;D.documentElement.classList.remove("ai-open");fab.focus()};
-fab.onclick=open;cl.onclick=close;
+fab.addEventListener("pointerenter",loadFont);fab.addEventListener("focus",loadFont);fab.onclick=open;cl.onclick=close;
 form.addEventListener("submit",function(e){e.preventDefault();send(inp.value)});
 D.addEventListener("keydown",function(e){if(e.key==="Escape"&&!panel.hidden)close()});
 var mount=function(){D.body.appendChild(fab);D.body.appendChild(panel)};
