@@ -1,13 +1,11 @@
-/* Studio assistant. The button keeps the site colours; the open chat is a full-screen dimmed layer with the site font and no bubbles. */
-.ai-fab{position:fixed;right:1.25rem;bottom:calc(9.75rem + env(safe-area-inset-bottom,0px));z-index:21;display:flex;align-items:center;gap:.45rem;height:46px;padding:0 1rem 0 .85rem;border:1px solid var(--line,#DADAD6);border-radius:999px;background:var(--bg,#F5F5F3);color:var(--ink,#111);font:600 .875rem/1 var(--f-body,inherit);cursor:pointer;box-shadow:0 10px 24px -10px rgba(17,17,17,.4);transition:transform .3s var(--ease,ease),border-color .3s}
-.ai-fab:hover,.ai-fab:focus-visible{transform:translateY(-2px);border-color:var(--ink,#111)}
-.ai-fab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-/* Sidebar entry sits right under Search; the floating button is only for screens without the sidebar */
+/* Studio assistant. The open chat is a full-screen dimmed layer with the site font and no bubbles. */
+/* Sidebar entry sits right under Search; on small screens it is in the same sidebar menu */
 .sb-i.sb-ask{margin-top:8px}
-@media(min-width:1024px){html.ai-sb .ai-fab{display:none}}
+/* No floating WhatsApp button; the contact page and the chat links cover it */
+.wa-fab{display:none!important}
 /* Open chat: dimmed full-screen layer, always dark so it reads the same in light and dark mode */
 .ai-panel{--ai-fg:#F5F5F3;--ai-dim:rgba(245,245,243,.5);--ai-faint:rgba(245,245,243,.32);position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;box-sizing:border-box;padding:max(.75rem,env(safe-area-inset-top,0px)) max(1.25rem,env(safe-area-inset-right,0px)) max(1rem,env(safe-area-inset-bottom,0px)) max(1.25rem,env(safe-area-inset-left,0px));background:rgba(10,10,10,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ai-fg);font-family:var(--f-body,system-ui,sans-serif);animation:aiIn .35s ease both}
-.ai-panel[hidden],.ai-fab[hidden]{display:none}
+.ai-panel[hidden]{display:none}
 .ai-panel>*{width:100%;max-width:56rem;margin-left:auto;margin-right:auto}
 @keyframes aiIn{from{opacity:0}}
 @keyframes aiFade{from{opacity:0;translate:0 6px}}
@@ -45,5 +43,5 @@ html.ai-open .wa-fab,html.ai-open .tk-fab,html.ai-open .top{display:none!importa
 .ai-go:hover,.ai-go:focus-visible{color:var(--ai-fg)}
 .ai-go:disabled{opacity:.35;cursor:default}
 .ai-note{flex:none;margin-top:.9rem;margin-bottom:0;padding:0;color:var(--ai-faint);font-size:.8125rem;line-height:1.4}
-@media(max-width:560px){.ai-fab{bottom:calc(10rem + env(safe-area-inset-bottom,0px))}.ai-go{font-size:.9rem}}
-@media(prefers-reduced-motion:reduce){.ai-fab{transition:none}.ai-panel,.ai-m,.ai-prompt{animation:none}}
+@media(max-width:560px){.ai-go{font-size:.9rem}}
+@media(prefers-reduced-motion:reduce){.ai-panel,.ai-m,.ai-prompt{animation:none}}
