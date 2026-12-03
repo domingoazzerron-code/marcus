@@ -9,6 +9,7 @@ const CFG={
  facebook:"https://facebook.com/marcus.dew.2026",        // Full page URL
  clients:[],         // Studios you edit for, only with their permission: [{name:"Studio name",logo:"images/studio.svg",url:"https://…"}]. Empty = strip stays hidden.
  tawk:"", // Tawk.to live chat: "propertyId/widgetId" from your Tawk.to widget code. Empty = no chat box.
+ aiEndpoint:"https://marcus-ai-chat.domingoazzerron.workers.dev",      // Studio assistant: your Cloudflare Worker URL, e.g. "https://marcus-studio-assistant.yourname.workers.dev". Empty = assistant is off.
  booking:""          // Calendly / booking link, e.g. "https://calendly.com/yourname/intro". Shows "Book a call" buttons.
 };
 /* Tawk.to live chat. Tawk's own bubble can't be sized or aligned exactly, so it is hidden and replaced by our own

@@ -32,6 +32,7 @@ var pages=[
  {k:"tools",l:"Tools",h:"tools.html",f:"tools.html",d:"Helpful tools for videographers",w:"tools resources software helpers"},
  {k:"collab",l:"Collab",h:"collab.html",f:"collab.html",d:"Studios we collaborate with",w:"collab collaborate collaboration partners studios logos"},
  {k:"pricing",l:"Pricing",h:"pricing.html",f:"pricing.html",d:"Rates and what is included",w:"price cost rate rates packages quote how much fee"},
+ {k:"guide",l:"Guides",h:"guides.html",f:"guides.html",d:"Guides on outsourcing, footage prep and pricing",w:"guides guide articles blog how to learn outsourcing cost"},
  {k:"mail",l:"Contact",h:"contact.html",f:"contact.html",d:"Get in touch or send a brief",w:"contact email whatsapp reach message hire"}
 ];
 var sections=[
@@ -42,6 +43,7 @@ var sections=[
 ];
 var extra=[
  {k:"mail",l:"Start your brief",h:"contact.html",type:"Page",d:"Tell us about your project",w:"brief quote start project test edit free order new"},
+ {k:"guide",l:"How much does wedding video editing cost?",h:"how-much-does-wedding-video-editing-cost.html",type:"Guide",d:"Starting prices and how to compare quotes",w:"guide cost price pricing how much rates quote editing article blog"},
  {k:"guide",l:"How to outsource wedding video editing",h:"how-to-outsource-wedding-video-editing.html",type:"Guide",d:"A practical guide for videographers",w:"guide outsource outsourcing editor hire article blog"},
  {k:"guide",l:"How to prep wedding footage for an editor",h:"how-to-prep-wedding-footage-for-an-editor.html",type:"Guide",d:"Get your footage ready before you send it",w:"guide prep prepare footage organize files editor article blog"}
 ];
