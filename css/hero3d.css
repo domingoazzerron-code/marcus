@@ -2,3 +2,14 @@
 /* light theme: the hero follows the page theme instead of staying black */
 :root[data-theme="light"] .stage{--st:var(--card);--st-cream:var(--ink);--st-soft:var(--muted);--st-blush:var(--accent);--st-btn-fg:var(--bg);--st-btn-hover:var(--ink);--st-line:rgba(17,17,17,.26);--st-line-h:rgba(17,17,17,.5);--st-ghost-h:rgba(17,17,17,.06);--st-shadow:transparent;--glow-rgb:255,255,255;}
 @media(prefers-color-scheme:light){:root:not([data-theme]) .stage{--st:var(--card);--st-cream:var(--ink);--st-soft:var(--muted);--st-blush:var(--accent);--st-btn-fg:var(--bg);--st-btn-hover:var(--ink);--st-line:rgba(17,17,17,.26);--st-line-h:rgba(17,17,17,.5);--st-ghost-h:rgba(17,17,17,.06);--st-shadow:transparent;--glow-rgb:255,255,255;}}
+
+/* ---- video hero: full-bleed video, always-light text on a dark scrim (same in light and dark theme) ---- */
+.stage.stage-video,:root:root .stage{background:#0A0A0A}
+:root:root .stage{--st-cream:#FFFFFF;--st-soft:rgba(255,255,255,.9);--st-blush:#F5F5F3;--st-btn-fg:#111111;--st-btn-hover:#FFFFFF;--st-line:rgba(255,255,255,.55);--st-line-h:rgba(255,255,255,.85);--st-ghost-h:rgba(255,255,255,.16);--st-shadow:rgba(0,0,0,.45);--glow-rgb:255,255,255}
+.s-vid{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;pointer-events:none;background:#0A0A0A}
+.s-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.32) 0%,rgba(0,0,0,.5) 40%,rgba(0,0,0,.82) 100%)}
+@media(min-width:900px){.s-scrim{background:linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.6) 42%,rgba(0,0,0,.2) 78%,rgba(0,0,0,.1) 100%),linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.35) 100%)}}
+.stage .eyebrow,.s-lead,.s-promise,.s-test,.s-links a{text-shadow:0 1px 14px rgba(0,0,0,.55)}
+.stage h1{text-shadow:0 2px 30px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.35)}
+.stage .btn.ghost{background:rgba(0,0,0,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+@media(prefers-reduced-motion:reduce){.s-vid{display:block}}
