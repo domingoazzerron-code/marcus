@@ -13,3 +13,11 @@
 .stage h1{text-shadow:0 2px 30px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.35)}
 .stage .btn.ghost{background:rgba(0,0,0,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 @media(prefers-reduced-motion:reduce){.s-vid{display:block}}
+
+/* ---- full-bleed hero: edge to edge (from the sidebar to the right edge on desktop, full width on phones), full screen height ---- */
+:root:root .stage{width:100%;max-width:none;margin:0;border-radius:0;min-height:calc(100vh - var(--hdr,5rem));min-height:calc(100svh - var(--hdr,5rem))}
+@media(min-width:1024px){:root:root .stage{min-height:100vh;min-height:100svh}}
+@media(max-width:899px){:root:root .s-copy{padding-top:5.5rem}}
+@media(max-width:899px) and (max-height:520px){:root:root .s-copy{padding-top:2.5rem}}
+.s-vid{object-position:58% center}
+@media(max-width:899px){.s-vid{object-position:50% center}}
