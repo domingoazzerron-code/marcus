@@ -128,7 +128,7 @@ const save=()=>{try{const o={};ids.forEach(i=>{o[i]=$(i).value});localStorage.se
 f.addEventListener("input",save);f.addEventListener("change",save);
 /* Notes from other pages ("Try a test edit", "Use as reference", "Get my exact price") are added once, then cleared.
    A newer price pick replaces the older one. */
-const PICK=/Films I am interested in: [^.\n]*\. (?:Package \d+ \(from \$[\d,]+\)|Estimated from \$[\d,]+)\./;
+const PICK=/Films I am interested in: [^.\n]*\. (?:(?:Essentials|Full day) package \(from \$[\d,]+\)|Estimated from \$[\d,]+)\./;
 const notes=()=>{try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(!o||!(o.brq||o.br||o.pick))return;
  const m=$("bm"),t=$("bs");let text=m.value.trim();
  const add=line=>{if(!text.includes(line))text=(text?text+"\n":"")+line};

@@ -29,7 +29,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Hanken+Grotesk:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Hanken+Grotesk:wght@400;500;600&display=swap"></noscript>
 <script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches){document.documentElement.classList.add("anim");setTimeout(function(){if(!window.__rv)document.documentElement.classList.remove("anim")},1200)}</script>
 <script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>
-<link rel="stylesheet" href="css/site.css?v=20261202c">
+<link rel="stylesheet" href="css/site.css?v=20261204a">
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}],"prerender":[{"where":{"href_matches":"/*"},"eagerness":"conservative"}]}</script>
 <link rel="stylesheet" href="css/sidebar.css?v=20261130d">
 
@@ -50,35 +50,32 @@
 <p class="pin">Pick the films you need and watch your estimate update. Bundles unlock automatically.</p></div>
 <div class="bp rv" id="bp">
 <div class="bp-pick">
-<p class="bp-h">1 · Choose your films</p>
-<div class="bp-presets" role="group" aria-label="Quick picks">
-<button type="button" class="bp-pre" data-set="thc" aria-pressed="false"><b>Package 01</b><span>Most chosen</span></button>
-<button type="button" class="bp-pre" data-set="thcs" aria-pressed="false"><b>Package 02</b><span>Best value</span></button>
-<button type="button" class="bp-pre bp-clear" data-set="" aria-pressed="false"><b>Clear</b></button>
+<p class="bp-h">1 · Pick a package</p>
+<div class="bp-cards"><article class="bp-card"><span class="bp-badge">Most chosen</span><h2>Essentials</h2><p class="bp-for">Teaser, highlight and ceremony film.</p><p class="bp-cost"><i>from</i><strong>$380</strong><s aria-label="Separately $465">$465</s><span class="bp-save">Save up to $85</span></p><ul class="bp-inc"><li>Teaser · about 1–1:30 min</li><li>Highlight film · usually 3–5 min</li><li>Ceremony film · multi-cam</li></ul><button type="button" class="bp-sel" data-set="thc" aria-pressed="false"><span class="off">Choose Essentials</span><span class="on">Selected</span></button></article><article class="bp-card"><span class="bp-badge">Best value</span><h2>Full day</h2><p class="bp-for">All four films from the wedding day.</p><p class="bp-cost"><i>from</i><strong>$480</strong><s aria-label="Separately $645">$645</s><span class="bp-save">Save up to $165</span></p><ul class="bp-inc"><li>Teaser · about 1–1:30 min</li><li>Highlight film · usually 3–5 min</li><li>Ceremony film · multi-cam</li><li>Speeches film · toasts + reactions</li></ul><button type="button" class="bp-sel" data-set="thcs" aria-pressed="false"><span class="off">Choose Full day</span><span class="on">Selected</span></button></article></div>
+<div class="bp-row"><p class="bp-h">Or choose your own films</p><button type="button" class="bp-clr" data-set="" aria-pressed="false">Clear</button></div>
+<ul class="bp-ul"><li class="bp-li"><label class="bp-opt"><input class="bp-in" type="checkbox" value="t" data-p="85"><span class="bp-tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="bp-main"><strong>Teaser</strong><em>Social-ready · about 1–1:30 min</em><small>A short, punchy cut of the best moments, made to be shared.</small></span><span class="bp-price"><i>from</i>$85</span></label></li><li class="bp-li"><label class="bp-opt"><input class="bp-in" type="checkbox" value="h" data-p="200"><span class="bp-tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="bp-main"><strong>Highlight film</strong><em>The main film · usually 3–5 min</em><small>The whole day as a cinematic story, matched to your style and music.</small></span><span class="bp-price"><i>from</i>$200</span></label></li><li class="bp-li"><label class="bp-opt"><input class="bp-in" type="checkbox" value="c" data-p="180"><span class="bp-tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="bp-main"><strong>Ceremony film</strong><em>Full ceremony · multi-cam</em><small>Clean edit from processional to recessional with clear audio.</small></span><span class="bp-price"><i>from</i>$180</span></label></li><li class="bp-li"><label class="bp-opt"><input class="bp-in" type="checkbox" value="s" data-p="180"><span class="bp-tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="bp-main"><strong>Speeches film</strong><em>Toasts + reactions</em><small>Every toast in one smooth film, audio cleaned for each speaker.</small></span><span class="bp-price"><i>from</i>$180</span></label></li></ul>
+<p class="bp-more"><a class="bp-ex" href="portfolio.html" data-ev="CTA Click" data-label="Pricing: Portfolio examples">See our work in the portfolio →</a></p>
 </div>
-<p class="form-note" id="bpPkNote"></p>
-<ul class="bp-ul"><li class="bp-li"><label class="bp-opt"><input class="bp-in" type="checkbox" value="t" data-p="85"><span class="bp-tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="bp-main"><strong>Teaser</strong><em>Social-ready · about 1–1:30 min</em><small>A short, punchy cut of the best moments, made to be shared.</small></span><span class="bp-price"><i>from</i>$85</span></label><a class="bp-ex" href="portfolio.html#sec-teaser" data-ev="CTA Click" data-label="Pricing: Teaser examples">See examples →</a></li><li class="bp-li"><label class="bp-opt"><input class="bp-in" type="checkbox" value="h" data-p="200"><span class="bp-tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="bp-main"><strong>Highlight film</strong><em>The main film · usually 3–5 min</em><small>The whole day as a cinematic story, matched to your style and music.</small></span><span class="bp-price"><i>from</i>$200</span></label><a class="bp-ex" href="portfolio.html#sec-highlight" data-ev="CTA Click" data-label="Pricing: Highlight film examples">See examples →</a></li><li class="bp-li"><label class="bp-opt"><input class="bp-in" type="checkbox" value="c" data-p="180"><span class="bp-tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="bp-main"><strong>Ceremony film</strong><em>Full ceremony · multi-cam</em><small>Clean edit from processional to recessional with clear audio.</small></span><span class="bp-price"><i>from</i>$180</span></label></li><li class="bp-li"><label class="bp-opt"><input class="bp-in" type="checkbox" value="s" data-p="180"><span class="bp-tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="bp-main"><strong>Speeches film</strong><em>Toasts + reactions</em><small>Every toast in one smooth film, audio cleaned for each speaker.</small></span><span class="bp-price"><i>from</i>$180</span></label></li></ul>
-</div>
-<aside class="bp-sum" aria-live="polite" aria-label="Your estimate">
+<aside class="bp-sum" id="bpSum" aria-live="polite" aria-label="Your estimate">
 <p class="bp-h">2 · Your estimate</p>
 <p class="bp-lab" id="bpLab">Starting from</p>
 <p class="bp-tot"><span id="bpTot">$0</span></p>
-<p class="bp-deal" id="bpDeal" hidden><s id="bpWas"></s><span id="bpSave"></span></p>
+<p class="bp-deal" id="bpDeal" hidden><s id="bpWas" aria-label="Separately"></s><span id="bpSave"></span></p>
 <p class="bp-pk" id="bpPk" hidden></p>
 <ul class="bp-chips" id="bpChips"></ul>
 <div class="bp-nudge" id="bpNudge" hidden><p id="bpNt"></p><button type="button" id="bpNb" class="bp-nb">Upgrade my pick</button></div>
 <a class="btn bp-go" id="bpGo" href="contact.html" data-ev="CTA Click" data-label="Pricing: Get my exact price">Get my exact price</a>
-<p class="bp-fine">Starting prices. Your exact quote comes after your project details form. Pay only after you approve. <a href="terms.html">Read the full terms</a>.</p>
+<p class="bp-fine">Starting prices. Your exact quote comes after your project details form. <a href="terms.html">Read the full terms</a>.</p>
 </aside>
 </div>
+<div class="bp-bar" id="bpBar"><div><small id="bpBarLab">Estimate</small><b id="bpBarTot">$0</b></div><a class="btn bp-go" id="bpGo2" href="contact.html" data-ev="CTA Click" data-label="Pricing: Get my exact price (bar)">Get my exact price</a></div>
 <div class="ptrust rv">
 <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg><div><strong>Pay after you approve</strong><span>Only pay once the draft is signed off.</span></div></div>
 <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg><div><strong>2–3 revision rounds</strong><span>Included with every project.</span></div></div>
 <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><div><strong>Style matched to you</strong><span>We adapt to your brand &amp; music.</span></div></div>
-<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><div><strong>Reply within a day</strong><span>Price &amp; timing after your project details.</span></div></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><div><strong>Reply within a day</strong><span>Every brief gets a personal answer.</span></div></div>
 </div>
-<div class="pnotes rv"><div class="pnote"><h4 aria-level="2" role="heading"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Rush projects</h4><p>Need your film sooner than our usual turnaround? Add your deadline to your project details form. We will confirm if we can fit it, and the price, before we start.</p></div><div class="pnote"><h4 aria-level="3" role="heading"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/></svg>Working with a tight budget?</h4><p>Ask us about options, or read <a href="how-much-does-wedding-video-editing-cost.html">how our pricing works</a>.</p></div></div>
-<div class="pcta rv"><p>New to us? <a href="contact.html" data-test data-ev="CTA Click" data-label="Pricing: Request a test edit">Try a 30–60 second test edit</a> first. A small fee applies, confirmed before we start.</p></div>
+<div class="pgk rv"><h2 class="pgk-h">Good to know</h2><ul><li><strong>Rush projects</strong><span>Need your film sooner than our usual turnaround? Add your deadline to your project details form. We will confirm if we can fit it, and the price, before we start.</span></li><li><strong>Tight budget</strong><span>Ask us about options, or read <a href="how-much-does-wedding-video-editing-cost.html">how our pricing works</a>.</span></li><li><strong>Test edit</strong><span>New to us? <a href="contact.html" data-test data-ev="CTA Click" data-label="Pricing: Request a test edit">Try a 30–60 second test edit</a> first. A small fee applies, confirmed before we start.</span></li></ul></div>
 </div></section>
 </main>
 <div class="wrap"><footer class="foot">
@@ -107,12 +104,10 @@
 (()=>{const root=document.getElementById("bp");if(!root)return;
 const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const F={t:{n:"Teaser",p:85},h:{n:"Highlight film",p:200},c:{n:"Ceremony film",p:180},s:{n:"Speeches film",p:180}};
-const ORDER="thcs",PK=[{n:"Package 01",set:"thc",price:380},{n:"Package 02",set:"thcs",price:480}];
-const ins=[...root.querySelectorAll(".bp-in")],pres=[...root.querySelectorAll(".bp-pre")];
+const ORDER="thcs",PK=[{n:"Essentials",set:"thc",price:380},{n:"Full day",set:"thcs",price:480}];
+const ins=[...root.querySelectorAll(".bp-in")],pres=[...root.querySelectorAll("button[data-set]")];
 const $=id=>document.getElementById(id),money=n=>"$"+n.toLocaleString("en-US");
 const sumOf=k=>[...k].reduce((a,x)=>a+F[x].p,0);
-/* what each package contains, written from the same numbers the estimate uses */
-$("bpPkNote").textContent=PK.map(p=>p.n+": "+p.set.split("").map(x=>F[x].n).join(" + ")+" ("+money(p.price)+")").join(". ")+".";
 let shown=0,raf=0,lastSave=0,ran=false;
 const count=to=>{const el=$("bpTot");cancelAnimationFrame(raf);
  if(reduce){el.textContent=money(to);shown=to;return}
@@ -124,27 +119,34 @@ const apply=set=>{ins.forEach(i=>i.checked=set.includes(i.value));render()};
 function render(){
  const k=keys().join(""),full=sumOf(k),m=PK.find(p=>p.set===k),total=m?m.price:full;
  count(total);
+ $("bpBarTot").textContent=k?money(total):"$0";$("bpBarLab").textContent=k?(m?m.n+" bundle":"Estimate"):"Pick a film";
  $("bpLab").textContent=k?(m?"Bundle price from":"Starting from"):"Pick a film to begin";
  const deal=$("bpDeal");
- if(m){deal.hidden=false;$("bpWas").textContent=money(full);const sv=full-m.price;$("bpSave").textContent="You save "+money(sv);
+ if(m){deal.hidden=false;$("bpWas").textContent=money(full);const sv=full-m.price;$("bpSave").textContent="You save up to "+money(sv);
   if(lastSave!==sv){if(!reduce){deal.classList.remove("pop");void deal.offsetWidth;deal.classList.add("pop")}setTimeout(()=>{if(window.SFX)SFX.play("notify")},150)}lastSave=sv}
  else{deal.hidden=true;lastSave=0}
- const pk=$("bpPk");pk.hidden=!m;if(m)pk.textContent=m.n+" applied";
+ const pk=$("bpPk");pk.hidden=!m;if(m)pk.textContent=m.n+" package applied";
  $("bpChips").innerHTML=k.split("").filter(Boolean).map(x=>"<li>"+F[x].n+"</li>").join("");
  /* nudge toward a bundle */
  let best=null;
  if(k.length>=2)PK.forEach(p=>{if(p.set!==k&&k.split("").every(x=>p.set.includes(x))){const extra=p.price-full,miss=p.set.split("").filter(x=>!k.includes(x));if(!best||extra<best.extra)best={p,extra,miss}}});
  const nu=$("bpNudge");
- if(best){nu.hidden=false;$("bpNt").textContent="Add "+best.miss.map(x=>F[x].n).join(" + ")+(best.extra>0?" for just "+money(best.extra)+" more":" at no extra cost")+" and get "+best.p.n+" at "+money(best.p.price)+".";nu.dataset.set=best.p.set}
+ if(best){nu.hidden=false;$("bpNt").textContent="Add "+best.miss.map(x=>F[x].n).join(" + ")+(best.extra>0?" for just "+money(best.extra)+" more":" at no extra cost")+" and get the "+best.p.n+" package at "+money(best.p.price)+".";nu.dataset.set=best.p.set}
  else nu.hidden=true;
  pres.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.set===k)));
- const go=$("bpGo");go.classList.toggle("is-idle",!k);
- go.dataset.pick=k?"Films I am interested in: "+k.split("").map(x=>F[x].n).join(" + ")+". "+(m?m.n+" (from "+money(total)+").":"Estimated from "+money(total)+"."):"";
+ const go=$("bpGo"),go2=$("bpGo2");go.classList.toggle("is-idle",!k);go2.classList.toggle("is-idle",!k);
+ go.dataset.pick=go2.dataset.pick=k?"Films I am interested in: "+k.split("").map(x=>F[x].n).join(" + ")+". "+(m?m.n+" package (from "+money(total)+").":"Estimated from "+money(total)+"."):"";
 }
 ins.forEach(i=>i.addEventListener("change",render));
 pres.forEach(b=>b.addEventListener("click",()=>apply(b.dataset.set)));
 $("bpNb").addEventListener("click",()=>apply($("bpNudge").dataset.set));
-$("bpGo").addEventListener("click",()=>{try{const o=JSON.parse(localStorage.getItem("briefDraft")||"{}")||{},v=$("bpGo").dataset.pick;if(v)o.pick=v;else{delete o.pick;if(typeof o.bm==="string")o.bm=o.bm.replace(/Films I am interested in: [^.\n]*\. (?:Package \d+ \(from \$[\d,]+\)|Estimated from \$[\d,]+)\.\n?/,"").trim()}localStorage.setItem("briefDraft",JSON.stringify(o))}catch(e){}});
+const saveGo=()=>{try{const o=JSON.parse(localStorage.getItem("briefDraft")||"{}")||{},v=$("bpGo").dataset.pick;if(v)o.pick=v;else{delete o.pick;if(typeof o.bm==="string")o.bm=o.bm.replace(/Films I am interested in: [^.\n]*\. (?:(?:Essentials|Full day) package \(from \$[\d,]+\)|Estimated from \$[\d,]+)\.\n?/,"").trim()}localStorage.setItem("briefDraft",JSON.stringify(o))}catch(e){}};
+$("bpGo").addEventListener("click",saveGo);$("bpGo2").addEventListener("click",saveGo);
+/* phone bar: shown while the picker is on screen and the full estimate box is not */
+(()=>{const bar=$("bpBar"),sum=$("bpSum");if(!bar||!sum||!("IntersectionObserver"in window))return;let a=false,b=false;
+const upd=()=>{const on=a&&!b;bar.classList.toggle("show",on);document.documentElement.classList.toggle("bp-bar-on",on)};
+new IntersectionObserver(e=>{a=e[0].isIntersecting;upd()}).observe(root);
+new IntersectionObserver(e=>{b=e[0].isIntersecting;upd()}).observe(sum)})();
 apply("h");
 })();
 </script>
