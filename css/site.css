@@ -113,7 +113,7 @@ a[data-test]::after,.faq-cta::after,.stp-r dd a::after,.abx-cta p a::after{conte
 .bp-bar small{display:block;margin-bottom:.2rem;font:500 .68rem/1 var(--f-body);letter-spacing:.1em;text-transform:uppercase;opacity:.75}
 .bp-bar b{display:block;font:400 1.55rem/1 var(--f-display);font-variant-numeric:tabular-nums}
 .bp-bar .bp-go{width:auto;flex:none;min-height:46px;padding:.75rem 1.15rem;white-space:nowrap}
-html.bp-bar-on .top,html.bp-bar-on .wa-fab,html.bp-bar-on .tk-fab{bottom:calc(5.5rem + env(safe-area-inset-bottom,0px))}}
+html.bp-bar-on .top,html.bp-bar-on .wa-fab,html.bp-bar-on .tk-fab,html.bp-bar-on .ai-fab{bottom:calc(5.5rem + env(safe-area-inset-bottom,0px))}}
 @media(prefers-reduced-motion:reduce){.bp-bar,.bp-card,.bp-sel{transition:none!important}}
 
 .pricing .bp-card h2{margin:0;font-size:1.7rem;line-height:1.1;letter-spacing:-.01em}
