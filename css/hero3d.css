@@ -45,3 +45,22 @@
  .m-test a{color:inherit;text-underline-offset:.25em}
  .m-strip+.proof-s{margin-top:1rem}
 }
+
+/* ---- Kind words: three quotes, no cards ---- */
+.q3{list-style:none;margin:clamp(1.75rem,4vw,2.5rem) 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:0}
+.q3-i{margin:0;padding:1.75rem 0;border-top:1px solid var(--line);display:flex;flex-direction:column}
+.q3-i:last-child{border-bottom:1px solid var(--line)}
+.q3-i::before{display:none}
+.q3-k{margin:0 0 .9rem;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.q3-i blockquote{margin:0;font:400 clamp(1.35rem,1.1rem + 1vw,1.75rem)/1.3 var(--f-display);letter-spacing:-.01em;color:var(--ink);text-wrap:pretty}
+.q3-who{margin:1.1rem 0 0;display:flex;flex-direction:column;gap:.15rem;font-size:.9375rem;line-height:1.4}
+.q3-who b{font-weight:600;color:var(--ink)}
+.q3-who span{font-size:.8125rem;color:var(--muted)}
+@media(min-width:900px){
+ .q3{grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+ .q3-i,.q3-i:last-child{border:0;padding:2.25rem 2rem 2rem}
+ .q3-i:first-child{padding-left:0}
+ .q3-i:last-child{padding-right:0}
+ .q3-i+.q3-i{border-left:1px solid var(--line)}
+ .q3-who{margin-top:auto;padding-top:1.5rem}
+}
