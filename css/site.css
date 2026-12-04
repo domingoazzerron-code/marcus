@@ -95,7 +95,7 @@ a[data-test]::after,.faq-cta::after,.stp-r dd a::after,.abx-cta p a::after{conte
 .bp-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 .35rem}
 .bp-row .bp-h{margin:0}
 .bp-clr{appearance:none;min-height:44px;padding:0 .25rem;border:0;background:none;color:var(--muted);font:500 .85rem/1 var(--f-body);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-.bp-more{margin:1rem 0 0}
+.bp-more{margin:.6rem 0 0}
 .bp-more .bp-ex{margin:0;font-size:.9rem}
 .pgk{padding-top:clamp(1.25rem,3.5vw,1.75rem);border-top:1px solid var(--line)}
 .pricing .pgk-h{margin:0 0 .35rem;font:600 .8125rem/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
@@ -118,3 +118,5 @@ html.bp-bar-on .top,html.bp-bar-on .wa-fab,html.bp-bar-on .tk-fab{bottom:calc(5.
 
 .pricing .bp-card h2{margin:0;font-size:1.7rem;line-height:1.1;letter-spacing:-.01em}
 @media(max-width:599px){.bp-card{gap:.55rem;padding:1.05rem 1rem}.bp-cards{gap:.7rem;margin-bottom:1.25rem}.bp-inc{gap:.35rem;font-size:.875rem}}
+
+.bp-len{margin:.9rem 0 0;font:400 .9rem/1.55 var(--f-body);color:var(--muted);max-width:52ch}
