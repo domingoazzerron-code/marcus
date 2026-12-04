@@ -62,14 +62,11 @@ D.addEventListener("keydown",function(e){if(panel.hidden)return;
   if(e.shiftKey&&D.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&D.activeElement===z){e.preventDefault();a.focus()}else if(!panel.contains(D.activeElement)){e.preventDefault();a.focus()}}});
 var mount=function(){D.body.appendChild(panel);
  var fab=el("button","ai-fab");fab.type="button";fab.setAttribute("aria-haspopup","dialog");fab.setAttribute("aria-label","Ask the AI assistant");fab.title="Ask the AI assistant";
- fab.innerHTML=ic+'<span class="ai-fab-t"><b>AI Assistant</b><small>Ask me anything</small></span>';
- var tip=el("div","ai-tip");tip.setAttribute("role","status");tip.hidden=true;
- var tt=el("p","ai-tip-t","Hi! I'm the studio's AI assistant. Ask me about pricing and turnaround.");var tx=el("button","ai-tip-x","×");tx.type="button";tx.setAttribute("aria-label","Dismiss");tip.appendChild(tt);tip.appendChild(tx);
- var seen=0;try{seen=sessionStorage.getItem("ai-tip")}catch(e){}
- var hide=function(){tip.hidden=true;try{sessionStorage.setItem("ai-tip","1")}catch(e){}};
- var tm=0;if(!seen){tm=setTimeout(function(){if(panel.hidden)tip.hidden=false},4500);setTimeout(function(){if(!tip.hidden)hide()},16000)}
- tx.onclick=function(e){e.stopPropagation();hide()};
- fab.onclick=function(){clearTimeout(tm);hide();open()};
- D.body.appendChild(fab);D.body.appendChild(tip);D.documentElement.classList.add("ai-fab-on")};
+ fab.innerHTML=ic+'<span class="ai-fab-t">AI Assistant</span>';
+ var min=0;try{min=sessionStorage.getItem("ai-min")}catch(e){}
+ var collapse=function(){fab.classList.add("is-min");try{sessionStorage.setItem("ai-min","1")}catch(e){}};
+ if(min)fab.classList.add("is-min");else setTimeout(collapse,5500);
+ fab.onclick=open;
+ D.body.appendChild(fab);D.documentElement.classList.add("ai-fab-on")};
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",mount);else mount();
 })();
