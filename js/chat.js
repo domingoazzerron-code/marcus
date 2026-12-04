@@ -1,4 +1,4 @@
-/* Studio assistant: chat bubble. Off unless CFG.aiEndpoint is set in js/config.js. */
+/* Studio assistant: floating chat bubble on every page that loads this file. Off unless CFG.aiEndpoint is set in js/config.js. */
 (function(){
 "use strict";
 if(typeof CFG==="undefined"||!CFG.aiEndpoint)return;
@@ -61,7 +61,7 @@ D.addEventListener("keydown",function(e){if(panel.hidden)return;
  if(e.key==="Tab"){var f=panel.querySelectorAll("a[href],button:not([disabled]),input:not([disabled])");if(!f.length)return;var a=f[0],z=f[f.length-1];
   if(e.shiftKey&&D.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&D.activeElement===z){e.preventDefault();a.focus()}else if(!panel.contains(D.activeElement)){e.preventDefault();a.focus()}}});
 var mount=function(){D.body.appendChild(panel);
- var so=D.getElementById("sbOpen");
- if(so){var sb=el("button","sb-i sb-search sb-ask");sb.type="button";sb.setAttribute("aria-haspopup","dialog");sb.setAttribute("aria-label","Ask the studio assistant");sb.setAttribute("data-tip","Ask the assistant");sb.innerHTML='<span class="sb-ic">'+ic+'</span><span class="sb-tx">Ask the assistant</span>';sb.onclick=function(){var c=D.getElementById("sbClose");if(D.documentElement.classList.contains("sb-lock")&&c)c.click();open()};so.insertAdjacentElement("afterend",sb);D.documentElement.classList.add("ai-sb")}};
+ var fab=el("button","ai-fab");fab.type="button";fab.setAttribute("aria-haspopup","dialog");fab.setAttribute("aria-label","Ask the studio assistant");fab.title="Ask the assistant";fab.innerHTML=ic;fab.onclick=open;
+ D.body.appendChild(fab);D.documentElement.classList.add("ai-fab-on")};
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",mount);else mount();
 })();
