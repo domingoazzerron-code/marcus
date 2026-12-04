@@ -50,13 +50,27 @@ html.ai-open .wa-fab,html.ai-open .tk-fab,html.ai-open .top,html.ai-open .ai-fab
 html.vt-theme .ai-panel{transition:none}
 @media(prefers-reduced-motion:reduce){.ai-panel,.ai-m,.ai-prompt,.ai-panel.ai-out{animation:none;transition:none}}
 
-/* Floating assistant bubble: bottom right, same size and edge as the other floating buttons */
-.ai-fab{position:fixed;right:1.25rem;bottom:calc(1.25rem + env(safe-area-inset-bottom,0px));z-index:20;display:grid;place-items:center;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:var(--accent);color:var(--bg);cursor:pointer;box-shadow:0 10px 24px -8px rgba(var(--shadow-rgb,17,17,17),.45);transition:transform .35s var(--ease),background .3s var(--ease),bottom .45s var(--ease)}
-.ai-fab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* Floating AI assistant pill: sparkle icon + label, soft pulse so visitors know it is an AI */
+.ai-fab{position:fixed;right:1.25rem;bottom:calc(1.25rem + env(safe-area-inset-bottom,0px));z-index:20;display:flex;align-items:center;gap:.7rem;height:56px;padding:0 1.25rem 0 1rem;border:0;border-radius:999px;background:var(--accent);color:var(--bg);font-family:var(--f-body,system-ui,sans-serif);text-align:left;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.28),0 10px 24px -8px rgba(var(--shadow-rgb,17,17,17),.45);transition:transform .35s var(--ease),background .3s var(--ease),bottom .45s var(--ease)}
+.ai-fab::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--accent);opacity:0;pointer-events:none;animation:aiPulse 2.6s ease-out 1.5s infinite}
+.ai-fab svg{flex:none;width:28px;height:28px;fill:currentColor;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;animation:aiTwinkle 2.6s ease-in-out infinite}
+.ai-fab-t{display:flex;flex-direction:column;line-height:1.15}
+.ai-fab-t b{font-size:.95rem;font-weight:600;letter-spacing:.01em}
+.ai-fab-t small{font-size:.72rem;opacity:.75;margin-top:2px}
+@keyframes aiPulse{0%{opacity:.55;transform:scale(1)}80%,100%{opacity:0;transform:scale(1.28,1.5)}}
+@keyframes aiTwinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.12) rotate(8deg)}}
 @media(hover:hover){.ai-fab:hover{transform:translateY(-2px);background:var(--brass)}}
-.ai-fab:active{transform:scale(.94)}
+.ai-fab:active{transform:scale(.96)}
 .ai-fab:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 html:not(.fab-seen) .ai-fab{animation:fabIn .55s var(--ease-out) .08s both}
-@media(max-width:520px){.ai-fab{width:44px;height:44px;right:.75rem;bottom:calc(.9rem + env(safe-area-inset-bottom,0px))}.ai-fab svg{width:22px;height:22px}}
-@media(min-width:761px){html.ai-fab-on .f-base{padding-right:4.5rem}}
-@media(prefers-reduced-motion:reduce){.ai-fab{transition:none}html:not(.fab-seen) .ai-fab{animation:none}}
+/* greeting bubble */
+.ai-tip{position:fixed;right:1.25rem;bottom:calc(1.25rem + 56px + .9rem + env(safe-area-inset-bottom,0px));z-index:20;display:flex;align-items:flex-start;gap:.5rem;max-width:min(18rem,calc(100vw - 2.5rem));padding:.85rem .6rem .85rem 1rem;border-radius:1rem 1rem .25rem 1rem;background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:0 14px 32px -12px rgba(var(--shadow-rgb,17,17,17),.4);font-family:var(--f-body,system-ui,sans-serif);animation:aiFade .5s ease both}
+.ai-tip[hidden]{display:none}
+.ai-tip-t{margin:0;font-size:.9rem;line-height:1.4}
+.ai-tip-x{flex:none;width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:1.25rem;line-height:1;cursor:pointer}
+.ai-tip-x:hover{color:var(--ink)}
+html.ai-open .ai-tip{display:none!important}
+html.bp-bar-on .ai-tip{bottom:calc(5.5rem + 56px + .9rem + env(safe-area-inset-bottom,0px))}
+@media(max-width:520px){.ai-fab{height:48px;padding:0 1rem 0 .8rem;gap:.5rem;right:.75rem;bottom:calc(.9rem + env(safe-area-inset-bottom,0px))}.ai-fab svg{width:24px;height:24px}.ai-fab-t small{display:none}.ai-fab-t b{font-size:.88rem}.ai-tip{right:.75rem;bottom:calc(.9rem + 48px + .8rem + env(safe-area-inset-bottom,0px))}html.bp-bar-on .ai-tip{bottom:calc(5.5rem + 48px + .8rem + env(safe-area-inset-bottom,0px))}}
+@media(min-width:761px){html.ai-fab-on .f-base{padding-right:13rem}}
+@media(prefers-reduced-motion:reduce){.ai-fab,.ai-fab svg,.ai-tip{transition:none;animation:none}.ai-fab::before{animation:none;display:none}html:not(.fab-seen) .ai-fab{animation:none}}
