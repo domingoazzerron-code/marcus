@@ -67,4 +67,4 @@ a[data-test]::after,.faq-cta::after,.stp-r dd a::after,.abx-cta p a::after{conte
 }
 
 /* Recent work: smaller player on desktop */
-@media(min-width:1024px){.wbox{max-width:46rem}}
+@media(min-width:1024px){.wbox{max-width:56rem}}
