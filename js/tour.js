@@ -33,7 +33,7 @@
     { at: '#sb .sb-nav a[href="portfolio.html"]', side: true,
       say: function () { return "Portfolio: see " + count(/highlight/i, "highlight film", "highlight films") + " and " + count(/teaser/i, "teaser", "teasers") + "."; } },
     { at: '#sb .sb-nav a[href="pricing.html"]', side: true, say: "Pricing: teasers from $85, highlight films from $200." },
-    { at: '#hero .s-btns a[href="contact.html"]', say: "Ready? Start your brief. We reply within a day." }
+    { at: '#hero .s-btns a[href="contact.html"]', say: "Ready? Start your brief. We reply within one business day." }
   ];
 
   var D = document,

@@ -168,7 +168,7 @@ const payload=()=>{const o={name:name(),first_name:$("bn").value.trim(),last_nam
  if(CFG.formKey){o.access_key=CFG.formKey;o.subject=o._subject}
  return Object.fromEntries(Object.entries(o).filter(([,v])=>v))};
 f.addEventListener("submit",async e=>{e.preventDefault();if(!ok())return;
- if(f.elements._gotcha&&f.elements._gotcha.value){msg.textContent="Thank you! Your message is in. We’ll reply within a day.";return}
+ if(f.elements._gotcha&&f.elements._gotcha.value){msg.textContent="Thank you! Your message is in. We’ll reply within one business day.";return}
  if(!CFG.formEndpoint){track("Brief Submit",{method:"email"});
   msg.textContent="Opening your email app. If nothing opens, email us at "+TO+".";location.href=mailto();return}
  btn.disabled=true;btn.textContent="Sending…";

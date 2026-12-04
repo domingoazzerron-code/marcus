@@ -38,7 +38,7 @@ var start=function(){if(started)return;started=true;
 var fallback=function(){bubble("bot","Sorry, I couldn't reach the assistant. You can send your brief or email "+MAIL+".");addLinks([{key:"brief",label:"Send your brief",href:"contact.html"},{key:"email",label:"Email us"}])};
 var send=function(q){q=String(q||"").trim().slice(0,MAX);if(!q||busy)return;
  var now=Date.now();if(now-last<700)return;last=now;
- if(asked>=CAP){bubble("bot","That's a lot of questions for one visit. Please send your brief or email "+MAIL+" and we'll reply within a day.");addLinks([{key:"brief",label:"Send your brief",href:"contact.html"}]);return}
+ if(asked>=CAP){bubble("bot","That's a lot of questions for one visit. Please send your brief or email "+MAIL+" and we'll reply within one business day.");addLinks([{key:"brief",label:"Send your brief",href:"contact.html"}]);return}
  asked++;chips.hidden=true;panel.classList.remove("ai-fresh");var pr=log.querySelector(".ai-prompt");if(pr)pr.remove();bubble("user",q);hist.push({role:"user",content:q});inp.value="";busy=true;go.disabled=true;
  var wait=bubble("bot","Typing…");wait.classList.add("ai-wait");
  var ac=new AbortController(),to=setTimeout(function(){ac.abort()},25000);
