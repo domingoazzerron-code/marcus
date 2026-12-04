@@ -9,7 +9,7 @@ var wa=CFG.whatsapp?"https://wa.me/"+String(CFG.whatsapp).replace(/\D/g,""):"";
 var MAIL="marcusweddingstudio@gmail.com";
 var ok=/^(contact|pricing|terms|privacy|portfolio|tools|guides|collab|how-to-prep-wedding-footage-for-an-editor|how-to-outsource-wedding-video-editing|how-much-does-wedding-video-editing-cost)\.html$/;
 var el=function(t,c,x){var n=D.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
-var ic='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5h16v10H12l-4.5 4v-4H4z"/><path d="M8.5 10.5h7"/></svg>';
+var ic='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="ai-star" d="M10 3.5l1.9 5.1 5.1 1.9-5.1 1.9L10 17.5l-1.9-5.1L3 10.5l5.1-1.9z"/><path class="ai-star" d="M18.5 3v4M16.5 5h4M18 15.5v5M15.5 18h5"/></svg>';
 var from=null;
 var panel=el("section","ai-panel");panel.setAttribute("role","dialog");panel.setAttribute("aria-modal","true");panel.setAttribute("aria-label","Studio assistant");panel.hidden=true;
 var head=el("header","ai-head"),ht=el("div","ai-ht");ht.appendChild(el("strong","","Studio assistant"));ht.appendChild(el("small","","AI · answers from this website"));
@@ -61,7 +61,15 @@ D.addEventListener("keydown",function(e){if(panel.hidden)return;
  if(e.key==="Tab"){var f=panel.querySelectorAll("a[href],button:not([disabled]),input:not([disabled])");if(!f.length)return;var a=f[0],z=f[f.length-1];
   if(e.shiftKey&&D.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&D.activeElement===z){e.preventDefault();a.focus()}else if(!panel.contains(D.activeElement)){e.preventDefault();a.focus()}}});
 var mount=function(){D.body.appendChild(panel);
- var fab=el("button","ai-fab");fab.type="button";fab.setAttribute("aria-haspopup","dialog");fab.setAttribute("aria-label","Ask the studio assistant");fab.title="Ask the assistant";fab.innerHTML=ic;fab.onclick=open;
- D.body.appendChild(fab);D.documentElement.classList.add("ai-fab-on")};
+ var fab=el("button","ai-fab");fab.type="button";fab.setAttribute("aria-haspopup","dialog");fab.setAttribute("aria-label","Ask the AI assistant");fab.title="Ask the AI assistant";
+ fab.innerHTML=ic+'<span class="ai-fab-t"><b>AI Assistant</b><small>Ask me anything</small></span>';
+ var tip=el("div","ai-tip");tip.setAttribute("role","status");tip.hidden=true;
+ var tt=el("p","ai-tip-t","Hi! I'm the studio's AI assistant. Ask me about pricing and turnaround.");var tx=el("button","ai-tip-x","×");tx.type="button";tx.setAttribute("aria-label","Dismiss");tip.appendChild(tt);tip.appendChild(tx);
+ var seen=0;try{seen=sessionStorage.getItem("ai-tip")}catch(e){}
+ var hide=function(){tip.hidden=true;try{sessionStorage.setItem("ai-tip","1")}catch(e){}};
+ var tm=0;if(!seen){tm=setTimeout(function(){if(panel.hidden)tip.hidden=false},4500);setTimeout(function(){if(!tip.hidden)hide()},16000)}
+ tx.onclick=function(e){e.stopPropagation();hide()};
+ fab.onclick=function(){clearTimeout(tm);hide();open()};
+ D.body.appendChild(fab);D.body.appendChild(tip);D.documentElement.classList.add("ai-fab-on")};
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",mount);else mount();
 })();
