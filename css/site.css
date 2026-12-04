@@ -65,3 +65,6 @@ a[data-test]::after,.faq-cta::after,.stp-r dd a::after,.abx-cta p a::after{conte
 .f-links a{transition:color .25s var(--ease),transform .3s var(--ease)}
 .f-links a:hover{transform:translateX(3px)}
 }
+
+/* Recent work: smaller player on desktop */
+@media(min-width:1024px){.wbox{max-width:46rem}}
