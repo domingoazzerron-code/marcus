@@ -227,4 +227,16 @@ dlg.addEventListener("click",function(e){if(e.target===dlg)closeS()});
 addEventListener("keydown",function(e){
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();dlg.open?closeS():openS()}
 });
+
+/* ---- icon motion: hover (mouse), tap (touch), keyboard focus, drawer entrance, typing in search ---- */
+var rmq=matchMedia("(prefers-reduced-motion:reduce)");
+var go=function(n){if(!n||rmq.matches)return;n.classList.remove("ic-go");void n.offsetWidth;n.classList.add("ic-go");clearTimeout(n._ic);n._ic=setTimeout(function(){n.classList.remove("ic-go")},900)};
+var hot=".sb-i,.sb-btn,.sb-toggle,.sb-close,.sb-mark";
+aside.addEventListener("pointerover",function(e){if(e.pointerType==="touch")return;var t=e.target.closest(hot);if(t&&!t.contains(e.relatedTarget))go(t)});
+aside.addEventListener("pointerdown",function(e){if(e.pointerType!=="touch")return;go(e.target.closest(hot))});
+aside.addEventListener("focusin",function(e){var t=e.target.closest(hot);if(t&&e.target.matches(":focus-visible"))go(t)});
+[].forEach.call(aside.querySelectorAll(".sb-search,.sb-cta,.sb-nav .sb-i"),function(n,i){n.style.setProperty("--i",i)});
+q.addEventListener("input",function(){go(dlg.querySelector(".sb-sr-in"))});
+list.addEventListener("pointerdown",function(e){if(e.pointerType==="touch")go(e.target.closest("li"))});
+var pick0=pick;pick=function(i){pick0(i);go(list.children[sel])};
 })();
