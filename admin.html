@@ -194,16 +194,23 @@ textarea.in{min-height:96px;resize:vertical;line-height:1.45}
 .tbl .body{max-width:none;padding:0 1.1rem 1.2rem calc(1.1rem + 2.8rem);border-top:0}
 .tbl .sk{border-radius:0;height:56px}.tbl .empty{border:0;border-radius:0}
 @media(max-width:1100px){.tbl{--cols:2rem minmax(7.5rem,8rem) minmax(0,1fr) 6.5rem 5.5rem 6.8rem 6rem}:is(.th,.hd)>:nth-child(5){display:none}}
+.ib2,.strip,.scrim{display:none}
+.ib2 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 @media(max-width:860px){
  .shell{display:block}
- .side{position:static;height:auto;gap:.7rem;border-right:0;border-bottom:1px solid var(--line);padding:calc(.9rem + env(safe-area-inset-top)) max(1.1rem,env(safe-area-inset-left)) .9rem}
- .brand{padding:0}.gl{display:none}
- .nav,.sl,.sfoot{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;margin-inline:-1.1rem;padding-inline:1.1rem}
- .nav::-webkit-scrollbar,.sl::-webkit-scrollbar,.sfoot::-webkit-scrollbar{display:none}
- .sfoot{margin-top:0;padding-top:0;border-top:0}
- .ni,.side .chip,.side #out{width:auto;flex:none;border:1px solid var(--line);border-radius:999px;min-height:36px;padding:.35rem .9rem;white-space:nowrap}
- .ni[aria-selected=true],.side .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
- .main{padding:1.1rem 1.1rem calc(3rem + env(safe-area-inset-bottom))}
+ .side{position:fixed;inset:0 auto 0 0;z-index:40;width:min(86vw,300px);height:100dvh;visibility:hidden;transform:translateX(-102%);transition:transform .25s var(--ease),visibility 0s .25s}
+ body.nav-open .side{visibility:visible;transform:none;transition-delay:0s;box-shadow:0 0 60px rgba(0,0,0,.35)}
+ .scrim{display:block;position:fixed;inset:0;z-index:39;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s}
+ body.nav-open .scrim{opacity:1;pointer-events:auto}
+ body.nav-open{overflow:hidden}
+ .main{padding:0 0 calc(3rem + env(safe-area-inset-bottom))}
+ .main>section{padding:.9rem 1rem 0}
+ .mhead{position:sticky;top:0;z-index:10;padding:env(safe-area-inset-top) 1rem 0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+ .mh{min-height:52px;margin:0;align-items:center;gap:.6rem}.mh h1{font-size:1.3rem}.mh p{white-space:nowrap}
+ .ib2{display:grid;place-items:center;flex:none;width:40px;height:40px;border:0;border-radius:10px;background:none;color:var(--ink);cursor:pointer;margin-left:-.55rem}
+ .ib2.add2{width:36px;height:36px;margin:0 -.1rem 0 auto;border-radius:50%;background:var(--ink);color:var(--bg)}
+ .strip{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;margin-inline:-1rem;padding:.1rem 1rem .7rem}
+ .strip::-webkit-scrollbar{display:none}.strip .chip{flex:none}.strip:empty{display:none}
 }
 @media(max-width:760px){
  .th{display:none}
@@ -230,7 +237,7 @@ textarea.in{min-height:96px;resize:vertical;line-height:1.45}
 </section>
 
 <div id="app" class="shell" hidden>
-  <aside class="side">
+  <aside class="side" id="side">
     <div class="brand"><b>Marcus Wedding Studio</b><small id="upd">Loading…</small></div>
     <button class="btn sm" id="add" type="button">+ Add inquiry</button>
     <nav class="nav" role="tablist" aria-label="Views">
@@ -246,9 +253,17 @@ textarea.in{min-height:96px;resize:vertical;line-height:1.45}
       <button class="ni" id="out" type="button"><svg viewBox="0 0 24 24"><path d="M9 4H5v16h4"/><path d="M16 8l4 4-4 4M20 12H9"/></svg><span>Sign out</span></button>
     </div>
   </aside>
+  <div class="scrim" id="scrim"></div>
 
   <main class="main">
-    <div class="mh"><h1 id="ptitle">Inquiries</h1><p id="psub"></p></div>
+    <div class="mhead">
+      <div class="mh">
+        <button class="ib2" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <h1 id="ptitle">Inquiries</h1><p id="psub"></p>
+        <button class="ib2 add2" id="add2" type="button" aria-label="Add inquiry"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      </div>
+      <div class="strip" id="strip"></div>
+    </div>
     <section id="p-inq">
       <div class="tbar">
         <input class="in" id="q" type="search" placeholder="Search name, email, message…" aria-label="Search">
@@ -415,7 +430,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&tok)poll(
 $("refresh").onclick=()=>load(true).catch(e=>toast(e.message));
 
 /* ---------- tabs and theme ---------- */
-const setTab=t=>{tab=t;$("sg").hidden=t!=="inq";$("ptitle").textContent=t==="inq"?"Inquiries":"Dashboard";$("t-inq").setAttribute("aria-selected",t==="inq");$("t-dash").setAttribute("aria-selected",t==="dash");$("p-inq").hidden=t!=="inq";$("p-dash").hidden=t!=="dash";render()};
+const setTab=t=>{tab=t;$("sg").hidden=$("strip").hidden=t!=="inq";$("ptitle").textContent=t==="inq"?"Inquiries":"Dashboard";$("t-inq").setAttribute("aria-selected",t==="inq");$("t-dash").setAttribute("aria-selected",t==="dash");$("p-inq").hidden=t!=="inq";$("p-dash").hidden=t!=="dash";render()};
 $("t-inq").onclick=()=>setTab("inq");$("t-dash").onclick=()=>setTab("dash");
 const MOON='<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',SUN='<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M4.6 4.6L6 6M18 18l1.4 1.4M3 12h2M19 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/>';
 const curTheme=()=>document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
@@ -436,8 +451,12 @@ const pick=(base)=>{
 const renderChips=base=>{const cnt={all:base.length,follow:base.filter(fuDue).length,due:base.filter(soon).length};ST.forEach(s=>cnt[s]=base.filter(i=>i.st===s).length);
   /* "Follow up" and "Due soon" only show when something needs you */
   const keys=fType==="chat"?[]:["all",...(cnt.follow||fStatus==="follow"?["follow"]:[]),...(cnt.due||fStatus==="due"?["due"]:[]),...ST];
-  $("chips").innerHTML=keys.map(s=>'<button class="chip" data-s="'+s+'" aria-pressed="'+(fStatus===s)+'">'+LBL[s]+' <b>'+cnt[s]+'</b></button>').join("")};
-$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;fStatus=b.dataset.s;render()});
+  $("chips").innerHTML=$("strip").innerHTML=keys.map(s=>'<button class="chip" data-s="'+s+'" aria-pressed="'+(fStatus===s)+'">'+LBL[s]+' <b>'+cnt[s]+'</b></button>').join("")};
+["chips","strip"].forEach(id=>$(id).addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;fStatus=b.dataset.s;render()}));
+const nav=o=>{document.body.classList.toggle("nav-open",o);$("menu").setAttribute("aria-expanded",o)};
+$("menu").onclick=()=>{nav(true);$("side").querySelector(".ni,.btn").focus()};$("scrim").onclick=()=>nav(false);$("add2").onclick=()=>$("add").click();
+$("side").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!/^(theme|refresh)$/.test(b.id))nav(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")nav(false)});
 $("so").addEventListener("change",e=>{fSort=e.target.value;render()});
 $("tplOpen").onclick=()=>openTpl();
 $("q").addEventListener("input",e=>{fQ=e.target.value.trim();render()});
