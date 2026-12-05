@@ -152,6 +152,68 @@ textarea.in{min-height:96px;resize:vertical;line-height:1.45}
  .empty{padding:2.2rem 1rem}
 }
 @media(max-width:360px){.kpis{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- layout: sidebar + table ---------- */
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100dvh}
+.side{position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:1rem;padding:calc(1.1rem + env(safe-area-inset-top)) .8rem calc(1rem + env(safe-area-inset-bottom)) max(.8rem,env(safe-area-inset-left));border-right:1px solid var(--line);background:var(--card);overflow-y:auto}
+.brand{padding:.1rem .65rem .2rem}.brand b{display:block;font:400 1.3rem/1.15 var(--f-display);letter-spacing:-.02em}.brand small{display:block;margin-top:.25rem;color:var(--muted);font-size:.76rem}
+.nav,.sl{display:grid;gap:2px;align-content:start}
+.gl{margin:0;padding:0 .65rem .3rem;color:var(--muted);font-size:.78rem;font-weight:600}
+.ni,.side .chip{appearance:none;display:flex;align-items:center;gap:.6rem;width:100%;min-height:36px;padding:.4rem .65rem;border:0;border-radius:9px;background:none;color:var(--ink);font-size:.9rem;font-weight:500;text-align:left;cursor:pointer}
+.ni svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ni.spin svg{animation:sp .8s linear infinite}
+@media(hover:hover){.ni:hover,.side .chip:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}}
+.ni[aria-selected=true],.side .chip[aria-pressed=true]{background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink);font-weight:600}
+.side .chip b,.ct{margin-left:auto;font-weight:500;font-variant-numeric:tabular-nums}.side .chip b{opacity:.6}
+.ct{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--info);color:var(--bg);font-size:.72rem;font-weight:600;display:inline-grid;place-items:center}
+.side .chip::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid var(--muted);flex:none}
+.side .chip[data-s=new]::before{background:var(--info);border-color:var(--info)}.side .chip[data-s=replied]::before,.side .chip[data-s=follow]::before,.side .chip[data-s=due]::before{background:var(--warn);border-color:var(--warn)}
+.side .chip[data-s=booked]::before{background:var(--ok);border-color:var(--ok)}.side .chip[data-s=lost]::before{background:var(--bad);border-color:var(--bad)}.side .chip[data-s=archived]::before{background:var(--muted);border-color:var(--muted);opacity:.6}
+.sfoot{margin-top:auto;display:grid;gap:2px;padding-top:.7rem;border-top:1px solid var(--line)}
+.side #out{width:100%;height:auto;min-height:36px;padding:.4rem .65rem;border-radius:9px}.side #out span{display:inline}
+.main{min-width:0;padding:calc(1.5rem + env(safe-area-inset-top)) max(1.6rem,env(safe-area-inset-right)) calc(4rem + env(safe-area-inset-bottom)) 1.6rem}
+.main>section{max-width:1240px}
+.mh{display:flex;align-items:baseline;gap:.8rem;margin-bottom:1.1rem}.mh h1{font-size:1.7rem}.mh p{margin:0;color:var(--muted);font-size:.86rem}
+.tbar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.9rem}
+.tbar .in{width:auto;min-height:40px;padding:.4rem .85rem;border-radius:10px}.tbar #q{flex:1 1 240px}
+.tbl{--cols:2rem minmax(7.5rem,8rem) minmax(0,2.4fr) 6.5rem minmax(0,1.2fr) 5.5rem 6.8rem 6rem;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.th,.hd{display:grid;grid-template-columns:var(--cols);gap:.8rem;align-items:center}
+.th{padding:.6rem 1.1rem;border-bottom:1px solid var(--line);background:var(--card);color:var(--muted);font-size:.78rem;font-weight:600}
+.th>:nth-child(6),.th>:last-child{text-align:right}
+.tbl .list{display:block}
+.tbl .card{border:0;border-top:1px solid var(--line);border-radius:0;background:none}.tbl .card:first-child{border-top:0}
+.tbl .card.open{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+@media(hover:hover){.tbl .card:not(.open):hover{border-color:var(--line);background:color-mix(in srgb,var(--ink) 3%,transparent)}}
+.hd{min-height:56px;padding:.7rem 1.1rem}.hd>*{min-width:0}
+.c-n{color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums}
+.st{display:flex;align-items:center;gap:.55rem;font-size:.86rem;font-weight:500}.st .sd{margin:0;align-self:center;flex:none}
+.c-nm .nm{font-size:.95rem}.tbl .nm em{text-transform:none;letter-spacing:0}
+.c-t,.c-a{color:var(--muted);font-size:.86rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c-q{text-align:right;font-size:.88rem;font-weight:600;font-variant-numeric:tabular-nums}.c-q.ok{color:var(--ok)}
+.tbl .tm{text-align:right}
+.tbl .body{max-width:none;padding:0 1.1rem 1.2rem calc(1.1rem + 2.8rem);border-top:0}
+.tbl .sk{border-radius:0;height:56px}.tbl .empty{border:0;border-radius:0}
+@media(max-width:1100px){.tbl{--cols:2rem minmax(7.5rem,8rem) minmax(0,1fr) 6.5rem 5.5rem 6.8rem 6rem}:is(.th,.hd)>:nth-child(5){display:none}}
+@media(max-width:860px){
+ .shell{display:block}
+ .side{position:static;height:auto;gap:.7rem;border-right:0;border-bottom:1px solid var(--line);padding:calc(.9rem + env(safe-area-inset-top)) max(1.1rem,env(safe-area-inset-left)) .9rem}
+ .brand{padding:0}.gl{display:none}
+ .nav,.sl,.sfoot{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;margin-inline:-1.1rem;padding-inline:1.1rem}
+ .nav::-webkit-scrollbar,.sl::-webkit-scrollbar,.sfoot::-webkit-scrollbar{display:none}
+ .sfoot{margin-top:0;padding-top:0;border-top:0}
+ .ni,.side .chip,.side #out{width:auto;flex:none;border:1px solid var(--line);border-radius:999px;min-height:36px;padding:.35rem .9rem;white-space:nowrap}
+ .ni[aria-selected=true],.side .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+ .main{padding:1.1rem 1.1rem calc(3rem + env(safe-area-inset-bottom))}
+}
+@media(max-width:760px){
+ .th{display:none}
+ .tbl{--cols:auto minmax(0,1fr) auto}
+ .hd{gap:.3rem .8rem;padding:.9rem}.hd>.c-n,.hd>.c-t,.hd>.c-a,.hd>.c-q{display:none}
+ .hd .st{grid-column:1;grid-row:1}.hd .st .lb{display:none}.hd .sd{margin-top:.1rem}
+ .hd .c-nm{grid-column:2;grid-row:1}.hd .tm{grid-column:3;grid-row:1;text-align:right;white-space:nowrap}
+ .hd .c-d{grid-column:2/-1}.hd .c-d:empty{display:none}
+ .tbl .body{padding:0 .9rem 1rem}
+}
 </style>
 </head>
 <body>
@@ -167,36 +229,36 @@ textarea.in{min-height:96px;resize:vertical;line-height:1.45}
   </form>
 </section>
 
-<div id="app" hidden>
-  <header class="top">
-    <div class="wrap">
-      <div class="bar">
-        <div><h1>Inquiries</h1><small><span>Marcus Wedding Studio · </span><span id="upd">Loading…</span></small></div>
-        <div class="tools">
-          <button class="ib" id="refresh" aria-label="Refresh" title="Refresh"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
-          <button class="ib" id="theme" aria-label="Switch light or dark" title="Light / dark"><svg viewBox="0 0 24 24" id="themeic"></svg></button>
-          <button class="btn ghost sm" id="out" aria-label="Sign out"><svg viewBox="0 0 24 24"><path d="M9 4H5v16h4"/><path d="M16 8l4 4-4 4M20 12H9"/></svg><span>Sign out</span></button>
-        </div>
-      </div>
-      <div class="tabs" role="tablist">
-        <button class="tab" role="tab" id="t-inq" aria-selected="true">Inquiries<span class="dot" id="newdot" hidden>0</span></button>
-        <button class="tab" role="tab" id="t-dash" aria-selected="false">Dashboard</button>
-      </div>
+<div id="app" class="shell" hidden>
+  <aside class="side">
+    <div class="brand"><b>Marcus Wedding Studio</b><small id="upd">Loading…</small></div>
+    <button class="btn sm" id="add" type="button">+ Add inquiry</button>
+    <nav class="nav" role="tablist" aria-label="Views">
+      <button class="ni" role="tab" id="t-inq" aria-selected="true">Inquiries<b class="ct" id="newdot" hidden>0</b></button>
+      <button class="ni" role="tab" id="t-dash" aria-selected="false">Dashboard</button>
+    </nav>
+    <div id="sg"><p class="gl">Status</p><div class="sl" id="chips"></div></div>
+    <div class="sfoot">
+      <button class="ni" id="tplOpen" type="button">Reply templates</button>
+      <button class="ni" id="csv" type="button" title="Download the inquiries shown in the table as a spreadsheet file">Export CSV</button>
+      <button class="ni" id="refresh" type="button" title="Refresh"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span>Refresh</span></button>
+      <button class="ni" id="theme" type="button" title="Light / dark"><svg viewBox="0 0 24 24" id="themeic"></svg><span>Light / dark</span></button>
+      <button class="ni" id="out" type="button"><svg viewBox="0 0 24 24"><path d="M9 4H5v16h4"/><path d="M16 8l4 4-4 4M20 12H9"/></svg><span>Sign out</span></button>
     </div>
-  </header>
+  </aside>
 
-  <main class="wrap">
+  <main class="main">
+    <div class="mh"><h1 id="ptitle">Inquiries</h1><p id="psub"></p></div>
     <section id="p-inq">
-      <div class="tb">
-        <div class="chips" id="chips"></div>
-        <div class="row2">
-          <input class="in" id="q" type="search" placeholder="Search name, email, message…" aria-label="Search">
-          <select class="in" id="ty" aria-label="Type"><option value="main">Briefs and project details</option><option value="brief">Briefs only</option><option value="details">Project details only</option><option value="chat">Chat questions</option><option value="all">Everything</option></select>
-          <button class="btn sm" id="add" type="button">+ Add inquiry</button>
-          <button class="btn ghost sm" id="csv" type="button" title="Download the inquiries shown below as a spreadsheet file">Export CSV</button>
-        </div>
+      <div class="tbar">
+        <input class="in" id="q" type="search" placeholder="Search name, email, message…" aria-label="Search">
+        <select class="in" id="ty" aria-label="Type"><option value="main">Briefs and project details</option><option value="brief">Briefs only</option><option value="details">Project details only</option><option value="chat">Chat questions</option><option value="all">Everything</option></select>
+        <select class="in" id="so" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="dl">Deadline soonest</option><option value="q">Highest quote</option></select>
       </div>
-      <div class="list" id="list"></div>
+      <div class="tbl">
+        <div class="th"><span>#</span><span>Status</span><span>Name</span><span>Type</span><span>Asked about</span><span>Quote</span><span>Deadline</span><span>Received</span></div>
+        <div class="list" id="list"></div>
+      </div>
     </section>
 
     <section id="p-dash" hidden>
@@ -258,7 +320,7 @@ const LBL={new:"New",replied:"Replied",booked:"Booked",lost:"Lost",archived:"Arc
 const TY={brief:"Brief",details:"Project details",chat:"Chat"};
 const SRC=["WhatsApp","Messenger","Instagram","Email","Phone call","Referral","Other"];
 const DAY=864e5,FU=3*DAY;
-let tok="",items=[],ver="0",tab="inq",fStatus="all",fType="main",fQ="",range=30,open=null,cache={},timer=0,first=true;
+let tok="",items=[],ver="0",tab="inq",fStatus="all",fType="main",fQ="",fSort="new",range=30,open=null,cache={},timer=0,first=true;
 
 /* ---------- API ---------- */
 const api=async(action,extra)=>{
@@ -353,7 +415,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&tok)poll(
 $("refresh").onclick=()=>load(true).catch(e=>toast(e.message));
 
 /* ---------- tabs and theme ---------- */
-const setTab=t=>{tab=t;$("t-inq").setAttribute("aria-selected",t==="inq");$("t-dash").setAttribute("aria-selected",t==="dash");$("p-inq").hidden=t!=="inq";$("p-dash").hidden=t!=="dash";render()};
+const setTab=t=>{tab=t;$("sg").hidden=t!=="inq";$("ptitle").textContent=t==="inq"?"Inquiries":"Dashboard";$("t-inq").setAttribute("aria-selected",t==="inq");$("t-dash").setAttribute("aria-selected",t==="dash");$("p-inq").hidden=t!=="inq";$("p-dash").hidden=t!=="dash";render()};
 $("t-inq").onclick=()=>setTab("inq");$("t-dash").onclick=()=>setTab("dash");
 const MOON='<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',SUN='<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M4.6 4.6L6 6M18 18l1.4 1.4M3 12h2M19 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/>';
 const curTheme=()=>document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
@@ -376,25 +438,36 @@ const renderChips=base=>{const cnt={all:base.length,follow:base.filter(fuDue).le
   const keys=fType==="chat"?[]:["all",...(cnt.follow||fStatus==="follow"?["follow"]:[]),...(cnt.due||fStatus==="due"?["due"]:[]),...ST];
   $("chips").innerHTML=keys.map(s=>'<button class="chip" data-s="'+s+'" aria-pressed="'+(fStatus===s)+'">'+LBL[s]+' <b>'+cnt[s]+'</b></button>').join("")};
 $("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;fStatus=b.dataset.s;render()});
+$("so").addEventListener("change",e=>{fSort=e.target.value;render()});
+$("tplOpen").onclick=()=>openTpl();
 $("q").addEventListener("input",e=>{fQ=e.target.value.trim();render()});
 $("ty").addEventListener("change",e=>{fType=e.target.value;fStatus="all";render()});
 
 const renderList=()=>{
   const base=shown();renderChips(base);
-  const rows=pick(base);
+  const SORTS={old:(a,b)=>a.ts-b.ts,dl:(a,b)=>(due(a)?due(a).ts:1e15)-(due(b)?due(b).ts:1e15),q:(a,b)=>(b.q||0)-(a.q||0)};
+  const picked=pick(base),rows=fSort==="new"||!SORTS[fSort]?picked:picked.slice().sort(SORTS[fSort]);
+  $("psub").textContent=rows.length+(fType==="chat"?(rows.length===1?" question":" questions"):(rows.length===1?" inquiry":" inquiries"));
   if(!rows.length){$("list").innerHTML=items.filter(isMain).length||fType==="chat"?'<div class="empty"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><b>Nothing here</b><p>No inquiries match these filters. Try another status or clear the search.</p></div>'
   :'<div class="empty"><svg viewBox="0 0 24 24"><path d="M3.5 6.5h17v11h-17z"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg><b>No inquiries yet</b><p>Briefs and project details appear here within seconds of being sent. To check everything works, send yourself a test brief.</p><a class="btn sm" href="contact.html">Open the contact form</a></div>';return}
   const rel=byEmail();
-  $("list").innerHTML=rows.map(i=>{
+  $("list").innerHTML=rows.map((i,n)=>{
     const o=open===i.k,r=i.em&&rel[i.em.toLowerCase()]||[],other=r.filter(x=>x.ty!==i.ty),d=due(i);
     const title=i.ty==="chat"?(i.m||"Chat question"):(i.nm||i.em||"Unknown");
-    const sub=i.ty==="chat"?"":[i.tp||i.ed,i.m].filter(Boolean).join(" · ");
+    const sub=i.ty==="chat"?"":(i.m||"");
     const tags=(i.src?'<em>'+esc(i.src)+'</em>':'')+(i.nt?'<em>Note</em>':'')
-      +(i.q>0?'<span class="tag'+(i.st==="booked"?" ok":"")+'">'+esc(money(i.q))+'</span>':'')
-      +(d?'<span class="tag '+d.c+'">'+esc(d.t)+'</span>':'')
       +(fuDue(i)?'<span class="tag warn">Follow up</span>':'')
       +(other.length?'<span class="rel">also sent '+esc((TY[other[0].ty]||other[0].ty).toLowerCase())+'</span>':'');
-    return '<article class="card'+(o?" open":"")+'" data-k="'+esc(i.k)+'"><button class="hd" aria-expanded="'+o+'"><span class="sd s-'+esc(i.st)+'" title="'+esc(LBL[i.st]||i.st)+'"></span><div><div class="nm">'+esc(title)+'<em>'+esc(TY[i.ty]||i.ty)+'</em>'+tags+'</div>'+(sub?'<div class="sn">'+esc(sub)+'</div>':'')+'</div><span class="tm'+(late(i)?" late":"")+'" title="'+esc(full(i.ts))+'">'+(late(i)?"Waiting · ":"")+ago(i.ts)+'</span></button>'+(o?'<div class="body" id="b-'+esc(i.k.replace(/:/g,"_"))+'"><p class="sn">Loading…</p></div>':'')+'</article>'}).join("");
+    return '<article class="card'+(o?" open":"")+'" data-k="'+esc(i.k)+'"><button class="hd" aria-expanded="'+o+'">'
+      +'<span class="c-n">'+(n+1)+'</span>'
+      +'<span class="st"><i class="sd s-'+esc(i.st)+'" title="'+esc(LBL[i.st]||i.st)+'"></i><span class="lb">'+esc(LBL[i.st]||i.st)+'</span></span>'
+      +'<div class="c-nm"><div class="nm">'+esc(title)+tags+'</div>'+(sub?'<div class="sn">'+esc(sub)+'</div>':'')+'</div>'
+      +'<span class="c-t">'+esc(TY[i.ty]||i.ty)+'</span>'
+      +'<span class="c-a">'+esc(i.tp||i.ed||"")+'</span>'
+      +'<span class="c-q'+(i.st==="booked"?" ok":"")+'">'+(i.q>0?esc(money(i.q)):"")+'</span>'
+      +'<span class="c-d">'+(d?'<span class="tag '+d.c+'">'+esc(d.t)+'</span>':"")+'</span>'
+      +'<span class="tm'+(late(i)?" late":"")+'" title="'+esc(full(i.ts)+(late(i)?" · waiting over 24 hours":""))+'">'+ago(i.ts)+'</span></button>'
+      +(o?'<div class="body" id="b-'+esc(i.k.replace(/:/g,"_"))+'"><p class="sn">Loading…</p></div>':'')+'</article>'}).join("");
   if(open)fillBody(open)};
 
 /* Save one or more job fields; checks the Worker kept them */
@@ -594,7 +667,7 @@ const renderDash=()=>{
 const render=()=>{
   const n=items.filter(i=>isMain(i)&&i.st==="new").length;
   $("newdot").hidden=!n;$("newdot").textContent=n;document.title=(n?"("+n+") ":"")+"Inquiries | Marcus Wedding Studio";
-  if(tab==="inq")renderList();else renderDash()};
+  if(tab==="inq")renderList();else{renderDash();$("psub").textContent=range?"Last "+range+" days":"All time"}};
 
 /* ---------- boot ---------- */
 try{tok=localStorage.getItem("adminTok")||sessionStorage.getItem("adminTok")||""}catch(e){}
