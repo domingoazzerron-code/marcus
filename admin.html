@@ -51,7 +51,7 @@ main.wrap{padding-top:1.6rem;padding-bottom:calc(4rem + env(safe-area-inset-bott
 .chips{display:flex;flex-wrap:wrap;gap:.45rem}
 .chip{appearance:none;display:inline-flex;gap:.45rem;align-items:center;min-height:36px;padding:.35rem .9rem;border:1px solid var(--line);border-radius:999px;background:transparent;font-size:.86rem;font-weight:500;cursor:pointer}
 .chip b{font-weight:600;opacity:.65}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.row2{display:grid;grid-template-columns:1fr auto;gap:.6rem}@media(max-width:520px){.row2{grid-template-columns:1fr}}
+.row2{display:grid;grid-template-columns:1fr auto auto auto;gap:.6rem}@media(max-width:700px){.row2{grid-template-columns:1fr auto auto}.row2 #q{grid-column:1/-1}}@media(max-width:420px){.row2{grid-template-columns:1fr 1fr}.row2 #ty{grid-column:1/-1}}
 .list{display:grid;gap:.6rem}
 .card{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;transition:border-color .3s,box-shadow .3s}@media(hover:hover){.card:not(.open):hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}}
 .card.open{border-color:var(--accent)}
@@ -75,7 +75,7 @@ dl.f dt{color:var(--muted);font-size:.86rem}dl.f dd{margin:0;white-space:pre-wra
 .link{background:none;border:0;padding:0;text-decoration:underline;color:var(--muted);cursor:pointer;font-size:.86rem}
 /* dashboard */
 .rng{display:flex;gap:.45rem;margin-bottom:1rem;flex-wrap:wrap}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin-bottom:.9rem}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-bottom:.9rem}
 .kpi{padding:1.1rem 1.2rem;border:1px solid var(--line);border-radius:18px;background:var(--card)}
 .kpi small{display:block;color:var(--muted);font-size:.8rem;letter-spacing:.04em}.kpi b{display:block;margin-top:.3rem;font:300 2.3rem/1 var(--f-display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .kpi span{display:block;margin-top:.35rem;color:var(--muted);font-size:.8rem}
@@ -99,6 +99,29 @@ dl.f dt{color:var(--muted);font-size:.86rem}dl.f dd{margin:0;white-space:pre-wra
 @keyframes up{from{opacity:0;translate:-50% 10px}}
 .sk{height:62px;border-radius:16px;background:linear-gradient(110deg,var(--card) 30%,color-mix(in srgb,var(--card) 55%,var(--line)) 45%,var(--card) 60%);background-size:200% 100%;animation:sh 1.3s linear infinite}@keyframes sh{to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* labels, job details, follow-ups */
+.tag{display:inline-block;font-weight:600;font-size:.72rem;line-height:1.5;padding:.1rem .55rem;border-radius:999px;background:color-mix(in srgb,var(--c,var(--muted)) 15%,transparent);color:var(--c,var(--muted));white-space:nowrap}
+.tag.ok{--c:var(--ok)}.tag.warn{--c:var(--warn)}.tag.bad{--c:var(--bad)}.tag.info{--c:var(--info)}
+.job{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;margin:1rem 0 .2rem;padding:.9rem;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.job label{display:grid;gap:.3rem;font-size:.8rem;color:var(--muted)}
+.job .in{min-height:42px;padding:.45rem .75rem;border-radius:10px;background:var(--card);color:var(--ink)}
+.fu{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:.8rem 0 .1rem;font-size:.88rem}.fu>span{margin-right:.3rem}
+.fu>span b{font-weight:600}.fu.due>span b{color:var(--warn)}
+select.tpl{width:auto;min-height:34px;padding:.3rem .9rem;border-radius:999px;font-size:.82rem;font-weight:600;background:var(--bg);cursor:pointer}
+.row2 .btn{min-height:48px}
+/* dialogs */
+dialog{width:min(calc(100% - 1.5rem),560px);max-height:calc(100dvh - 1.5rem);padding:0;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog form{display:grid;gap:.85rem;padding:1.4rem}
+dialog h2{font-size:1.55rem}.hint{margin:-.4rem 0 0;color:var(--muted);font-size:.88rem}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}@media(max-width:520px){.fg{grid-template-columns:1fr}}
+.fl{display:grid;gap:.3rem;font-size:.82rem;color:var(--muted)}.fl .in{color:var(--ink)}
+textarea.in{min-height:96px;resize:vertical;line-height:1.45}
+.dacts{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin-top:.2rem}.dacts .sp{flex:1}
+.tpe{display:grid;gap:.55rem;padding:.9rem;border:1px solid var(--line);border-radius:14px;background:var(--bg)}.tpe .in{background:var(--card)}
+.tpe .link{justify-self:start}
+.up{display:grid;gap:0;margin:0;padding:0;list-style:none;font-size:.9rem}.up li{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.55rem 0;border-top:1px solid var(--line)}.up li:first-child{border-top:0}
+.up button{background:none;border:0;padding:0;font-weight:600;text-align:left;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}@media(hover:hover){.up button:hover{text-decoration:underline}}
 
 /* ---------- responsive polish ---------- */
 .chips,.rng{scrollbar-width:none}.chips::-webkit-scrollbar,.rng::-webkit-scrollbar{display:none}
@@ -169,6 +192,8 @@ dl.f dt{color:var(--muted);font-size:.86rem}dl.f dd{margin:0;white-space:pre-wra
         <div class="row2">
           <input class="in" id="q" type="search" placeholder="Search name, email, message…" aria-label="Search">
           <select class="in" id="ty" aria-label="Type"><option value="main">Briefs and project details</option><option value="brief">Briefs only</option><option value="details">Project details only</option><option value="chat">Chat questions</option><option value="all">Everything</option></select>
+          <button class="btn sm" id="add" type="button">+ Add inquiry</button>
+          <button class="btn ghost sm" id="csv" type="button" title="Download the inquiries shown below as a spreadsheet file">Export CSV</button>
         </div>
       </div>
       <div class="list" id="list"></div>
@@ -181,35 +206,121 @@ dl.f dt{color:var(--muted);font-size:.86rem}dl.f dd{margin:0;white-space:pre-wra
   </main>
 </div>
 
+<dialog id="addDlg" aria-labelledby="addT">
+  <form id="addF" novalidate>
+    <h2 id="addT">Add an inquiry</h2>
+    <p class="hint">For leads from WhatsApp, Messenger, calls or direct emails, so every lead sits in one list.</p>
+    <div class="fg">
+      <label class="fl">Where from<select class="in" name="source" id="aSrc"></select></label>
+      <label class="fl">Received on<input class="in" type="date" name="day" id="aDay"></label>
+      <label class="fl">Name<input class="in" name="name" id="aName" autocomplete="off" required></label>
+      <label class="fl">Studio or company<input class="in" name="company" autocomplete="off"></label>
+      <label class="fl">Email<input class="in" type="email" name="email" autocomplete="off"></label>
+      <label class="fl">Phone or handle<input class="in" name="phone" autocomplete="off"></label>
+      <label class="fl">Asked about<input class="in" name="topic" list="topics" autocomplete="off"></label>
+      <label class="fl">Status<select class="in" name="status"><option value="new">New</option><option value="replied">Replied</option><option value="booked">Booked</option></select></label>
+      <label class="fl">Wedding date<input class="in" type="date" name="wedding"></label>
+      <label class="fl">Deadline<input class="in" type="date" name="deadline"></label>
+      <label class="fl"><span>Quote (<span class="cur"></span>)</span><input class="in" type="number" name="quote" min="0" step="any" inputmode="decimal" placeholder="Optional"></label>
+    </div>
+    <label class="fl">What they said<textarea class="in" name="message" rows="4"></textarea></label>
+    <p class="err" id="addErr" role="alert"></p>
+    <div class="dacts"><span class="sp"></span><button type="button" class="btn ghost sm" data-close>Cancel</button><button class="btn sm" id="addGo">Add inquiry</button></div>
+  </form>
+</dialog>
+<datalist id="topics"></datalist>
+
+<dialog id="tplDlg" aria-labelledby="tplT">
+  <form id="tplF" novalidate>
+    <h2 id="tplT">Reply templates</h2>
+    <p class="hint">These words fill in from the inquiry: {first} {studio} {quote} {edits} {wedding} {deadline} {details_link}. Templates are saved on this device.</p>
+    <div id="tplL" style="display:grid;gap:.7rem"></div>
+    <div class="dacts"><button type="button" class="link" id="tplReset">Reset to the starter set</button><span class="sp"></span><button type="button" class="btn ghost sm" id="tplAdd">Add one</button><button type="button" class="btn ghost sm" data-close>Cancel</button><button class="btn sm">Save</button></div>
+  </form>
+</dialog>
+
 <script src="js/config.js"></script>
 <script>
 (()=>{
 "use strict";
+/* Worker API used by this page (marcus-inquiries):
+   ping · list · get {key} · delete {key}
+   update {key, status?, note?, quote?, wedding?, deadline?, followUp?}   quote: number (0 = none) · wedding/deadline: "YYYY-MM-DD" or "" · followUp: timestamp, or -1 for no reminder
+   add {type:"brief", source, status, quote, ts, data:{name,email,phone,company,topic,message,"Wedding date","Deadline"}}
+   testAlert
+   List items: k ty st nm em su m tp ed hf ts ra nt + q (quote) wd (wedding) dl (deadline) fu (follow-up) src (source of a hand-added lead) */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const EP=(typeof CFG!=="undefined"&&CFG.inquiryEndpoint)||"";
+const CUR=(typeof CFG!=="undefined"&&CFG.currency)||"USD";
 const ST=["new","replied","booked","lost","archived"];
-const LBL={new:"New",replied:"Replied",booked:"Booked",lost:"Lost",archived:"Archived",chat:"Chat"};
+const LBL={new:"New",replied:"Replied",booked:"Booked",lost:"Lost",archived:"Archived",chat:"Chat",follow:"Follow up",due:"Due soon",all:"All"};
 const TY={brief:"Brief",details:"Project details",chat:"Chat"};
+const SRC=["WhatsApp","Messenger","Instagram","Email","Phone call","Referral","Other"];
+const DAY=864e5,FU=3*DAY;
 let tok="",items=[],ver="0",tab="inq",fStatus="all",fType="main",fQ="",range=30,open=null,cache={},timer=0,first=true;
 
 /* ---------- API ---------- */
-const store=()=>{try{return localStorage.getItem("adminTok")?localStorage:sessionStorage}catch(e){return sessionStorage}};
 const api=async(action,extra)=>{
   if(!EP)throw new Error("inquiryEndpoint is empty in js/config.js");
   const r=await fetch(EP,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+tok},body:JSON.stringify({action,...extra})});
   const j=await r.json().catch(()=>({}));
   if(!r.ok){const e=new Error(j.error||("Error "+r.status));e.status=r.status;throw e}
   return j};
+const OLD="The Worker needs the new code for this. See the setup notes.";
 
 /* ---------- helpers ---------- */
 const ago=ts=>{const s=Math.max(0,(Date.now()-ts)/1000);if(s<60)return"just now";if(s<3600)return Math.floor(s/60)+" min ago";if(s<86400)return Math.floor(s/3600)+" h ago";if(s<604800)return Math.floor(s/86400)+" d ago";return new Date(ts).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})};
 const full=ts=>new Date(ts).toLocaleString(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
+const short=ts=>new Date(ts).toLocaleDateString(undefined,{day:"numeric",month:"short"});
+const long=ts=>new Date(ts).toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"});
 const dur=ms=>{const m=ms/60000;if(m<60)return Math.max(1,Math.round(m))+" min";const h=m/60;if(h<48)return h.toFixed(h<10?1:0)+" h";return(h/24).toFixed(1)+" days"};
 const dkey=ts=>{const d=new Date(ts);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
-const toast=m=>{const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)};
+const money=n=>{try{return new Intl.NumberFormat(undefined,{style:"currency",currency:CUR,maximumFractionDigits:n%1?2:0}).format(n)}catch(e){return CUR+" "+n}};
+const toast=m=>{document.querySelectorAll(".toast").forEach(n=>n.remove());const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2800)};
 const isMain=i=>i.ty!=="chat";
-const late=i=>i.ty!=="chat"&&i.st==="new"&&Date.now()-i.ts>864e5;
+const late=i=>i.ty!=="chat"&&i.st==="new"&&Date.now()-i.ts>DAY;
+const day0=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
+const openUrl=u=>{const a=document.createElement("a");a.href=u;document.body.appendChild(a);a.click();a.remove()};
+
+/* Dates typed by clients ("14 June 2027", "June 21", "ASAP") or picked here ("2027-06-21") → midnight timestamp, or null */
+const MON=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
+const parseDay=(s,ahead)=>{s=String(s||"").trim().toLowerCase();if(!s)return null;
+  if(/^(asap|urgent|rush|today)\b/.test(s))return day0();
+  let m=s.match(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/);if(m)return new Date(+m[1],m[2]-1,+m[3]).getTime();
+  let d,mo=-1,y;
+  m=s.match(/\b(\d{1,2})(?:st|nd|rd|th)?(?:\s+of)?[\s-]+([a-z]{3,})\.?,?(?:\s+(\d{4}))?/);
+  if(m&&MON.includes(m[2].slice(0,3))){d=+m[1];mo=MON.indexOf(m[2].slice(0,3));y=m[3]}
+  else{m=s.match(/\b([a-z]{3,})\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b,?(?:\s+(\d{4}))?/);if(m&&MON.includes(m[1].slice(0,3))){d=+m[2];mo=MON.indexOf(m[1].slice(0,3));y=m[3]}}
+  if(mo<0||d<1||d>31)return null;
+  const yr=new Date().getFullYear();let t=new Date(y?+y:yr,mo,d).getTime();
+  if(!y&&ahead&&t<day0()-60*DAY)t=new Date(yr+1,mo,d).getTime();
+  return t};
+const fld=(i,n)=>{const r=cache[i.k];return r&&r.fields&&r.fields[n]||""};
+const dlOf=i=>i.dl!=null?i.dl:fld(i,"Deadline");
+const wdOf=i=>i.wd!=null?i.wd:fld(i,"Wedding date");
+const nice=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||"")?long(parseDay(s)):(s||"");
+/* Deadline label: overdue, due today, due in a few days, or just the date */
+const due=i=>{if(i.ty==="chat"||i.st==="lost"||i.st==="archived")return null;const t=parseDay(dlOf(i),true);if(t==null)return null;const n=Math.round((t-day0())/DAY);
+  if(n<0)return{c:"bad",t:"Overdue "+(-n)+" d",n,ts:t};if(n===0)return{c:"bad",t:"Due today",n,ts:t};if(n<=7)return{c:"warn",t:"Due in "+n+" d",n,ts:t};return{c:"",t:"Due "+short(t),n,ts:t}};
+const soon=i=>{const d=due(i);return!!d&&d.n<=7};
+/* Follow-up: a Replied inquiry nudges you 3 days after your reply, unless you moved the reminder or turned it off (fu = -1) */
+const fuAt=i=>i.ty==="chat"||i.st!=="replied"||i.fu===-1?0:(i.fu>0?i.fu:(i.ra||i.ts)+FU);
+const fuDue=i=>{const t=fuAt(i);return!!t&&t<=Date.now()};
+
+/* ---------- reply templates ---------- */
+const TPL0=[
+ {id:"quote",name:"Quote",subject:"Your quote from Marcus Wedding Studio",body:"Hi {first},\n\nThanks for the details. For {edits}, the total comes to {quote}.\n\nIf that works for you, the next step is the project details form (footage link, music and must-have moments):\n{details_link}\n\nOnce it's in, we'll confirm your delivery date. Any questions, just reply here.\n\nMarcus Wedding Studio"},
+ {id:"footage",name:"Send your footage",subject:"Next step: your footage",body:"Hi {first},\n\nGreat to have you on board! The next step is the project details form. It covers the footage link, music and any must-have moments, and takes about five minutes:\n{details_link}\n\nAs soon as it's in, we'll get started.\n\nMarcus Wedding Studio"},
+ {id:"turnaround",name:"Turnaround",subject:"Re: {subject}",body:"Hi {first},\n\nOur usual turnaround for a teaser or highlight film is 3–4 days from when we receive the footage. If you need it sooner, add your deadline to the project details form and we'll tell you straight away whether we can make it:\n{details_link}\n\nMarcus Wedding Studio"},
+ {id:"follow",name:"Follow-up",subject:"Checking in",body:"Hi {first},\n\nJust checking in on the quote we sent for {edits}. Happy to adjust anything or answer any questions. And if the timing isn't right, no worries at all.\n\nMarcus Wedding Studio"}];
+const tpls=()=>{try{const t=JSON.parse(localStorage.getItem("adminTpl")||"null");if(Array.isArray(t)&&t.length)return t}catch(e){}return TPL0};
+const fill=(s,i,rec)=>{const f=(rec&&rec.fields)||{},nm=(rec&&rec.name)||i.nm||"";
+  const v={first:nm.split(" ")[0]||"there",name:nm||"there",studio:f.company||f["Studio or name"]||nm||"your studio",
+   quote:i.q>0?money(i.q):"[price]",edits:i.ed||f["Edits wanted"]||"your edit",wedding:nice(wdOf(i))||"[wedding date]",deadline:nice(dlOf(i))||"[deadline]",
+   details_link:f.project_details_link||new URL("project-details.html",location.href).href,subject:(rec&&rec.subject)||i.su||"your inquiry"};
+  return String(s||"").replace(/\{(\w+)\}/g,(a,b)=>b in v?v[b]:a)};
+const mailto=(to,subj,body)=>"mailto:"+encodeURIComponent(to).replace(/%40/g,"@")+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
 
 /* ---------- sign in ---------- */
 const showLogin=msg=>{$("app").hidden=true;$("login").hidden=false;$("lerr").textContent=msg||"";clearInterval(timer);setTimeout(()=>$("pw").focus(),50)};
@@ -222,23 +333,26 @@ $("lf").addEventListener("submit",async e=>{e.preventDefault();tok=$("pw").value
   $("lbtn").disabled=true;$("lerr").textContent="";
   try{await api("ping");try{($("rem").checked?localStorage:sessionStorage).setItem("adminTok",tok)}catch(x){}$("pw").value="";await start()}
   catch(err){$("lerr").textContent=err.message}finally{$("lbtn").disabled=false}});
-$("out").onclick=()=>{try{localStorage.removeItem("adminTok");sessionStorage.removeItem("adminTok")}catch(e){}tok="";items=[];showLogin("")};
+$("out").onclick=()=>{try{localStorage.removeItem("adminTok");sessionStorage.removeItem("adminTok")}catch(e){}tok="";items=[];cache={};showLogin("")};
 
 /* ---------- data ---------- */
+const stamp=()=>{$("upd").textContent="Updated "+new Date().toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"})};
 const load=async(quiet)=>{
   $("refresh").classList.add("spin");
   try{const r=await api("list");const before=new Set(items.map(i=>i.k));
     if(!first&&!quiet){const fresh=r.items.filter(i=>isMain(i)&&i.st==="new"&&!before.has(i.k));if(fresh.length)toast(fresh.length+" new "+(fresh.length>1?"inquiries":"inquiry")+" just came in")}
-    items=r.items;ver=r.v;first=false;render();$("upd").textContent="Updated "+new Date().toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"})}
+    items=r.items;ver=r.v;first=false;render();stamp()}
   finally{$("refresh").classList.remove("spin")}};
-const poll=async()=>{if(document.hidden)return;if(document.activeElement&&document.activeElement.classList.contains("note"))return;try{const r=await api("ping");if(r.v!==ver){const before=new Set(items.map(i=>i.k));const j=await api("list");
+/* Don't redraw while you're typing in an open inquiry or a dialog is open */
+const busy=()=>{const a=document.activeElement;return!!(a&&a.closest&&a.closest(".body"))||!!document.querySelector("dialog[open]")};
+const poll=async()=>{if(document.hidden||busy())return;try{const r=await api("ping");if(r.v!==ver){const before=new Set(items.map(i=>i.k));const j=await api("list");
   const fresh=j.items.filter(i=>isMain(i)&&i.st==="new"&&!before.has(i.k));items=j.items;ver=j.v;render();
   if(fresh.length){toast(fresh.length+" new "+(fresh.length>1?"inquiries":"inquiry")+": "+(fresh[0].nm||fresh[0].em||"someone"));}}
-  $("upd").textContent="Updated "+new Date().toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"})}catch(e){if(e.status===401)showLogin("Signed out. Enter the password again.")}};
+  stamp()}catch(e){if(e.status===401)showLogin("Signed out. Enter the password again.")}};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&tok)poll()});
 $("refresh").onclick=()=>load(true).catch(e=>toast(e.message));
 
-/* ---------- tabs ---------- */
+/* ---------- tabs and theme ---------- */
 const setTab=t=>{tab=t;$("t-inq").setAttribute("aria-selected",t==="inq");$("t-dash").setAttribute("aria-selected",t==="dash");$("p-inq").hidden=t!=="inq";$("p-dash").hidden=t!=="dash";render()};
 $("t-inq").onclick=()=>setTab("inq");$("t-dash").onclick=()=>setTab("dash");
 const MOON='<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',SUN='<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M4.6 4.6L6 6M18 18l1.4 1.4M3 12h2M19 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/>';
@@ -251,25 +365,48 @@ themeIcon();
 const byEmail=()=>{const m={};items.forEach(i=>{if(i.em&&isMain(i)){const k=i.em.toLowerCase();(m[k]=m[k]||[]).push(i)}});return m};
 const shown=()=>{const q=fQ.toLowerCase();return items.filter(i=>{
   if(fType==="main"&&!isMain(i))return false;if(fType==="brief"&&i.ty!=="brief")return false;if(fType==="details"&&i.ty!=="details")return false;if(fType==="chat"&&i.ty!=="chat")return false;
-  if(q&&!(i.nm+" "+i.em+" "+i.su+" "+i.m+" "+i.tp).toLowerCase().includes(q))return false;return true})};
-const renderChips=base=>{const cnt={all:base.length};ST.forEach(s=>cnt[s]=base.filter(i=>i.st===s).length);
-  $("chips").innerHTML=(fType==="chat"?[]:["all",...ST]).map(s=>'<button class="chip" data-s="'+s+'" aria-pressed="'+(fStatus===s)+'">'+(s==="all"?"All":LBL[s])+' <b>'+cnt[s]+'</b></button>').join("")};
+  if(q&&![i.nm,i.em,i.su,i.m,i.tp,i.src,i.ed].join(" ").toLowerCase().includes(q))return false;return true})};
+const pick=(base)=>{
+  if(fType==="chat"||fStatus==="all")return base;
+  if(fStatus==="follow")return base.filter(fuDue).sort((a,b)=>fuAt(a)-fuAt(b));
+  if(fStatus==="due")return base.filter(soon).sort((a,b)=>due(a).ts-due(b).ts);
+  return base.filter(i=>i.st===fStatus)};
+const renderChips=base=>{const cnt={all:base.length,follow:base.filter(fuDue).length,due:base.filter(soon).length};ST.forEach(s=>cnt[s]=base.filter(i=>i.st===s).length);
+  /* "Follow up" and "Due soon" only show when something needs you */
+  const keys=fType==="chat"?[]:["all",...(cnt.follow||fStatus==="follow"?["follow"]:[]),...(cnt.due||fStatus==="due"?["due"]:[]),...ST];
+  $("chips").innerHTML=keys.map(s=>'<button class="chip" data-s="'+s+'" aria-pressed="'+(fStatus===s)+'">'+LBL[s]+' <b>'+cnt[s]+'</b></button>').join("")};
 $("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;fStatus=b.dataset.s;render()});
 $("q").addEventListener("input",e=>{fQ=e.target.value.trim();render()});
 $("ty").addEventListener("change",e=>{fType=e.target.value;fStatus="all";render()});
 
 const renderList=()=>{
   const base=shown();renderChips(base);
-  const rows=fType==="chat"?base:base.filter(i=>fStatus==="all"||i.st===fStatus);
+  const rows=pick(base);
   if(!rows.length){$("list").innerHTML=items.filter(isMain).length||fType==="chat"?'<div class="empty"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><b>Nothing here</b><p>No inquiries match these filters. Try another status or clear the search.</p></div>'
   :'<div class="empty"><svg viewBox="0 0 24 24"><path d="M3.5 6.5h17v11h-17z"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg><b>No inquiries yet</b><p>Briefs and project details appear here within seconds of being sent. To check everything works, send yourself a test brief.</p><a class="btn sm" href="contact.html">Open the contact form</a></div>';return}
   const rel=byEmail();
   $("list").innerHTML=rows.map(i=>{
-    const o=open===i.k,r=i.em&&rel[i.em.toLowerCase()]||[],other=r.filter(x=>x.ty!==i.ty);
+    const o=open===i.k,r=i.em&&rel[i.em.toLowerCase()]||[],other=r.filter(x=>x.ty!==i.ty),d=due(i);
     const title=i.ty==="chat"?(i.m||"Chat question"):(i.nm||i.em||"Unknown");
     const sub=i.ty==="chat"?"":[i.tp||i.ed,i.m].filter(Boolean).join(" · ");
-    return '<article class="card'+(o?" open":"")+'" data-k="'+esc(i.k)+'"><button class="hd" aria-expanded="'+o+'"><span class="sd s-'+esc(i.st)+'" title="'+esc(LBL[i.st]||i.st)+'"></span><div><div class="nm">'+esc(title)+'<em>'+esc(TY[i.ty]||i.ty)+'</em>'+(i.nt?'<em>Note</em>':'')+(other.length?'<span class="rel">also sent '+esc(TY[other[0].ty].toLowerCase())+'</span>':'')+'</div>'+(sub?'<div class="sn">'+esc(sub)+'</div>':'')+'</div><span class="tm'+(late(i)?" late":"")+'" title="'+esc(full(i.ts))+'">'+(late(i)?"Waiting · ":"")+ago(i.ts)+'</span></button>'+(o?'<div class="body" id="b-'+esc(i.k.replace(/:/g,"_"))+'"><p class="sn">Loading…</p></div>':'')+'</article>'}).join("");
+    const tags=(i.src?'<em>'+esc(i.src)+'</em>':'')+(i.nt?'<em>Note</em>':'')
+      +(i.q>0?'<span class="tag'+(i.st==="booked"?" ok":"")+'">'+esc(money(i.q))+'</span>':'')
+      +(d?'<span class="tag '+d.c+'">'+esc(d.t)+'</span>':'')
+      +(fuDue(i)?'<span class="tag warn">Follow up</span>':'')
+      +(other.length?'<span class="rel">also sent '+esc((TY[other[0].ty]||other[0].ty).toLowerCase())+'</span>':'');
+    return '<article class="card'+(o?" open":"")+'" data-k="'+esc(i.k)+'"><button class="hd" aria-expanded="'+o+'"><span class="sd s-'+esc(i.st)+'" title="'+esc(LBL[i.st]||i.st)+'"></span><div><div class="nm">'+esc(title)+'<em>'+esc(TY[i.ty]||i.ty)+'</em>'+tags+'</div>'+(sub?'<div class="sn">'+esc(sub)+'</div>':'')+'</div><span class="tm'+(late(i)?" late":"")+'" title="'+esc(full(i.ts))+'">'+(late(i)?"Waiting · ":"")+ago(i.ts)+'</span></button>'+(o?'<div class="body" id="b-'+esc(i.k.replace(/:/g,"_"))+'"><p class="sn">Loading…</p></div>':'')+'</article>'}).join("");
   if(open)fillBody(open)};
+
+/* Save one or more job fields; checks the Worker kept them */
+const save=async(k,obj,prop)=>{const r=await api("update",{key:k,...obj});
+  if(prop&&!(r.item&&prop in r.item)){toast(OLD);return false}
+  patch(r.item);
+  /* keep the cursor where it was after the card redraws */
+  const a=document.activeElement,sel=a&&a.closest&&a.closest(".card.open")&&(a.dataset.f?'[data-f="'+a.dataset.f+'"]':a.classList.contains("note")?".note":"");
+  render();if(sel){const n=document.querySelector(".card.open "+sel);if(n)n.focus()}
+  return true};
+const followUp=async(k,when)=>{if(await save(k,{followUp:when},"fu"))toast(when===-1?"Reminder turned off":"We'll remind you on "+short(when))};
+
 $("list").addEventListener("click",async e=>{
   const card=e.target.closest(".card");if(!card)return;const k=card.dataset.k;
   if(e.target.closest(".hd")){open=open===k?null:k;renderList();return}
@@ -277,79 +414,180 @@ $("list").addEventListener("click",async e=>{
   try{
     if(a==="copy"){await navigator.clipboard.writeText(it.em);toast("Email copied");return}
     if(a==="reply"){if(it.st==="new")await setStatus(k,"replied",true);return}
+    if(a==="fu3"){await followUp(k,day0()+3*DAY+9*36e5);return}
+    if(a==="fu7"){await followUp(k,day0()+7*DAY+9*36e5);return}
+    if(a==="fuoff"){await followUp(k,-1);return}
     if(a==="del"){if(act.dataset.sure!=="1"){act.dataset.sure="1";act.textContent="Tap again to delete";return}
-      await api("delete",{key:k});items=items.filter(x=>x.k!==k);open=null;toast("Deleted");render();return}
+      await api("delete",{key:k});items=items.filter(x=>x.k!==k);delete cache[k];open=null;toast("Deleted");render();return}
     if(ST.includes(a))await setStatus(k,a)}
   catch(err){toast(err.message)}});
 $("list").addEventListener("focusout",async e=>{if(!e.target.classList.contains("note"))return;const k=e.target.closest(".card").dataset.k,v=e.target.value;
   if(cache[k]&&(cache[k].note||"")===v.trim())return;try{const r=await api("update",{key:k,note:v});if(cache[k])cache[k].note=v.trim();patch(r.item);toast("Note saved")}catch(err){toast(err.message)}});
+$("list").addEventListener("change",async e=>{
+  const t=e.target;
+  if(t.classList.contains("tpl")){useTpl(t);return}
+  if(!t.classList.contains("jf"))return;
+  const k=t.closest(".card").dataset.k,f=t.dataset.f,v=t.value.trim();
+  try{
+    if(f==="quote"){const n=v===""?0:Math.round(parseFloat(v)*100)/100;if(isNaN(n)||n<0){toast("Enter the quote as a number");return}
+      if(await save(k,{quote:n},"q"))toast(n?"Quote saved":"Quote removed")}
+    else if(await save(k,{[f]:v},f==="wedding"?"wd":"dl"))toast((f==="wedding"?"Wedding date":"Deadline")+(v?" saved":" cleared"))}
+  catch(err){toast(err.message)}});
 const patch=m=>{const n=items.findIndex(x=>x.k===m.k);if(n>-1)items[n]=m};
 const setStatus=async(k,s,silent)=>{const r=await api("update",{key:k,status:s});patch(r.item);if(cache[k]){cache[k].status=s}if(!silent)toast("Marked "+LBL[s].toLowerCase());render()};
 
+/* Pick a template: the text is copied (for WhatsApp or Messenger) and, when there is an email, your email app opens with it */
+const useTpl=async sel=>{const v=sel.value;sel.value="";if(!v)return;if(v==="edit"){openTpl();return}
+  const k=sel.closest(".card").dataset.k,it=items.find(x=>x.k===k),rec=cache[k],t=tpls()[+v];if(!it||!t)return;
+  const body=fill(t.body,it,rec),subj=fill(t.subject||"Re: {subject}",it,rec),em=(rec&&rec.email)||it.em;
+  let copied=false;try{await navigator.clipboard.writeText(body);copied=true}catch(e){}
+  if(em)openUrl(mailto(em,subj,body));
+  toast(em?"Opening your email app"+(copied?" · text copied too":""):copied?"Reply copied. Paste it in "+(it.src||"your chat"):"Couldn't copy. Allow clipboard access and try again");
+  try{if(it.st==="new")await setStatus(k,"replied",true);else if(t.id==="follow"&&it.st==="replied")await save(k,{followUp:day0()+3*DAY+9*36e5},"fu")}catch(err){toast(err.message)}};
+
 const fillBody=async k=>{
   const box=document.getElementById("b-"+k.replace(/:/g,"_"));if(!box)return;
-  let rec=cache[k];if(!rec){try{rec=cache[k]=(await api("get",{key:k})).record}catch(e){box.innerHTML='<p class="sn">'+esc(e.message)+'</p>';return}}
+  let rec=cache[k];if(!rec){try{rec=cache[k]=(await api("get",{key:k})).record}catch(e){box.innerHTML='<p class="sn">'+esc(e.message)+'</p>';return}
+    /* the record may hold a deadline the list didn't have: redraw so the card shows its label */
+    if(open===k){const it=items.find(x=>x.k===k);if(it&&(it.dl==null||it.wd==null)&&(rec.fields||{}).Deadline){renderList();return}}}
   if(open!==k)return;
   const it=items.find(x=>x.k===k)||{},f=rec.fields||{};
   const rows=Object.entries(f).map(([a,b])=>'<dt>'+esc(a.replace(/_/g," ").replace(/^./,c=>c.toUpperCase()))+'</dt><dd>'+esc(b)+'</dd>').join("");
   const first=(rec.name||"").split(" ")[0]||"there";
-  const mail=rec.email?"mailto:"+encodeURIComponent(rec.email).replace(/%40/g,"@")+"?subject="+encodeURIComponent("Re: "+(rec.subject||"your inquiry"))+"&body="+encodeURIComponent("Hi "+first+",\n\nThanks for reaching out to Marcus Wedding Studio.\n\n"):"";
+  const mail=rec.email?mailto(rec.email,"Re: "+(rec.subject||"your inquiry"),"Hi "+first+",\n\nThanks for reaching out to Marcus Wedding Studio.\n\n"):"";
   const btn=(a,l,cls)=>'<button class="btn '+(cls||"ghost")+' sm" data-a="'+a+'"'+(it.st===a?" disabled":"")+'>'+l+'</button>';
-  box.innerHTML='<dl class="f"><dt>Received</dt><dd>'+esc(full(rec.ts))+(rec.page?' · from '+esc(rec.page):'')+'</dd>'+(rec.repliedAt?'<dt>First reply</dt><dd>'+esc(full(rec.repliedAt))+' ('+dur(rec.repliedAt-rec.ts)+' after)</dd>':'')+rows+'</dl>'
+  const T=tpls(),tsel='<select class="in tpl" aria-label="Reply with a template"><option value="">'+(rec.email?"Reply with a template…":"Copy a reply template…")+'</option>'+T.map((t,n)=>'<option value="'+n+'">'+esc(t.name)+'</option>').join("")+'<option value="edit">Edit templates…</option></select>';
+  const wd=parseDay(wdOf(it)),dl=parseDay(dlOf(it),true);
+  const job='<div class="job"><label>Quote ('+esc(CUR)+')<input class="in jf" data-f="quote" type="number" min="0" step="any" inputmode="decimal" placeholder="Not quoted yet" value="'+(it.q>0?it.q:"")+'"></label>'
+    +'<label>Wedding date<input class="in jf" data-f="wedding" type="date" value="'+(wd!=null?dkey(wd):"")+'"></label>'
+    +'<label>Deadline<input class="in jf" data-f="deadline" type="date" value="'+(dl!=null?dkey(dl):"")+'"></label></div>';
+  let fu="";
+  if(it.st==="replied"){const at=fuAt(it),now=fuDue(it);
+    fu='<div class="fu'+(now?" due":"")+'"><span>'+(it.fu===-1?"No follow-up reminder":now?"<b>Follow up:</b> no answer since "+short(it.ra||it.ts):"Follow-up reminder on <b>"+esc(short(at))+"</b>")+'</span>'
+     +'<button class="btn ghost sm" data-a="fu3">'+(now?"Done, remind in 3 days":"Remind in 3 days")+'</button><button class="btn ghost sm" data-a="fu7">In 1 week</button>'+(it.fu===-1?"":'<button class="btn ghost sm" data-a="fuoff">No reminder</button>')+'</div>'}
+  box.innerHTML='<dl class="f"><dt>Received</dt><dd>'+esc(full(rec.ts))+(rec.page?' · from '+esc(rec.page):'')+(it.src?' · added by hand ('+esc(it.src)+')':'')+'</dd>'+(rec.repliedAt?'<dt>First reply</dt><dd>'+esc(full(rec.repliedAt))+' ('+dur(rec.repliedAt-rec.ts)+' after)</dd>':'')+rows+'</dl>'
    +(rec.type==="chat"?'<div class="acts"><button class="btn ghost sm" data-a="del">Delete</button></div>'
-    :'<div class="acts">'+(mail?'<a class="btn sm" data-a="reply" href="'+mail+'">Reply by email</a><button class="btn ghost sm" data-a="copy">Copy email</button>':'')+btn("replied","Replied")+btn("booked","Booked")+btn("lost","Lost")+btn("archived","Archive")+btn("new","Mark new")+'<button class="btn ghost sm" data-a="del">Delete</button></div>'
-    +'<textarea class="note" placeholder="Private note (price quoted, deadline, anything to remember)…" aria-label="Note">'+esc(rec.note||"")+'</textarea>')}
+    :job+fu+'<div class="acts">'+(mail?'<a class="btn sm" data-a="reply" href="'+esc(mail)+'">Reply by email</a>':'')+tsel+(mail?'<button class="btn ghost sm" data-a="copy">Copy email</button>':'')+btn("replied","Replied")+btn("booked","Booked")+btn("lost","Lost")+btn("archived","Archive")+btn("new","Mark new")+'<button class="btn ghost sm" data-a="del">Delete</button></div>'
+    +'<textarea class="note" placeholder="Private note (anything to remember)…" aria-label="Note">'+esc(rec.note||"")+'</textarea>')}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&open&&tab==="inq"&&!document.querySelector("dialog[open]")&&!/^(TEXTAREA|INPUT|SELECT)$/.test(e.target.tagName)){open=null;renderList()}});
+
+/* ---------- dialogs ---------- */
+document.addEventListener("click",e=>{const x=e.target.closest("[data-close]");if(x)x.closest("dialog").close()});
+document.querySelectorAll(".cur").forEach(n=>n.textContent=CUR);
+$("aSrc").innerHTML=SRC.map(s=>"<option>"+esc(s)+"</option>").join("");
+$("add").onclick=()=>{const f=$("addF");f.reset();$("addErr").textContent="";$("aDay").value=dkey(Date.now());
+  const tp=new Set(["New Project Inquiry","Rush Edit Request","Pricing Inquiry","Test edit"]);items.forEach(i=>{if(i.tp)tp.add(i.tp)});
+  $("topics").innerHTML=[...tp].map(t=>'<option value="'+esc(t)+'">').join("");
+  $("addDlg").showModal();setTimeout(()=>$("aName").focus(),30)};
+$("addF").addEventListener("submit",async e=>{e.preventDefault();const fd=new FormData(e.target),g=n=>String(fd.get(n)||"").trim();
+  if(!g("name")){$("addErr").textContent="Add a name.";$("aName").focus();return}
+  if(g("email")&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(g("email"))){$("addErr").textContent="That email doesn't look complete.";return}
+  const q=g("quote")?Math.round(parseFloat(g("quote"))*100)/100:0;if(isNaN(q)||q<0){$("addErr").textContent="Enter the quote as a number.";return}
+  /* today keeps the current time; an earlier day is stored at midday */
+  let ts=Date.now();if(g("day")&&g("day")!==dkey(ts)){ts=parseDay(g("day"))+12*36e5;if(ts>Date.now())ts=Date.now()}
+  const data={name:g("name"),email:g("email"),phone:g("phone"),company:g("company"),topic:g("topic"),message:g("message"),"Wedding date":g("wedding"),"Deadline":g("deadline")};
+  Object.keys(data).forEach(k=>{if(!data[k])delete data[k]});
+  $("addGo").disabled=true;$("addErr").textContent="";
+  try{const r=await api("add",{type:"brief",source:g("source"),status:g("status"),quote:q,ts,data});
+    $("addDlg").close();fType="main";fStatus="all";fQ="";$("q").value="";$("ty").value="main";open=r.item&&r.item.k||null;
+    await load(true);toast("Added");if(tab!=="inq")setTab("inq")}
+  catch(err){$("addErr").textContent=err.status===400||err.status===404?OLD:err.message}
+  finally{$("addGo").disabled=false}});
+
+const tplRow=t=>'<div class="tpe" data-id="'+esc(t.id||"")+'"><input class="in" data-t="name" placeholder="Name, e.g. Quote" value="'+esc(t.name)+'"><input class="in" data-t="subject" placeholder="Email subject" value="'+esc(t.subject||"")+'"><textarea class="in" data-t="body" rows="6" placeholder="Message">'+esc(t.body)+'</textarea><button type="button" class="link" data-t="rm">Remove</button></div>';
+const openTpl=()=>{$("tplL").innerHTML=tpls().map(tplRow).join("");$("tplDlg").showModal()};
+$("tplL").addEventListener("click",e=>{if(e.target.dataset.t==="rm")e.target.closest(".tpe").remove()});
+$("tplAdd").onclick=()=>{$("tplL").insertAdjacentHTML("beforeend",tplRow({name:"",subject:"Re: {subject}",body:"Hi {first},\n\n\n\nMarcus Wedding Studio"}));$("tplL").lastElementChild.querySelector("input").focus()};
+$("tplReset").onclick=()=>{$("tplL").innerHTML=TPL0.map(tplRow).join("")};
+$("tplF").addEventListener("submit",e=>{e.preventDefault();
+  const list=[...$("tplL").children].map(n=>{const g=t=>n.querySelector('[data-t="'+t+'"]').value.trim();return{id:n.dataset.id||undefined,name:g("name"),subject:g("subject"),body:g("body")}}).filter(t=>t.name&&t.body);
+  try{localStorage.setItem("adminTpl",JSON.stringify(list.length?list:TPL0))}catch(x){}
+  $("tplDlg").close();toast("Templates saved");if(open)render()});
+
+/* ---------- CSV export (the inquiries shown in the list, with every form answer) ---------- */
+const cell=v=>{v=v==null?"":String(v);if(/^[=+\-@\t\r]/.test(v)&&!/^[+-]?[\d\s().-]+$/.test(v))v="'"+v;return/[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+const when=ts=>ts?dkey(ts)+" "+new Date(ts).toTimeString().slice(0,5):"";
+$("csv").onclick=async()=>{const rows=pick(shown()),b=$("csv");if(!rows.length){toast("Nothing to export");return}
+  b.disabled=true;
+  try{const need=rows.filter(i=>!cache[i.k]),total=need.length;let n=0;
+    const work=async()=>{while(need.length){const i=need.shift();try{cache[i.k]=(await api("get",{key:i.k})).record}catch(e){}b.textContent="Exporting "+(++n)+"/"+total}};
+    await Promise.all([0,1,2,3].map(work));
+    const SKIP=new Set(["name","first_name","last_name","email","phone","company","topic","message","question","Edits wanted","Wedding date","Deadline"]);
+    const extra=[];rows.forEach(i=>Object.keys((cache[i.k]||{}).fields||{}).forEach(f=>{if(!SKIP.has(f)&&!extra.includes(f))extra.push(f)}));
+    const head=["Received","Type","Status","Source","Name","Email","Phone","Studio or company","Asked about","Edits","Wedding date","Deadline","Quote","Currency","First reply","Message","Note",...extra.map(a=>a.replace(/_/g," ").replace(/^./,c=>c.toUpperCase()))];
+    const out=rows.map(i=>{const r=cache[i.k]||{},f=r.fields||{};
+      return[when(i.ts),TY[i.ty]||i.ty,LBL[i.st]||i.st,i.src||(i.ty==="chat"?"Chat":"Website"),r.name||i.nm,r.email||i.em,f.phone,f.company||f["Studio or name"],i.tp||f.topic,i.ed||f["Edits wanted"],nice(wdOf(i)),nice(dlOf(i)),i.q>0?i.q:"",i.q>0?CUR:"",when(r.repliedAt||i.ra),f.message||f.question||(i.ty==="chat"?i.m:""),r.note,...extra.map(x=>f[x])]});
+    const csv="﻿"+[head,...out].map(r=>r.map(cell).join(",")).join("\r\n");
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="marcus-inquiries-"+dkey(Date.now())+".csv";
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    toast("Exported "+rows.length+" "+(rows.length===1?"inquiry":"inquiries"))}
+  catch(err){toast(err.message)}
+  finally{b.disabled=false;b.textContent="Export CSV"}};
 
 /* ---------- dashboard ---------- */
 const tally=(arr,fn)=>{const m={};arr.forEach(i=>{const v=fn(i);(Array.isArray(v)?v:[v]).forEach(x=>{x=(x||"").trim();if(x)m[x]=(m[x]||0)+1})});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
 const hbars=(rows,max)=>{rows=rows.slice(0,max||6);if(!rows.length)return'<p class="sn">Not enough data yet.</p>';const top=rows[0][1];return'<div class="hb">'+rows.map(([l,n])=>'<div><span class="l" title="'+esc(l)+'">'+esc(l)+'</span><span class="t"><i style="width:'+Math.max(4,n/top*100)+'%"></i></span><b>'+n+'</b></div>').join("")+'</div>'};
 $("rng").innerHTML=[[7,"7 days"],[30,"30 days"],[90,"90 days"],[0,"All time"]].map(([d,l])=>'<button class="chip" data-r="'+d+'" aria-pressed="'+(range===d)+'">'+l+'</button>').join("");
 $("rng").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;range=+b.dataset.r;[...$("rng").children].forEach(c=>c.setAttribute("aria-pressed",+c.dataset.r===range));renderDash()});
+const goTo=k=>{fType="main";fStatus="all";fQ="";$("q").value="";$("ty").value="main";open=k;setTab("inq");
+  requestAnimationFrame(()=>{const c=[...document.querySelectorAll(".card")].find(n=>n.dataset.k===k);if(c)c.scrollIntoView({block:"center",behavior:"smooth"})})};
+$("dash").addEventListener("click",async e=>{const o=e.target.closest("[data-open]");if(o){goTo(o.dataset.open);return}
+  if(e.target.closest("#testAlert")){const b=e.target.closest("#testAlert");b.disabled=true;try{await api("testAlert");toast("Test alert sent. Check your phone.")}catch(err){toast(err.status===400||err.status===404?OLD:err.message)}finally{b.disabled=false}}});
 
 const renderDash=()=>{
-  const since=range?Date.now()-range*864e5:0,all=items.filter(isMain),set=all.filter(i=>i.ts>=since),chat=items.filter(i=>i.ty==="chat"&&i.ts>=since);
+  const since=range?Date.now()-range*DAY:0,all=items.filter(isMain),set=all.filter(i=>i.ts>=since),chat=items.filter(i=>i.ty==="chat"&&i.ts>=since);
   const none=!all.length;
   const briefs=set.filter(i=>i.ty==="brief"),det=set.filter(i=>i.ty==="details");
   const waiting=all.filter(late).length,newN=all.filter(i=>i.st==="new").length;
   const replied=set.filter(i=>i.ra>0),avg=replied.length?replied.reduce((s,i)=>s+(i.ra-i.ts),0)/replied.length:0;
-  const booked=set.filter(i=>i.st==="booked"),decided=set.filter(i=>i.st==="booked"||i.st==="lost");
+  const booked=set.filter(i=>i.st==="booked");
   const rate=set.length?Math.round(booked.length/set.length*100):0;
+  /* money: quotes in this range, and what was booked */
+  const quoted=set.filter(i=>i.q>0),qSum=quoted.reduce((s,i)=>s+i.q,0),bQ=booked.filter(i=>i.q>0),bSum=bQ.reduce((s,i)=>s+i.q,0);
+  const fus=all.filter(fuDue).sort((a,b)=>fuAt(a)-fuAt(b));
+  /* coming up: follow-ups due, then deadlines in the next 14 days */
+  const dues=all.map(i=>[i,due(i)]).filter(([,d])=>d&&d.n<=14).sort((a,b)=>a[1].ts-b[1].ts);
+  const up=[...fus.map(i=>[i,'<span class="tag warn">Follow up</span>',"replied "+ago(i.ra||i.ts)]),...dues.map(([i,d])=>[i,'<span class="tag '+d.c+'">'+esc(d.t)+'</span>',i.st==="booked"?"booked":LBL[i.st].toLowerCase()])].slice(0,8);
   /* per day */
-  const days=range||(none?30:Math.min(90,Math.max(14,Math.ceil((Date.now()-Math.min(...all.map(i=>i.ts)))/864e5)+1))),map={};
+  const days=range||(none?30:Math.min(90,Math.max(14,Math.ceil((Date.now()-Math.min(...all.map(i=>i.ts)))/DAY)+1))),map={};
   set.forEach(i=>{const k=dkey(i.ts);map[k]=(map[k]||0)+1});
-  const cols=[];for(let n=days-1;n>=0;n--){const d=new Date(Date.now()-n*864e5),k=dkey(d.getTime());cols.push([k,map[k]||0,d])}
+  const cols=[];for(let n=days-1;n>=0;n--){const d=new Date(Date.now()-n*DAY),k=dkey(d.getTime());cols.push([k,map[k]||0,d])}
   const mx=Math.max(1,...cols.map(c=>c[1]));
   const bars=cols.map(([k,n,d])=>'<i class="'+(n?"":"z")+'" style="height:'+(n?Math.max(6,n/mx*100):0)+'%" title="'+esc(d.toLocaleDateString(undefined,{day:"numeric",month:"short"}))+': '+n+'"></i>').join("");
   /* status split */
   const COL={new:"var(--info)",replied:"var(--warn)",booked:"var(--ok)",lost:"var(--bad)",archived:"var(--muted)"};
   const sc=ST.map(s=>[s,set.filter(i=>i.st===s).length]);
   const stack='<div class="stack">'+sc.filter(x=>x[1]).map(([s,n])=>'<i style="width:'+n/set.length*100+'%;background:'+COL[s]+'" title="'+LBL[s]+': '+n+'"></i>').join("")+'</div><div class="leg">'+sc.map(([s,n])=>'<span style="--c:'+COL[s]+'">'+LBL[s]+' '+n+'</span>').join("")+'</div>';
-  /* day of week & hour */
+  /* day of week */
   const dow=[0,0,0,0,0,0,0];set.forEach(i=>dow[(new Date(i.ts).getDay()+6)%7]++);
   const DN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],dmx=Math.max(1,...dow);
   const dowH='<div class="bars" style="height:110px">'+dow.map((n,x)=>'<i class="'+(n?"":"z")+'" style="height:'+(n?Math.max(8,n/dmx*100):0)+'%" title="'+DN[x]+': '+n+'"></i>').join("")+'</div><div class="axis">'+DN.map(d=>"<span>"+d+"</span>").join("")+'</div>';
-  /* funnel by email */
+  /* funnel */
   const em=new Set(set.map(i=>(i.em||"").toLowerCase()).filter(Boolean));
   const withDet=new Set(det.map(i=>(i.em||"").toLowerCase()).filter(Boolean));
-  const fMax=Math.max(1,briefs.length,det.length,booked.length);
-  const fun=[["Briefs sent",briefs.length],["Project details sent",det.length],["Marked booked",booked.length]].map(([l,n])=>'<div><i style="width:'+n/fMax*100+'%"></i><span>'+l+'</span><b>'+n+'</b></div>').join("");
-  const edits=tally(det,i=>i.ed.split(",").map(x=>x.trim()));
+  const fMax=Math.max(1,briefs.length,det.length,quoted.length,booked.length);
+  const fun=[["Briefs",briefs.length],["Project details sent",det.length],["Quoted",quoted.length],["Marked booked",booked.length]].map(([l,n])=>'<div><i style="width:'+n/fMax*100+'%"></i><span>'+l+'</span><b>'+n+'</b></div>').join("");
+  const edits=tally(det,i=>(i.ed||"").split(",").map(x=>x.trim()));
   const recentChat=chat.slice(0,6);
   $("dash").innerHTML=(none?'<div class="empty" style="margin-bottom:.9rem;padding:1.6rem 1.25rem"><b>Waiting for your first inquiry</b><p>These numbers and charts fill in as briefs and project details arrive.</p></div>':'')
    +'<div class="kpis">'
    +'<div class="kpi"><small>Inquiries</small><b>'+set.length+'</b><span>'+briefs.length+' briefs · '+det.length+' project details</span></div>'
    +'<div class="kpi'+(waiting?" alert":"")+'"><small>Waiting for a reply</small><b>'+newN+'</b><span>'+(waiting?waiting+" over 24 hours":"None over 24 hours")+'</span></div>'
+   +'<div class="kpi'+(fus.length?" alert":"")+'"><small>Follow-ups due</small><b>'+fus.length+'</b><span>Replied, no answer for 3+ days</span></div>'
    +'<div class="kpi"><small>Average first reply</small><b>'+(replied.length?dur(avg):"–")+'</b><span>'+(replied.length?"across "+replied.length+" replied":"Mark inquiries as replied to see this")+'</span></div>'
-   +'<div class="kpi"><small>Booked</small><b>'+booked.length+'</b><span>'+rate+'% of inquiries'+(decided.length?" · "+Math.round(booked.length/decided.length*100)+"% of decided":"")+'</span></div></div>'
+   +'<div class="kpi"><small>Quoted</small><b>'+(quoted.length?esc(money(qSum)):"–")+'</b><span>'+(quoted.length?quoted.length+" quote"+(quoted.length>1?"s":"")+" · average "+esc(money(Math.round(qSum/quoted.length))):"Add a quote to an inquiry to see this")+'</span></div>'
+   +'<div class="kpi"><small>Booked</small><b>'+(bSum?esc(money(bSum)):booked.length)+'</b><span>'+(bSum?booked.length+" booked · ":"")+rate+'% of inquiries</span></div></div>'
    +'<div class="grid2">'
+   +'<div class="panel wide"><h2>Coming up</h2><p>Follow-ups due and deadlines in the next 14 days</p>'+(up.length?'<ul class="up">'+up.map(([i,tag,sm])=>'<li><button data-open="'+esc(i.k)+'">'+esc(i.nm||i.em||"Unknown")+'</button><span style="display:flex;gap:.5rem;align-items:center;flex:none"><small class="sn">'+esc(sm)+'</small>'+tag+'</span></li>').join("")+'</ul>':'<p class="sn">Nothing due. Deadlines show here once an inquiry has one.</p>')+'</div>'
    +'<div class="panel wide"><h2>Inquiries per day</h2><p>Last '+days+' days</p><div class="bars">'+bars+'</div><div class="axis"><span>'+esc(cols[0][2].toLocaleDateString(undefined,{day:"numeric",month:"short"}))+'</span><span>Today</span></div></div>'
    +'<div class="panel"><h2>Where they stand</h2><p>Status of every inquiry in this range</p>'+stack+'</div>'
    +'<div class="panel"><h2>Funnel</h2><p>'+em.size+' different people · '+withDet.size+' went on to send project details</p><div class="fun">'+fun+'</div></div>'
-   +'<div class="panel"><h2>How they found you</h2><p>From the brief form</p>'+hbars(tally(briefs,i=>i.hf))+'</div>'
+   +'<div class="panel"><h2>How they found you</h2><p>From the brief form, plus leads you added by hand</p>'+hbars(tally(briefs,i=>i.src||i.hf))+'</div>'
    +'<div class="panel"><h2>What they asked about</h2><p>Brief subjects</p>'+hbars(tally(briefs,i=>i.tp))+'</div>'
    +'<div class="panel"><h2>Edits requested</h2><p>From project details</p>'+hbars(edits)+'</div>'
    +'<div class="panel"><h2>Busiest days</h2><p>Day of the week inquiries arrive</p>'+dowH+'</div>'
    +'<div class="panel wide"><h2>Chat assistant</h2><p>'+chat.length+' question'+(chat.length===1?"":"s")+' in this range. Recent ones:</p>'+(recentChat.length?'<ul class="q">'+recentChat.map(i=>'<li><span>'+esc(i.m||"")+'</span><small>'+ago(i.ts)+'</small></li>').join("")+'</ul>':'<p class="sn">No chat questions yet.</p>')+'</div>'
+   +'<div class="panel wide"><h2>Phone alerts</h2><p>New briefs and project details are sent to your phone through Telegram the moment they arrive.</p><button class="btn ghost sm" id="testAlert" type="button">Send a test alert</button></div>'
    +'</div>'};
 
 /* ---------- render ---------- */
@@ -358,7 +596,6 @@ const render=()=>{
   $("newdot").hidden=!n;$("newdot").textContent=n;document.title=(n?"("+n+") ":"")+"Inquiries | Marcus Wedding Studio";
   if(tab==="inq")renderList();else renderDash()};
 
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&open&&tab==="inq"&&!(e.target.tagName==="TEXTAREA")){open=null;renderList()}});
 /* ---------- boot ---------- */
 try{tok=localStorage.getItem("adminTok")||sessionStorage.getItem("adminTok")||""}catch(e){}
 if(!EP){$("login").hidden=false;$("lerr").textContent="inquiryEndpoint is empty in js/config.js"}
