@@ -4,6 +4,7 @@
 if(typeof CFG==="undefined"||!CFG.aiEndpoint)return;
 var D=document,MAX=400,CAP=30;
 var track=function(n){try{if(window.umami)window.umami.track(n)}catch(e){}};
+var logQ=function(q){try{if(!CFG.inquiryEndpoint)return;fetch(CFG.inquiryEndpoint,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({type:"chat",data:{question:q},page:location.pathname.split("/").pop()||"index.html"}),keepalive:true}).catch(function(){})}catch(e){}};
 var pv=D.getElementById("pv-ai");if(pv)pv.hidden=false;
 var wa=CFG.whatsapp?"https://wa.me/"+String(CFG.whatsapp).replace(/\D/g,""):"";
 var MAIL="marcusweddingstudio@gmail.com";
@@ -39,7 +40,7 @@ var fallback=function(){bubble("bot","Sorry, I couldn't reach the assistant. You
 var send=function(q){q=String(q||"").trim().slice(0,MAX);if(!q||busy)return;
  var now=Date.now();if(now-last<700)return;last=now;
  if(asked>=CAP){bubble("bot","That's a lot of questions for one visit. Please send your brief or email "+MAIL+" and we'll reply within one business day.");addLinks([{key:"brief",label:"Send your brief",href:"contact.html"}]);return}
- asked++;chips.hidden=true;panel.classList.remove("ai-fresh");var pr=log.querySelector(".ai-prompt");if(pr)pr.remove();bubble("user",q);hist.push({role:"user",content:q});inp.value="";busy=true;go.disabled=true;
+ asked++;chips.hidden=true;panel.classList.remove("ai-fresh");var pr=log.querySelector(".ai-prompt");if(pr)pr.remove();bubble("user",q);hist.push({role:"user",content:q});logQ(q);inp.value="";busy=true;go.disabled=true;
  var wait=bubble("bot","Typing…");wait.classList.add("ai-wait");
  var ac=new AbortController(),to=setTimeout(function(){ac.abort()},25000);
  fetch(CFG.aiEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:hist.slice(-7)}),signal:ac.signal})

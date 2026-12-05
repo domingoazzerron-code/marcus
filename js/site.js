@@ -108,6 +108,9 @@ const goodEmail=el=>el.checkValidity()&&/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(el
 /* Send to the form service; gives up after 20 seconds instead of showing "Sending…" for ever */
 const postForm=async data=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);
  try{const r=await fetch(CFG.formEndpoint,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data),signal:c.signal});if(!r.ok)throw new Error(r.status)}finally{clearTimeout(t)}};
+/* Keep a private copy of each inquiry for admin.html. Never blocks or breaks the visitor's form. */
+const logInquiry=(type,data)=>{try{if(!CFG.inquiryEndpoint)return;const d={};Object.keys(data).forEach(k=>{if(k!=="access_key"&&k!=="subject")d[k]=data[k]});
+ fetch(CFG.inquiryEndpoint,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({type,data:d,page:location.pathname.split("/").pop()||"index.html"}),keepalive:true}).catch(()=>{})}catch(e){}};
 /* If sending fails, nothing is lost: the visitor can try again or choose to email instead */
 const sendFailed=(box,href,to)=>{sfx("error");const a=document.createElement("a");a.href=href;a.className="linkbtn mailalt";a.textContent="email it to us instead";
  box.textContent="That didn’t send. Your answers are still here: check your connection and try again, or ";box.append(a," ("+to+").");box.scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"})};
@@ -173,7 +176,7 @@ f.addEventListener("submit",async e=>{e.preventDefault();if(!ok())return;
   msg.textContent="Opening your email app. If nothing opens, email us at "+TO+".";location.href=mailto();return}
  btn.disabled=true;btn.textContent="Sending…";
  let sent=false;
- try{await postForm(payload());
+ try{const pl=payload();await postForm(pl);logInquiry("brief",pl);
   sent=true;const who=$("bn").value.trim(),mail=$("be").value.trim();
   home();msg.textContent="Thank you! Your brief is in.";sfx("success");track("Brief Submit",{method:"form"});f.reset();try{localStorage.removeItem(KEY)}catch(e){}thanks(who,mail)}
  catch(err){if(sent)return;track("Brief Error");sendFailed(msg,mailto(),TO)}
@@ -250,7 +253,7 @@ f.addEventListener("submit",async e=>{e.preventDefault();if(busy||!valid(cur))re
  if(f.elements._gotcha&&f.elements._gotcha.value){finish();return}
  if(!CFG.formEndpoint){track("Details Submit",{method:"email"});msg.textContent="Opening your email app. If nothing opens, email us at "+TO+".";location.href=mailto();return}
  busy=true;nxt.disabled=back.disabled=true;nxt.textContent="Sending…";let sent=false;
- try{await postForm(payload());sent=true;track("Details Submit",{method:"form"});sfx("success");finish()}
+ try{const pl=payload();await postForm(pl);logInquiry("details",pl);sent=true;track("Details Submit",{method:"form"});sfx("success");finish()}
  catch(err){if(sent)return;track("Details Error");sendFailed(msg,mailto(),TO)}
  finally{busy=false;nxt.disabled=back.disabled=false;nxt.textContent=SEND}});
 /* come back to the step the visitor was on, as long as the earlier ones are complete */
