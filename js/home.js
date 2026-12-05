@@ -32,7 +32,7 @@ const FILMS=(window.SITE_RECENT||window.SITE_FILMS||[]).map(([v,title,type,meta]
 
 
 /* Free test edit: any [data-test] link notes the request in the form */
-document.addEventListener("click",e=>{if(!e.target.closest("[data-test]"))return;try{const o=JSON.parse(localStorage.getItem("briefDraft")||"{}")||{};o.brq="Test edit (30-60 sec)";localStorage.setItem("briefDraft",JSON.stringify(o))}catch(x){}track("Free Test Edit Request")},true);
+document.addEventListener("click",e=>{if(!e.target.closest("[data-test]"))return;try{const o=JSON.parse(localStorage.getItem("briefDraft")||"{}")||{};o.brq="Test edit (30-60 sec)";localStorage.setItem("briefDraft",JSON.stringify(o))}catch(x){}track("Test Edit Request")},true);
 
 /* Copy email address */
 const mcpEl=$("mcp");if(mcpEl){const mt=mcpEl.textContent;mcpEl.addEventListener("click",async()=>{const b=$("mcp");track("Email Copy");

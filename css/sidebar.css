@@ -6,8 +6,6 @@
 .sb-i.ic-go[href$="portfolio.html"] svg{animation:icLift .55s var(--ease)}
 .sb-i.ic-go[href$="tools.html"] circle:nth-of-type(1){animation:icL .55s var(--ease)}
 .sb-i.ic-go[href$="tools.html"] circle:nth-of-type(2){animation:icR .55s var(--ease)}
-.sb-i.ic-go[href$="collab.html"] circle:nth-of-type(1){animation:icNearR .55s var(--ease)}
-.sb-i.ic-go[href$="collab.html"] circle:nth-of-type(2){animation:icNearL .55s var(--ease)}
 .sb-i.ic-go[href$="pricing.html"] svg{transform-origin:30% 30%;animation:icSwing .7s var(--ease)}
 .sb-i.ic-go[href$="contact.html"] path{animation:icFlap .55s var(--ease)}
 .sb-i.ic-go[href$="guides.html"] svg{animation:icHop .5s var(--ease)}

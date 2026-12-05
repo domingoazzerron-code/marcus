@@ -221,6 +221,7 @@ textarea.in{min-height:96px;resize:vertical;line-height:1.45}
  .hd .c-d{grid-column:2/-1}.hd .c-d:empty{display:none}
  .tbl .body{padding:0 .9rem 1rem}
 }
+@media(max-width:760px){.tbar #q{flex:1 1 100%}.tbar select{flex:1 1 0;min-width:0}}
 </style>
 </head>
 <body>
@@ -246,8 +247,8 @@ textarea.in{min-height:96px;resize:vertical;line-height:1.45}
     </nav>
     <div id="sg"><p class="gl">Status</p><div class="sl" id="chips"></div></div>
     <div class="sfoot">
-      <button class="ni" id="tplOpen" type="button">Reply templates</button>
-      <button class="ni" id="csv" type="button" title="Download the inquiries shown in the table as a spreadsheet file">Export CSV</button>
+      <button class="ni" id="tplOpen" type="button"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v10H12l-4.5 4v-4H4z"/></svg><span>Reply templates</span></button>
+      <button class="ni" id="csv" type="button" title="Download the inquiries shown in the table as a spreadsheet file"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 19h14"/></svg><span>Export CSV</span></button>
       <button class="ni" id="refresh" type="button" title="Refresh"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span>Refresh</span></button>
       <button class="ni" id="theme" type="button" title="Light / dark"><svg viewBox="0 0 24 24" id="themeic"></svg><span>Light / dark</span></button>
       <button class="ni" id="out" type="button"><svg viewBox="0 0 24 24"><path d="M9 4H5v16h4"/><path d="M16 8l4 4-4 4M20 12H9"/></svg><span>Sign out</span></button>
@@ -267,7 +268,7 @@ textarea.in{min-height:96px;resize:vertical;line-height:1.45}
     <section id="p-inq">
       <div class="tbar">
         <input class="in" id="q" type="search" placeholder="Search name, email, message…" aria-label="Search">
-        <select class="in" id="ty" aria-label="Type"><option value="main">Briefs and project details</option><option value="brief">Briefs only</option><option value="details">Project details only</option><option value="chat">Chat questions</option><option value="all">Everything</option></select>
+        <select class="in" id="ty" aria-label="Type"><option value="main">Briefs and details</option><option value="brief">Briefs only</option><option value="details">Project details only</option><option value="chat">Chat questions</option><option value="all">Everything</option></select>
         <select class="in" id="so" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="dl">Deadline soonest</option><option value="q">Highest quote</option></select>
       </div>
       <div class="tbl">
@@ -544,7 +545,7 @@ const fillBody=async k=>{
     if(open===k){const it=items.find(x=>x.k===k);if(it&&(it.dl==null||it.wd==null)&&(rec.fields||{}).Deadline){renderList();return}}}
   if(open!==k)return;
   const it=items.find(x=>x.k===k)||{},f=rec.fields||{};
-  const rows=Object.entries(f).map(([a,b])=>'<dt>'+esc(a.replace(/_/g," ").replace(/^./,c=>c.toUpperCase()))+'</dt><dd>'+esc(b)+'</dd>').join("");
+  const rows=Object.entries(f).map(([a,b])=>'<dt>'+esc(a.replace(/_/g," ").replace(/^./,c=>c.toUpperCase()))+'</dt><dd>'+esc(/^(Wedding date|Deadline)$/.test(a)?nice(b):b)+'</dd>').join("");
   const first=(rec.name||"").split(" ")[0]||"there";
   const mail=rec.email?mailto(rec.email,"Re: "+(rec.subject||"your inquiry"),"Hi "+first+",\n\nThanks for reaching out to Marcus Wedding Studio.\n\n"):"";
   const btn=(a,l,cls)=>'<button class="btn '+(cls||"ghost")+' sm" data-a="'+a+'"'+(it.st===a?" disabled":"")+'>'+l+'</button>';
@@ -602,7 +603,7 @@ const when=ts=>ts?dkey(ts)+" "+new Date(ts).toTimeString().slice(0,5):"";
 $("csv").onclick=async()=>{const rows=pick(shown()),b=$("csv");if(!rows.length){toast("Nothing to export");return}
   b.disabled=true;
   try{const need=rows.filter(i=>!cache[i.k]),total=need.length;let n=0;
-    const work=async()=>{while(need.length){const i=need.shift();try{cache[i.k]=(await api("get",{key:i.k})).record}catch(e){}b.textContent="Exporting "+(++n)+"/"+total}};
+    const work=async()=>{while(need.length){const i=need.shift();try{cache[i.k]=(await api("get",{key:i.k})).record}catch(e){}b.lastElementChild.textContent="Exporting "+(++n)+"/"+total}};
     await Promise.all([0,1,2,3].map(work));
     const SKIP=new Set(["name","first_name","last_name","email","phone","company","topic","message","question","Edits wanted","Wedding date","Deadline"]);
     const extra=[];rows.forEach(i=>Object.keys((cache[i.k]||{}).fields||{}).forEach(f=>{if(!SKIP.has(f)&&!extra.includes(f))extra.push(f)}));
@@ -614,7 +615,7 @@ $("csv").onclick=async()=>{const rows=pick(shown()),b=$("csv");if(!rows.length){
     document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
     toast("Exported "+rows.length+" "+(rows.length===1?"inquiry":"inquiries"))}
   catch(err){toast(err.message)}
-  finally{b.disabled=false;b.textContent="Export CSV"}};
+  finally{b.disabled=false;b.lastElementChild.textContent="Export CSV"}};
 
 /* ---------- dashboard ---------- */
 const tally=(arr,fn)=>{const m={};arr.forEach(i=>{const v=fn(i);(Array.isArray(v)?v:[v]).forEach(x=>{x=(x||"").trim();if(x)m[x]=(m[x]||0)+1})});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
@@ -639,7 +640,8 @@ const renderDash=()=>{
   const fus=all.filter(fuDue).sort((a,b)=>fuAt(a)-fuAt(b));
   /* coming up: follow-ups due, then deadlines in the next 14 days */
   const dues=all.map(i=>[i,due(i)]).filter(([,d])=>d&&d.n<=14).sort((a,b)=>a[1].ts-b[1].ts);
-  const up=[...fus.map(i=>[i,'<span class="tag warn">Follow up</span>',"replied "+ago(i.ra||i.ts)]),...dues.map(([i,d])=>[i,'<span class="tag '+d.c+'">'+esc(d.t)+'</span>',i.st==="booked"?"booked":LBL[i.st].toLowerCase()])].slice(0,8);
+  const upRaw=[...fus.map(i=>[i,'<span class="tag warn">Follow up</span>',"replied "+ago(i.ra||i.ts)]),...dues.map(([i,d])=>[i,'<span class="tag '+d.c+'">'+esc(d.t)+'</span>',i.st==="booked"?"booked":LBL[i.st].toLowerCase()])];
+  const seen={},up=[];upRaw.forEach(r=>{const x=seen[r[0].k];if(x)x[1]+=r[1];else{seen[r[0].k]=[r[0],r[1],r[2]];up.push(seen[r[0].k])}});up.splice(8);
   /* per day */
   const days=range||(none?30:Math.min(90,Math.max(14,Math.ceil((Date.now()-Math.min(...all.map(i=>i.ts)))/DAY)+1))),map={};
   set.forEach(i=>{const k=dkey(i.ts);map[k]=(map[k]||0)+1});

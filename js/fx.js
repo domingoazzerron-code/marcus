@@ -3,7 +3,7 @@
      Every cue is a soft glass-like bell run through a gentle low-pass filter, a compressor and a small room reverb.
    - SFX.play("tap" | "toggleOn" | "toggleOff" | "success" | "error" | "notify") plays a cue from any script.
    - The Sounds button (saved as localStorage "sound") mutes everything.
-   - Skeletons: images, film thumbnails, the film player, collab logos, tool pictures and the 3D hero
+   - Skeletons: images, film thumbnails, the film player, tool pictures and the 3D hero
      show a soft shimmer until they are ready. The look lives in css/site.css (search "Skeleton loaders"). */
 (()=>{
 "use strict";

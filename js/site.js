@@ -9,7 +9,7 @@ const track=(n,p)=>{try{if(window.umami)window.umami.track(n,p)}catch(e){}};
 const sfx=(n,a)=>{try{if(window.SFX)SFX.play(n,a)}catch(e){}};
 document.addEventListener("click",e=>{const a=e.target.closest("[data-ev]");if(a)track(a.dataset.ev,a.dataset.label?{label:a.dataset.label}:undefined)});
 /* Free test edit: any [data-test] link notes the request in the brief form */
-document.addEventListener("click",e=>{if(!e.target.closest("[data-test]"))return;try{const o=JSON.parse(localStorage.getItem("briefDraft")||"{}")||{};o.brq="Test edit (30-60 sec)";localStorage.setItem("briefDraft",JSON.stringify(o))}catch(x){}track("Free Test Edit Request")},true);
+document.addEventListener("click",e=>{if(!e.target.closest("[data-test]"))return;try{const o=JSON.parse(localStorage.getItem("briefDraft")||"{}")||{};o.brq="Test edit (30-60 sec)";localStorage.setItem("briefDraft",JSON.stringify(o))}catch(x){}track("Test Edit Request")},true);
 /* Add https:// only to text that looks like a web address; anything else is sent as typed */
 const webLink=x=>/^[^\s\/@]+\.[a-z]{2,}([\/?#:]\S*)?$/i.test(x)?"https://"+x:x;
 

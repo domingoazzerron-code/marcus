@@ -8,7 +8,7 @@ var logQ=function(q){try{if(!CFG.inquiryEndpoint)return;fetch(CFG.inquiryEndpoin
 var pv=D.getElementById("pv-ai");if(pv)pv.hidden=false;
 var wa=CFG.whatsapp?"https://wa.me/"+String(CFG.whatsapp).replace(/\D/g,""):"";
 var MAIL="marcusweddingstudio@gmail.com";
-var ok=/^(contact|pricing|terms|privacy|portfolio|tools|guides|collab|how-to-prep-wedding-footage-for-an-editor|how-to-outsource-wedding-video-editing|how-much-does-wedding-video-editing-cost)\.html$/;
+var ok=/^(contact|pricing|terms|privacy|portfolio|tools|guides|how-to-prep-wedding-footage-for-an-editor|how-to-outsource-wedding-video-editing|how-much-does-wedding-video-editing-cost)\.html$/;
 var el=function(t,c,x){var n=D.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
 var ic='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="ai-star" d="M10 3.5l1.9 5.1 5.1 1.9-5.1 1.9L10 17.5l-1.9-5.1L3 10.5l5.1-1.9z"/><path class="ai-star" d="M18.5 3v4M16.5 5h4M18 15.5v5M15.5 18h5"/></svg>';
 var from=null;

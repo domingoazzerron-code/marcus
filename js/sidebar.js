@@ -11,7 +11,6 @@ var ic={
  films:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/>',
  workflow:'<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>',
  portfolio:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 4.5v5M13 4.5v5"/>',
- collab:'<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>',
  tools:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
  pricing:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/>',
  about:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
@@ -30,7 +29,6 @@ var sec=function(id){return (home?"":"index.html")+"#"+id};
 var pages=[
  {k:"portfolio",l:"Portfolio",h:"portfolio.html",f:"portfolio.html",d:"Every teaser and highlight film",w:"projects films teasers highlights reels gallery work"},
  {k:"tools",l:"Tools",h:"tools.html",f:"tools.html",d:"Helpful tools for videographers",w:"tools resources software helpers"},
- {k:"collab",l:"Collab",h:"collab.html",f:"collab.html",d:"Studios we collaborate with",w:"collab collaborate collaboration partners studios logos"},
  {k:"pricing",l:"Pricing",h:"pricing.html",f:"pricing.html",d:"Rates and what is included",w:"price cost rate rates packages quote how much fee"},
  {k:"guide",l:"Guides",h:"guides.html",f:"guides.html",d:"Guides on outsourcing, footage prep and pricing",w:"guides guide articles blog how to learn outsourcing cost"},
  {k:"mail",l:"Contact",h:"contact.html",f:"contact.html",d:"Get in touch or send a brief",w:"contact email whatsapp reach message hire"}
@@ -83,7 +81,7 @@ aside.innerHTML=
   '<button class="sb-btn sb-theme" id="sbTheme" type="button" aria-label="Switch to dark mode" data-tip="Toggle theme" data-tip-always>'+svg("moon","moon")+svg("sun","sun")+'</button>'+
   '<button class="sb-btn sb-snd" id="sbSnd" type="button" aria-pressed="true" aria-label="Turn sounds off" data-tip="Sounds" data-tip-always>'+svg("on","on")+svg("off","off")+'</button>'+
  '</div>';
-D.body.insertBefore(aside,D.body.firstChild);
+var sk=D.body.querySelector("a.skip");D.body.insertBefore(aside,sk?sk.nextSibling:D.body.firstChild);
 
 var tip=D.createElement("div");tip.className="sb-tip";tip.setAttribute("aria-hidden","true");D.body.appendChild(tip);
 

@@ -21,12 +21,9 @@
 img.sk-img,iframe.sk-img{background:linear-gradient(110deg,var(--sk-a) 30%,var(--sk-b) 45%,var(--sk-a) 60%);background-size:200% 100%}
 /* film cards: the shimmer sits on the card, the picture fades in over it */
 .film.sk-wait img{background:transparent}
-/* collab tiles */
-.cb-tile.sk-wait{background-image:linear-gradient(110deg,var(--sk-a) 30%,var(--sk-b) 45%,var(--sk-a) 60%);background-size:200% 100%}
-.cb-tile.sk-wait .cb-logo{opacity:0}
 /* tool pictures: a soft band sweeps over the colour placeholder */
 .ts-pic.sk-wait{background-image:linear-gradient(110deg,transparent 30%,color-mix(in srgb,var(--ink) 9%,transparent) 45%,transparent 60%),var(--ph);background-size:200% 100%,cover;background-position:0 0,center}
-img.sk-in,.cb-logo.sk-in{animation:skIn .5s ease both}
+img.sk-in{animation:skIn .5s ease both}
 /* the 3D hero: two faint rings, placed like the real ones */
 .sk-hero{position:absolute;z-index:0;left:50%;top:27%;width:clamp(9rem,46vw,15rem);aspect-ratio:1.6;translate:-50% -50%;pointer-events:none;transition:opacity .7s ease}
 .sk-hero i{position:absolute;top:0;width:62.5%;aspect-ratio:1;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--st-cream,#F5F5F3) 24%,transparent);opacity:.8}
@@ -120,3 +117,5 @@ html.bp-bar-on .top,html.bp-bar-on .wa-fab,html.bp-bar-on .tk-fab,html.bp-bar-on
 @media(max-width:599px){.bp-card{gap:.55rem;padding:1.05rem 1rem}.bp-cards{gap:.7rem;margin-bottom:1.25rem}.bp-inc{gap:.35rem;font-size:.875rem}}
 
 .bp-len{margin:.9rem 0 0;font:400 .9rem/1.55 var(--f-body);color:var(--muted);max-width:52ch}
+
+.bp-ex{display:inline-block;padding:.6rem 0}
