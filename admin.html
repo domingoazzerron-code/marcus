@@ -273,6 +273,13 @@ textarea.in{min-height:96px;resize:vertical;line-height:1.45}
  .board{grid-auto-columns:84%;scroll-snap-type:x mandatory}.k4{grid-template-columns:repeat(2,minmax(0,1fr))}.hl{font-size:1.45rem}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
  .pn{inset:auto 0 0 0;width:auto;height:auto;max-height:92dvh;border-radius:28px 28px 0 0;transform:translateY(104%);box-shadow:none}.grab{display:block}.sh{padding-top:.7rem}
 }
+
+/* invoices */
+#invDlg,#invListDlg{width:min(calc(100% - 1rem),720px)}.lg{display:flex;align-items:center;gap:.6rem;min-height:48px}.lg img{max-height:44px;max-width:120px;border-radius:6px}
+.ir{display:grid;grid-template-columns:minmax(0,1fr) 64px 92px 84px 24px;gap:.4rem;align-items:center;margin-bottom:.45rem}.ir .ia{text-align:right;font-variant-numeric:tabular-nums;font-size:.9rem}.ir .link{text-decoration:none}
+.tot{display:grid;gap:.3rem;margin-left:auto;min-width:min(100%,260px);font-size:.92rem}.tot div{display:flex;justify-content:space-between;gap:1rem}.tot .g{padding-top:.5rem;border-top:1px solid var(--line);font:400 1.3rem var(--f-display)}
+.il{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem .8rem;align-items:center;padding:.8rem 0;border-top:1px solid var(--line)}.il:first-child{border-top:0}.il small{color:var(--muted)}.il .acts{grid-column:1/-1;margin:0}
+@media(max-width:560px){.ir{grid-template-columns:1fr 1fr 1fr 24px}.ir>:first-child{grid-column:1/-1}.ir .ia{order:5}}
 </style>
 </head>
 <body>
@@ -300,6 +307,7 @@ textarea.in{min-height:96px;resize:vertical;line-height:1.45}
     </nav>
     <div id="sg"><p class="gl">Status</p><div class="sl" id="chips"></div></div>
     <div class="sfoot">
+      <button class="ni" id="invOpen" type="button"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg><span>Invoices</span></button>
       <button class="ni" id="tplOpen" type="button"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v10H12l-4.5 4v-4H4z"/></svg><span>Reply templates</span></button>
       <button class="ni" id="csv" type="button" title="Download the inquiries shown in the table as a spreadsheet file"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 19h14"/></svg><span>Export CSV</span></button>
       <button class="ni" id="refresh" type="button" title="Refresh"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span>Refresh</span></button>
@@ -342,6 +350,28 @@ textarea.in{min-height:96px;resize:vertical;line-height:1.45}
 <nav class="tb2" id="tb2"><button data-t="home" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</button><button data-t="board" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v6h-4z"/></svg>Pipeline</button><button data-t="inq" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 13l2-8h12l2 8v6H4z"/><path d="M4 13h5l1 2h4l1-2h5"/></svg>Inbox<b class="bd" id="tbn" hidden>0</b></button><button data-t="dash" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M5 19v-8M12 19V5M19 19v-6"/></svg>Insights</button></nav>
 <div class="dock" id="dock"></div>
 <div id="sheet"><div class="sc2" id="sc2"></div><aside class="pn" role="dialog" aria-modal="true" aria-label="Inquiry"><div class="grab"></div><header class="sh"><div><h2 id="sh-n"></h2><small id="sh-s"></small></div><button class="ib" id="sx" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><article class="card open" id="sc"><div class="body"></div></article></aside></div>
+<dialog id="invDlg" aria-labelledby="invT"><form id="invF" novalidate>
+<h2 id="invT">Invoice</h2>
+<div class="fg">
+ <div class="fl">Logo<div class="lg"><img id="iLogoP" alt="" hidden><button type="button" class="btn ghost sm" id="iLogoB">Add logo</button><button type="button" class="link" id="iLogoX" hidden>Remove</button><input type="file" id="iLogo" accept="image/*" hidden></div></div>
+ <label class="fl">Invoice number<input class="in" id="iNo" autocomplete="off"></label>
+ <label class="fl">From<textarea class="in" id="iFrom" rows="3" placeholder="Marcus Wedding Studio&#10;Email, address"></textarea></label>
+ <label class="fl">Bill to<textarea class="in" id="iBill" rows="3"></textarea></label>
+ <label class="fl">Date<input class="in" type="date" id="iDate"></label>
+ <label class="fl">Payment terms<select class="in" id="iTerms"></select></label>
+ <label class="fl">Due date<input class="in" type="date" id="iDue"></label>
+</div>
+<div id="invItems"></div><div><button type="button" class="btn ghost sm" id="iAdd">+ Add line</button></div>
+<div class="fg"><label class="fl">Tax (%)<input class="in" id="iTax" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label><label class="fl">Discount<input class="in" id="iDisc" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label></div>
+<div class="tot" id="invTot"></div>
+<label class="fl">Notes and payment link<textarea class="in" id="iNotes" rows="3" placeholder="Pay by PayPal: https://paypal.me/…"></textarea></label>
+<p class="err" id="invErr" role="alert"></p>
+<div class="dacts"><span class="sp"></span><button type="button" class="btn ghost sm" data-close>Close</button><button type="button" class="btn ghost sm" id="iSave">Save</button><button type="button" class="btn sm" id="iPdf">Download PDF</button></div>
+</form></dialog>
+<dialog id="invListDlg" aria-labelledby="ilT"><form id="ilF" novalidate>
+<h2 id="ilT">Invoices</h2><p class="hint" id="invSum"></p><div id="invL"></div>
+<div class="dacts"><span class="sp"></span><button type="button" class="btn ghost sm" id="invNew">New invoice</button><button type="button" class="btn sm" data-close>Close</button></div>
+</form></dialog>
 <dialog id="addDlg" aria-labelledby="addT">
   <form id="addF" novalidate>
     <h2 id="addT">Add an inquiry</h2>
@@ -567,6 +597,7 @@ ON("click",async e=>{
   if(e.target.closest(".hd")){openSheet(k);return}
   const act=e.target.closest("[data-a]");if(!act)return;const a=act.dataset.a,it=items.find(x=>x.k===k);if(!it)return;
   try{
+    if(a==="inv"){openInv({k});return}
     if(a==="copy"){await navigator.clipboard.writeText(it.em);toast("Email copied");return}
     if(a==="reply"){if(it.st==="new")await setStatus(k,"replied",true);return}
     if(a==="fu3"){await followUp(k,day0()+3*DAY+9*36e5);return}
@@ -622,7 +653,7 @@ const fillBody=async k=>{
      +'<button class="btn ghost sm" data-a="fu3">'+(now?"Done, remind in 3 days":"Remind in 3 days")+'</button><button class="btn ghost sm" data-a="fu7">In 1 week</button>'+(it.fu===-1?"":'<button class="btn ghost sm" data-a="fuoff">No reminder</button>')+'</div>'}
   box.innerHTML='<dl class="f"><dt>Received</dt><dd>'+esc(full(rec.ts))+(rec.page?' · from '+esc(rec.page):'')+(it.src?' · added by hand ('+esc(it.src)+')':'')+'</dd>'+(rec.repliedAt?'<dt>First reply</dt><dd>'+esc(full(rec.repliedAt))+' ('+dur(rec.repliedAt-rec.ts)+' after)</dd>':'')+rows+'</dl>'
    +(rec.type==="chat"?'<div class="acts"><button class="btn ghost sm" data-a="del">Delete</button></div>'
-    :job+fu+'<div class="acts">'+(mail?'<a class="btn sm" data-a="reply" href="'+esc(mail)+'">Reply by email</a>':'')+tsel+(mail?'<button class="btn ghost sm" data-a="copy">Copy email</button>':'')+btn("replied","Replied")+btn("booked","Booked")+btn("lost","Lost")+btn("archived","Done")+btn("new","Mark new")+'<button class="btn ghost sm" data-a="del">Delete</button></div>'
+    :job+fu+'<div class="acts">'+(mail?'<a class="btn sm" data-a="reply" href="'+esc(mail)+'">Reply by email</a>':'')+tsel+(mail?'<button class="btn ghost sm" data-a="copy">Copy email</button>':'')+'<button class="btn ghost sm" data-a="inv">Create invoice</button>'+btn("replied","Replied")+btn("booked","Booked")+btn("lost","Lost")+btn("archived","Done")+btn("new","Mark new")+'<button class="btn ghost sm" data-a="del">Delete</button></div>'
     +'<textarea class="note" placeholder="Private note (anything to remember)…" aria-label="Note">'+esc(rec.note||"")+'</textarea>')}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&open&&!document.querySelector("dialog[open]")&&!/^(TEXTAREA|INPUT|SELECT)$/.test(e.target.tagName)){closeSheet()}});
 
@@ -678,6 +709,57 @@ $("csv").onclick=async()=>{const rows=pick(shown()),b=$("csv");if(!rows.length){
     toast("Exported "+rows.length+" "+(rows.length===1?"inquiry":"inquiries"))}
   catch(err){toast(err.message)}
   finally{b.disabled=false;b.lastElementChild.textContent="Export CSV"}};
+
+/* ---------- invoices (saved on this device) ---------- */
+const jget=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||"null")||d}catch(e){return d}};
+const jset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast("Couldn't save. Storage is full.")}};
+const TERMS=[["Due on receipt",0],["Net 7",7],["Net 14",14],["Net 30",30]],INVS={draft:"Draft",sent:"Sent",paid:"Paid"};
+let inv=null;
+$("iTerms").innerHTML=TERMS.map(([l,n])=>'<option value="'+n+'">'+l+'</option>').join("");
+const nextNo=()=>"MWS-"+String(Math.max(0,...jget("adminInv",[]).map(x=>parseInt(String(x.no).replace(/\D/g,""))||0))+1).padStart(4,"0");
+const irow=(r={})=>'<div class="ir"><input class="in" data-i="d" placeholder="Description" value="'+esc(r.d||"")+'"><input class="in" data-i="q" type="number" min="0" step="any" inputmode="decimal" value="'+(r.q==null?1:r.q)+'" aria-label="Quantity"><input class="in" data-i="r" type="number" min="0" step="any" inputmode="decimal" placeholder="Rate" value="'+(r.r||"")+'" aria-label="Rate"><b class="ia">0</b><button type="button" class="link" data-i="x" aria-label="Remove line">✕</button></div>';
+const calc=()=>{const rows=[...$("invItems").children].map(n=>({d:n.querySelector('[data-i=d]').value.trim(),q:parseFloat(n.querySelector('[data-i=q]').value)||0,r:parseFloat(n.querySelector('[data-i=r]').value)||0}));
+  rows.forEach((x,i)=>{$("invItems").children[i].querySelector(".ia").textContent=money(x.q*x.r)});
+  const sub=rows.reduce((t,x)=>t+x.q*x.r,0),disc=Math.min(sub,parseFloat($("iDisc").value)||0),tx=(parseFloat($("iTax").value)||0)/100*(sub-disc),total=sub-disc+tx;
+  $("invTot").innerHTML='<div><span>Subtotal</span><b>'+money(sub)+'</b></div>'+(disc?'<div><span>Discount</span><b>-'+money(disc)+'</b></div>':'')+(tx?'<div><span>Tax</span><b>'+money(tx)+'</b></div>':'')+'<div class="g"><span>Total</span><b>'+money(total)+'</b></div>';
+  return{items:rows.filter(x=>x.d||x.r),sub,disc,tx,total}};
+const dueFrom=()=>{const t=parseDay($("iDate").value);if(t!=null)$("iDue").value=dkey(t+(+$("iTerms").value)*DAY)};
+const setLogo=d=>{inv.logo=d||"";$("iLogoP").hidden=$("iLogoX").hidden=!d;if(d)$("iLogoP").src=d;$("iLogoB").textContent=d?"Change logo":"Add logo"};
+const openInv=src=>{const set=jget("adminInvSet",{});let d=src.id&&jget("adminInv",[]).find(x=>x.id===src.id);
+  if(!d){const it=src.k&&items.find(x=>x.k===src.k),rec=(src.k&&cache[src.k])||{},f=rec.fields||{};
+    d={id:"i"+Date.now().toString(36),no:nextNo(),k:src.k||"",date:dkey(Date.now()),terms:set.terms==null?14:set.terms,from:set.from||"Marcus Wedding Studio\n"+(CFG.contactEmail||""),logo:set.logo||"",
+      bill:it?[rec.name||it.nm,f.company||f["Studio or name"],rec.email||it.em].filter(Boolean).join("\n"):"",client:it?(it.nm||it.em||""):"",
+      items:it&&it.q>0?[{d:it.ed||it.tp||"Wedding video editing",q:1,r:it.q}]:[{d:"",q:1,r:""}],tax:set.tax||"",disc:"",notes:set.notes||"",status:"draft"}}
+  inv=d;$("invT").textContent="Invoice";$("iNo").value=d.no;$("iFrom").value=d.from;$("iBill").value=d.bill;$("iDate").value=d.date;$("iTerms").value=d.terms;$("iDue").value=d.due||"";if(!d.due)dueFrom();
+  $("invItems").innerHTML=d.items.map(irow).join("");$("iTax").value=d.tax||"";$("iDisc").value=d.disc||"";$("iNotes").value=d.notes;$("invErr").textContent="";setLogo(d.logo);calc();
+  if($("invListDlg").open)$("invListDlg").close();$("invDlg").showModal()};
+const grab=()=>{const c=calc();Object.assign(inv,{no:$("iNo").value.trim()||inv.no,from:$("iFrom").value.trim(),bill:$("iBill").value.trim(),date:$("iDate").value,terms:+$("iTerms").value,due:$("iDue").value,items:c.items,tax:$("iTax").value,disc:$("iDisc").value,notes:$("iNotes").value.trim(),total:c.total,sub:c.sub,dsc:c.disc,txa:c.tx});
+  inv.client=inv.client||inv.bill.split("\n")[0]||"";return c};
+const saveInv=()=>{const c=grab();if(!c.items.length){$("invErr").textContent="Add at least one line with a description or rate.";return false}$("invErr").textContent="";
+  const l=jget("adminInv",[]),n=l.findIndex(x=>x.id===inv.id);n>-1?l[n]=inv:l.push(inv);jset("adminInv",l);jset("adminInvSet",{from:inv.from,logo:inv.logo,notes:inv.notes,terms:inv.terms,tax:inv.tax});return true};
+const invHTML=d=>{const br=t=>esc(t).replace(/\n/g,"<br>"),dt=t=>t?long(parseDay(t)):"";
+  return'<!doctype html><meta charset="utf-8"><title>Invoice '+esc(d.no)+'</title><style>@page{margin:16mm}body{font:14px/1.5 Helvetica,Arial,sans-serif;color:#15140F;margin:0}.t{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}h1{font:300 40px Georgia,serif;letter-spacing:.04em;margin:0}img{max-height:70px;max-width:200px}.g{display:flex;justify-content:space-between;gap:24px;margin:28px 0}.g small{display:block;color:#7a756a;text-transform:uppercase;letter-spacing:.1em;font-size:10px;margin-bottom:4px}table{width:100%;border-collapse:collapse}th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#7a756a;border-bottom:1px solid #15140F;padding:8px 0}td{padding:10px 0;border-bottom:1px solid #e7e3da}.r{text-align:right}.s{margin:18px 0 0 auto;width:260px}.s div{display:flex;justify-content:space-between;padding:3px 0}.s .z{border-top:1px solid #15140F;margin-top:6px;padding-top:8px;font:20px Georgia,serif}.n{margin-top:36px;color:#4a463e;white-space:pre-wrap}</style>'
+  +'<div class="t"><div>'+(d.logo?'<img src="'+d.logo+'">':'<b style="font:22px Georgia,serif">'+esc((d.from||"").split("\n")[0])+'</b>')+'<p>'+br(d.from)+'</p></div><div class="r"><h1>INVOICE</h1><b>'+esc(d.no)+'</b></div></div>'
+  +'<div class="g"><div><small>Bill to</small>'+br(d.bill)+'</div><div class="r"><small>Date</small>'+esc(dt(d.date))+'<br><small style="margin-top:8px">Due</small>'+esc(dt(d.due))+'</div></div>'
+  +'<table><tr><th>Description</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th></tr>'+d.items.map(x=>'<tr><td>'+esc(x.d)+'</td><td class="r">'+x.q+'</td><td class="r">'+esc(money(x.r))+'</td><td class="r">'+esc(money(x.q*x.r))+'</td></tr>').join("")+'</table>'
+  +'<div class="s"><div><span>Subtotal</span><span>'+esc(money(d.sub))+'</span></div>'+(d.dsc?'<div><span>Discount</span><span>-'+esc(money(d.dsc))+'</span></div>':'')+(d.txa?'<div><span>Tax ('+esc(d.tax)+'%)</span><span>'+esc(money(d.txa))+'</span></div>':'')+'<div class="z"><span>Total</span><span>'+esc(money(d.total))+'</span></div></div>'
+  +(d.notes?'<div class="n">'+esc(d.notes)+'</div>':'')};
+const printInv=d=>{const f=document.createElement("iframe"),old=document.title;f.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0";document.body.appendChild(f);
+  f.onload=()=>setTimeout(()=>{document.title="Invoice "+d.no;f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>{document.title=old;f.remove()},1500)},250);f.srcdoc=invHTML(d)};
+$("invF").addEventListener("submit",e=>e.preventDefault());
+$("invF").addEventListener("input",e=>{if(e.target.id==="iDate"||e.target.id==="iTerms")dueFrom();calc()});
+$("invItems").addEventListener("click",e=>{if(e.target.dataset.i==="x"){e.target.closest(".ir").remove();if(!$("invItems").children.length)$("invItems").innerHTML=irow();calc()}});
+$("iAdd").onclick=()=>{$("invItems").insertAdjacentHTML("beforeend",irow());$("invItems").lastElementChild.querySelector("input").focus();calc()};
+$("iLogoB").onclick=()=>$("iLogo").click();$("iLogoX").onclick=()=>setLogo("");
+$("iLogo").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const im=new Image();im.onload=()=>{const k=Math.min(1,360/im.width),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);setLogo(c.toDataURL("image/png"));URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f)};
+$("iSave").onclick=()=>{if(saveInv())toast("Invoice "+inv.no+" saved")};
+$("iPdf").onclick=()=>{if(!saveInv())return;if(inv.status==="draft"){inv.status="sent";saveInv()}printInv(inv);toast("Choose Save as PDF in the print window")};
+const renderInvList=()=>{const l=jget("adminInv",[]).sort((a,b)=>(b.date||"").localeCompare(a.date||"")||b.no.localeCompare(a.no)),out=l.filter(x=>x.status==="sent").reduce((t,x)=>t+x.total,0),pd=l.filter(x=>x.status==="paid").reduce((t,x)=>t+x.total,0);
+  $("invSum").textContent=l.length?"Outstanding "+money(out)+" · Paid "+money(pd)+". Invoices are saved on this device.":"No invoices yet. Create one here or from any inquiry.";
+  $("invL").innerHTML=l.map(x=>'<div class="il" data-id="'+esc(x.id)+'"><div><b>'+esc(x.no)+'</b> · '+esc(x.client||"No name")+'<br><small>'+esc(nice(x.date))+' · '+esc(money(x.total))+'</small></div><span class="tag '+({sent:"warn",paid:"ok"}[x.status]||"")+'">'+INVS[x.status]+'</span><div class="acts"><button type="button" class="btn ghost sm" data-v="open">Open</button><button type="button" class="btn ghost sm" data-v="'+(x.status==="paid"?"sent":"paid")+'">'+(x.status==="paid"?"Mark unpaid":"Mark paid")+'</button><button type="button" class="btn ghost sm" data-v="del">Delete</button></div></div>').join("")};
+$("invOpen").onclick=()=>{renderInvList();$("invListDlg").showModal()};$("invNew").onclick=()=>openInv({});
+$("invL").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;const id=b.closest(".il").dataset.id,v=b.dataset.v,l=jget("adminInv",[]);
+  if(v==="open")return openInv({id});if(v==="del"){if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Tap again";return}jset("adminInv",l.filter(x=>x.id!==id))}else{const x=l.find(y=>y.id===id);if(x){x.status=v;jset("adminInv",l)}}renderInvList()});
 
 /* ---------- dashboard ---------- */
 const tally=(arr,fn)=>{const m={};arr.forEach(i=>{const v=fn(i);(Array.isArray(v)?v:[v]).forEach(x=>{x=(x||"").trim();if(x)m[x]=(m[x]||0)+1})});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
