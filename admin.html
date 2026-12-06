@@ -600,7 +600,7 @@ $("out").onclick=()=>{try{localStorage.removeItem("adminTok");sessionStorage.rem
 /* ---------- data ---------- */
 const stamp=()=>{$("upd").textContent="Updated "+new Date().toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"})};
 const load=async(quiet)=>{
-  $("refresh").classList.add("spin");
+  $("refresh").classList.add("spin");setTimeout(()=>syncInv(),0);
   try{const r=await api("list");const before=new Set(items.map(i=>i.k));
     if(!first&&!quiet){const fresh=r.items.filter(i=>isMain(i)&&i.st==="new"&&!before.has(i.k));if(fresh.length)toast(fresh.length+" new "+(fresh.length>1?"inquiries":"inquiry")+" just came in")}
     items=r.items;ver=r.v;first=false;render();stamp()}
@@ -809,6 +809,19 @@ $("csv").onclick=async()=>{const rows=pick(shown()),b=$("csv");if(!rows.length){
 const jget=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||"null")||d}catch(e){return d}};
 const jset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast("Couldn't save. Storage is full.")}};
 const INVS={draft:"Draft",sent:"Sent",paid:"Paid"};
+let invOK=false;
+const clean=d=>{const c={...d};delete c.logo;delete c.dirty;return c};
+const stash=d=>{const l=jget("adminInv",[]),n=l.findIndex(x=>x.id===d.id);if(n>-1){l[n]=d;jset("adminInv",l)}};
+const saveRemote=async d=>{d.upd=Date.now();try{await api("invSave",{inv:clean(d)});if(d.dirty){delete d.dirty;stash(d)}}catch(e){if(e.status===409)toast(e.message+". Change the number and save again.");d.dirty=1;stash(d)}};
+const syncInv=async()=>{try{
+  const mig=jget("adminInvMig",0);
+  for(const d of jget("adminInv",[]).filter(x=>x.dirty||!mig)){
+    try{await api("invSave",{inv:clean(d)})}catch(e){if(e.status!==409)throw e;d.no=(await api("invNext")).no;await api("invSave",{inv:clean(d)})}
+    delete d.dirty;stash(d)}
+  jset("adminInvMig",1);
+  const r=await api("invSync");jset("adminInv",r.list||[]);
+  const st=r.set||{};if(st.from||st.logo||st.notes)jset("adminInvSet",{...jget("adminInvSet",{}),...st});
+  invOK=true;if($("invListDlg").open)renderInvList()}catch(e){}};
 let inv=null;
 const nextNo=()=>"MWS-"+String(Math.max(0,...jget("adminInv",[]).map(x=>parseInt(String(x.no).replace(/\D/g,""))||0))+1).padStart(4,"0");
 const irow=(r={})=>'<div class="ir"><label>Description<input class="in" data-i="d" placeholder="e.g. Highlight film" value="'+esc(r.d||"")+'"></label><label>Qty<input class="in" data-i="q" type="number" min="0" step="any" inputmode="decimal" value="'+(r.q==null?1:r.q)+'"></label><label>Rate<input class="in" data-i="r" type="number" min="0" step="any" inputmode="decimal" placeholder="0" value="'+(r.r||"")+'"></label><div class="am"><small>Amount</small><b class="ia">0</b></div><button type="button" class="link" data-i="x" aria-label="Remove line">✕</button></div>';
@@ -823,13 +836,13 @@ const openInv=src=>{const set=jget("adminInvSet",{});let d=src.id&&jget("adminIn
     d={id:"i"+Date.now().toString(36),no:nextNo(),k:src.k||"",date:dkey(Date.now()),from:set.from||"Marcus Wedding Studio\n"+(CFG.contactEmail||""),logo:set.logo||"",
       bill:it?[rec.name||it.nm,f.company||f["Studio or name"],rec.email||it.em].filter(Boolean).join("\n"):"",client:it?(it.nm||it.em||""):"",
       items:it&&it.q>0?[{d:it.ed||it.tp||"Wedding video editing",q:1,r:it.q}]:[{d:"",q:1,r:""}],notes:set.notes||"",status:"draft"}}
-  inv=d;$("invT").textContent="Invoice";$("iNo").value=d.no;$("iFrom").value=d.from;$("iBill").value=d.bill;$("iDate").value=d.date;
+  inv=d;if(!d.logo)d.logo=set.logo||"";$("invT").textContent="Invoice";$("iNo").value=d.no;$("iFrom").value=d.from;$("iBill").value=d.bill;$("iDate").value=d.date;
   $("invItems").innerHTML=d.items.map(irow).join("");$("iNotes").value=d.notes;$("invErr").textContent="";setLogo(d.logo);calc();
-  if($("invListDlg").open)$("invListDlg").close();$("invDlg").showModal()};
+  if($("invListDlg").open)$("invListDlg").close();$("invDlg").showModal();if(!src.id)api("invNext").then(r=>{if(inv===d&&$("iNo").value===d.no){d.no=r.no;$("iNo").value=r.no}}).catch(()=>{})};
 const grab=()=>{const c=calc();Object.assign(inv,{no:$("iNo").value.trim()||inv.no,from:$("iFrom").value.trim(),bill:$("iBill").value.trim(),date:$("iDate").value,items:c.items,notes:$("iNotes").value.trim(),total:c.total,sub:c.sub});
   inv.client=inv.client||inv.bill.split("\n")[0]||"";return c};
 const saveInv=()=>{const c=grab();if(!c.items.length){$("invErr").textContent="Add at least one line with a description or rate.";return false}$("invErr").textContent="";
-  const l=jget("adminInv",[]),n=l.findIndex(x=>x.id===inv.id);n>-1?l[n]=inv:l.push(inv);jset("adminInv",l);jset("adminInvSet",{from:inv.from,logo:inv.logo,notes:inv.notes});return true};
+  const l=jget("adminInv",[]),n=l.findIndex(x=>x.id===inv.id);n>-1?l[n]=inv:l.push(inv);jset("adminInv",l);jset("adminInvSet",{from:inv.from,logo:inv.logo,notes:inv.notes});api("invSet",{set:{from:inv.from,logo:inv.logo,notes:inv.notes}}).catch(()=>{});saveRemote(inv);return true};
 const invHTML=d=>{const br=t=>esc(t).replace(/\n/g,"<br>"),dt=t=>t?long(parseDay(t)):"";
   return'<!doctype html><meta charset="utf-8"><title>Invoice '+esc(d.no)+'</title><style>@page{margin:16mm}body{font:14px/1.5 Helvetica,Arial,sans-serif;color:#15140F;margin:0}.t{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}h1{font:300 40px Georgia,serif;letter-spacing:.04em;margin:0}img{max-height:70px;max-width:200px}.g{display:flex;justify-content:space-between;gap:24px;margin:28px 0}.g small{display:block;color:#7a756a;text-transform:uppercase;letter-spacing:.1em;font-size:10px;margin-bottom:4px}table{width:100%;border-collapse:collapse}th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#7a756a;border-bottom:1px solid #15140F;padding:8px 0}td{padding:10px 0;border-bottom:1px solid #e7e3da}.r{text-align:right}.s{margin:18px 0 0 auto;width:260px}.s div{display:flex;justify-content:space-between;padding:3px 0}.s .z{border-top:1px solid #15140F;margin-top:6px;padding-top:8px;font:20px Georgia,serif}.n{margin-top:36px;color:#4a463e;white-space:pre-wrap}</style>'
   +'<div class="t"><div>'+(d.logo?'<img src="'+d.logo+'">':'<b style="font:22px Georgia,serif">'+esc((d.from||"").split("\n")[0])+'</b>')+'<p>'+br(d.from)+'</p></div><div class="r"><h1>INVOICE</h1><b>'+esc(d.no)+'</b></div></div>'
@@ -848,11 +861,15 @@ $("iLogo").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return
 $("iSave").onclick=()=>{if(saveInv())toast("Invoice "+inv.no+" saved")};
 $("iPdf").onclick=()=>{if(!saveInv())return;if(inv.status==="draft"){inv.status="sent";saveInv()}printInv(inv);toast("Choose Save as PDF in the print window")};
 const renderInvList=()=>{const l=jget("adminInv",[]).sort((a,b)=>(b.date||"").localeCompare(a.date||"")||b.no.localeCompare(a.no)),out=l.filter(x=>x.status==="sent").reduce((t,x)=>t+x.total,0),pd=l.filter(x=>x.status==="paid").reduce((t,x)=>t+x.total,0);
-  $("invSum").textContent=l.length?"Outstanding "+money(out)+" · Paid "+money(pd)+". Invoices are saved on this device.":"No invoices yet. Create one here or from any inquiry.";
+  $("invSum").textContent=l.length?"Outstanding "+money(out)+" · Paid "+money(pd)+". "+(invOK?"Synced across your devices.":"Saved on this device. They sync once the Worker is updated."):"No invoices yet. Create one here or from any inquiry.";
   $("invL").innerHTML=l.map(x=>'<div class="il" data-id="'+esc(x.id)+'"><div><b>'+esc(x.no)+'</b> · '+esc(x.client||"No name")+'<br><small>'+esc(nice(x.date))+' · '+esc(money(x.total))+'</small></div><span class="tag '+({sent:"warn",paid:"ok"}[x.status]||"")+'">'+INVS[x.status]+'</span><div class="acts"><button type="button" class="btn ghost sm" data-v="open">Open</button><button type="button" class="btn ghost sm" data-v="'+(x.status==="paid"?"sent":"paid")+'">'+(x.status==="paid"?"Mark unpaid":"Mark paid")+'</button><button type="button" class="btn ghost sm" data-v="del">Delete</button></div></div>').join("")};
-$("invOpen").onclick=()=>{renderInvList();$("invListDlg").showModal()};$("invNew").onclick=()=>openInv({});
-$("invL").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;const id=b.closest(".il").dataset.id,v=b.dataset.v,l=jget("adminInv",[]);
-  if(v==="open")return openInv({id});if(v==="del"){if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Tap again";return}jset("adminInv",l.filter(x=>x.id!==id))}else{const x=l.find(y=>y.id===id);if(x){x.status=v;jset("adminInv",l)}}renderInvList()});
+$("invOpen").onclick=()=>{syncInv();renderInvList();$("invListDlg").showModal()};$("invNew").onclick=()=>openInv({});
+$("invL").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;const id=b.closest(".il").dataset.id,v=b.dataset.v;
+  if(v==="open")return openInv({id});
+  if(v==="del"){if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Tap again";return}
+    const gone=()=>{jset("adminInv",jget("adminInv",[]).filter(x=>x.id!==id));renderInvList()};
+    api("invDelete",{id}).then(gone).catch(er=>er.message==="Unknown action"?gone():toast("Couldn't delete. Check your connection."));return}
+  const l=jget("adminInv",[]),x=l.find(y=>y.id===id);if(x){x.status=v;jset("adminInv",l);saveRemote(x)}renderInvList()});
 
 /* ---------- dashboard ---------- */
 const tally=(arr,fn)=>{const m={};arr.forEach(i=>{const v=fn(i);(Array.isArray(v)?v:[v]).forEach(x=>{x=(x||"").trim();if(x)m[x]=(m[x]||0)+1})});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
