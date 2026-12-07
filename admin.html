@@ -1000,11 +1000,16 @@ const render=()=>{
 /* ---------- projects (after booking) ---------- */
 const PS=["Waiting on files","Editing","Client review","Revisions","Final export","Delivered"];
 const TURN=4; /* days from files received to first cut */
-const pget=()=>jget("adminProd",{}),pset=(k,v)=>{const a=pget();a[k]={...(a[k]||{}),...v};jset("adminProd",a)};
+const pset=(k,v)=>{const it=items.find(x=>x.k===k);if(it){if(v.s!=null)it.ps=v.s;if(v.f!=null)it.fr=v.f}
+  const b={key:k};if(v.s!=null)b.stage=v.s;if(v.f!=null)b.files=v.f;
+  return api("update",b).then(r=>{patch(r.item);if(tab==="prod")renderProd()}).catch(e=>toast("Couldn't save: "+e.message))};
+/* one-time move of project data saved on this device by the previous version */
+const migProd=()=>{const old=jget("adminProd",null);if(!old)return;try{localStorage.removeItem("adminProd")}catch(e){}
+  Object.entries(old).forEach(([k,v])=>{const it=items.find(x=>x.k===k);if(it&&!it.ps&&!it.fr&&(v.s||v.f))pset(k,{s:v.s||0,f:v.f||""})})};
 const dayDiff=d=>Math.round((new Date(d+"T00:00")-new Date(new Date().toDateString()))/864e5);
 const addDays=(d,n)=>{const x=new Date(d+"T00:00");x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
 const renderProd=()=>{
-  const P=pget(),inv=jget("adminInv",[]),list=items.filter(i=>i.st==="booked"&&i.ty!=="chat").map(i=>{const p=P[i.k]||{};const due=i.dl||(p.f?addDays(p.f,TURN):"");return{i,p,due,s:p.s||0}}).sort((a,b)=>(a.s===5)-(b.s===5)||(a.due||"9")>(b.due||"9")?1:-1);
+  migProd();const inv=jget("adminInv",[]),list=items.filter(i=>i.st==="booked"&&i.ty!=="chat").map(i=>{const p={s:i.ps||0,f:i.fr||""};const due=i.dl||(p.f?addDays(p.f,TURN):"");return{i,p,due,s:p.s||0}}).sort((a,b)=>(a.s===5)-(b.s===5)||(a.due||"9")>(b.due||"9")?1:-1);
   const active=list.filter(x=>x.s<5),late=active.filter(x=>x.due&&dayDiff(x.due)<0).length,week=active.filter(x=>x.due&&dayDiff(x.due)>=0&&dayDiff(x.due)<=7).length;
   const unpaid=inv.filter(x=>x.status==="sent").reduce((t,x)=>t+(+x.total||0),0);
   let h='<div class="pkp"><div><b>'+active.length+'</b><small>In production</small></div><div><b>'+week+'</b><small>Due in 7 days</small></div><div><b>'+late+'</b><small>Overdue</small></div><div><b>'+esc(money(unpaid))+'</b><small>Unpaid invoices</small></div></div>';
