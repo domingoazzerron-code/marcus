@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Inquiries | Marcus Wedding Studio</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://marcus-inquiries.domingoazzerron.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme:dark)">
 <meta name="theme-color" content="#F5F5F5" media="(prefers-color-scheme:light)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -379,6 +381,7 @@ dialog{overflow-x:hidden}
  .inum{background:var(--fld);border-color:transparent}
  .sh{padding-inline:1.1rem}.pn{border-top:1px solid var(--line)}
 }
+.pj{display:grid;gap:.8rem}.pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem}.pc h3{margin:0;font:500 1.15rem var(--f-display)}.pc small{color:var(--muted)}.pst{display:flex;flex-wrap:wrap;gap:.35rem;margin:.7rem 0}.pst button{font:500 .8rem var(--f-body);padding:.35rem .7rem;border-radius:99px;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer}.pst button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.prow{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;font-size:.88rem}.prow input{font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.3rem .5rem}.due{font-weight:600}.due.late{color:var(--bad)}.due.soon{color:var(--warn)}.pkp{display:flex;gap:1.2rem;flex-wrap:wrap;margin-bottom:.4rem}.pkp div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.7rem 1rem}.pkp b{display:block;font:500 1.4rem var(--f-display)}
 </style>
 </head>
 <body>
@@ -401,6 +404,7 @@ dialog{overflow-x:hidden}
     <nav class="nav" role="tablist" aria-label="Views">
       <button class="ni" role="tab" id="t-home" aria-selected="true">Home</button>
       <button class="ni" role="tab" id="t-board" aria-selected="false">Pipeline</button>
+      <button class="ni" role="tab" id="t-prod" aria-selected="false">Projects</button>
       <button class="ni" role="tab" id="t-inq" aria-selected="false">Inbox<b class="ct" id="newdot" hidden>0</b></button>
       <button class="ni" role="tab" id="t-dash" aria-selected="false">Insights</button>
     </nav>
@@ -439,6 +443,7 @@ dialog{overflow-x:hidden}
       </div>
     </section>
 
+    <section id="p-prod" hidden><div id="prod"></div></section>
     <section id="p-dash" hidden>
       <div class="rng" id="rng"></div>
       <div id="dash"></div>
@@ -446,7 +451,7 @@ dialog{overflow-x:hidden}
   </main>
 </div>
 
-<nav class="tb2" id="tb2"><button data-t="home" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</button><button data-t="board" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v6h-4z"/></svg>Pipeline</button><button data-t="inq" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 13l2-8h12l2 8v6H4z"/><path d="M4 13h5l1 2h4l1-2h5"/></svg>Inbox<b class="bd" id="tbn" hidden>0</b></button><button data-t="dash" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M5 19v-8M12 19V5M19 19v-6"/></svg>Insights</button></nav>
+<nav class="tb2" id="tb2"><button data-t="home" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</button><button data-t="board" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v6h-4z"/></svg>Pipeline</button><button data-t="prod" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M10 9.5l4.5 2.5-4.5 2.5z"/></svg>Projects</button><button data-t="inq" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 13l2-8h12l2 8v6H4z"/><path d="M4 13h5l1 2h4l1-2h5"/></svg>Inbox<b class="bd" id="tbn" hidden>0</b></button><button data-t="dash" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M5 19v-8M12 19V5M19 19v-6"/></svg>Insights</button></nav>
 <div class="dock" id="dock"></div>
 <div id="sheet"><div class="sc2" id="sc2"></div><aside class="pn" role="dialog" aria-modal="true" aria-label="Inquiry"><div class="grab"></div><header class="sh"><div><h2 id="sh-n"></h2><small id="sh-s"></small></div><button class="ib" id="sx" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><article class="card open" id="sc"><div class="body"></div></article></aside></div>
 <dialog id="invDlg" aria-labelledby="invT"><form id="invF" novalidate>
@@ -616,11 +621,11 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&tok)poll(
 $("refresh").onclick=()=>load(true).catch(e=>toast(e.message));
 
 /* ---------- tabs and theme ---------- */
-const TT={home:"Marcus",board:"Pipeline",inq:"Inbox",dash:"Insights"},EY={home:()=>{const h=new Date().getHours();return h<12?"Good morning":h<18?"Good afternoon":"Good evening"},board:()=>"Drag cards to move them",inq:()=>"Every lead in one place",dash:()=>"How the studio is doing"};
-const setTab=t=>{tab=t;["home","board","inq","dash"].forEach(k=>{$("p-"+k).hidden=k!==t;$("t-"+k).setAttribute("aria-selected",k===t)});
+const TT={home:"Marcus",board:"Pipeline",prod:"Projects",inq:"Inbox",dash:"Insights"},EY={prod:()=>"Booked work, from files to delivery",home:()=>{const h=new Date().getHours();return h<12?"Good morning":h<18?"Good afternoon":"Good evening"},board:()=>"Drag cards to move them",inq:()=>"Every lead in one place",dash:()=>"How the studio is doing"};
+const setTab=t=>{tab=t;["home","board","prod","inq","dash"].forEach(k=>{$("p-"+k).hidden=k!==t;$("t-"+k).setAttribute("aria-selected",k===t)});
   document.querySelectorAll("#tb2 button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));
   $("sg").hidden=$("strip").hidden=t!=="inq";$("ptitle").textContent=TT[t];$("gsmall").textContent=EY[t]();$("psub").textContent="";scrollTo(0,0);render()};
-["home","board","inq","dash"].forEach(k=>{$("t-"+k).onclick=()=>setTab(k)});document.querySelectorAll("#tb2 button").forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+["home","board","prod","inq","dash"].forEach(k=>{$("t-"+k).onclick=()=>setTab(k)});document.querySelectorAll("#tb2 button").forEach(b=>b.onclick=()=>setTab(b.dataset.t));
 const MOON='<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',SUN='<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M4.6 4.6L6 6M18 18l1.4 1.4M3 12h2M19 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/>';
 const curTheme=()=>document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
 const themeIcon=()=>{$("themeic").innerHTML=curTheme()==="dark"?SUN:MOON};
@@ -988,9 +993,32 @@ $("board").addEventListener("click",e=>{const c=e.target.closest(".kc");if(c&&Da
 const render=()=>{
   const n=items.filter(i=>isMain(i)&&i.st==="new").length;
   $("newdot").hidden=$("tbn").hidden=!n;$("newdot").textContent=$("tbn").textContent=n;document.title=(n?"("+n+") ":"")+"Inquiries | Marcus Wedding Studio";
-  if(tab==="home")renderHome();else if(tab==="board")renderBoard();else if(tab==="inq")renderList();else{renderDash();$("psub").textContent=range?"Last "+range+" days":"All time"}
+  if(tab==="home")renderHome();else if(tab==="board")renderBoard();else if(tab==="inq")renderList();else if(tab==="prod")renderProd();else{renderDash();$("psub").textContent=range?"Last "+range+" days":"All time"}
   const it=open&&items.find(x=>x.k===open);if(open&&!it)open=null;$("sheet").classList.toggle("on",!!open);document.body.classList.toggle("sheet-open",!!open);
   if(it){$("sh-n").textContent=it.ty==="chat"?"Chat question":(it.nm||it.em||"Unknown");$("sh-s").textContent=(LBL[it.st]||it.st)+" · "+ago(it.ts);fillBody(open)}};
+
+/* ---------- projects (after booking) ---------- */
+const PS=["Waiting on files","Editing","Client review","Revisions","Final export","Delivered"];
+const TURN=4; /* days from files received to first cut */
+const pget=()=>jget("adminProd",{}),pset=(k,v)=>{const a=pget();a[k]={...(a[k]||{}),...v};jset("adminProd",a)};
+const dayDiff=d=>Math.round((new Date(d+"T00:00")-new Date(new Date().toDateString()))/864e5);
+const addDays=(d,n)=>{const x=new Date(d+"T00:00");x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
+const renderProd=()=>{
+  const P=pget(),inv=jget("adminInv",[]),list=items.filter(i=>i.st==="booked"&&i.ty!=="chat").map(i=>{const p=P[i.k]||{};const due=i.dl||(p.f?addDays(p.f,TURN):"");return{i,p,due,s:p.s||0}}).sort((a,b)=>(a.s===5)-(b.s===5)||(a.due||"9")>(b.due||"9")?1:-1);
+  const active=list.filter(x=>x.s<5),late=active.filter(x=>x.due&&dayDiff(x.due)<0).length,week=active.filter(x=>x.due&&dayDiff(x.due)>=0&&dayDiff(x.due)<=7).length;
+  const unpaid=inv.filter(x=>x.status==="sent").reduce((t,x)=>t+(+x.total||0),0);
+  let h='<div class="pkp"><div><b>'+active.length+'</b><small>In production</small></div><div><b>'+week+'</b><small>Due in 7 days</small></div><div><b>'+late+'</b><small>Overdue</small></div><div><b>'+esc(money(unpaid))+'</b><small>Unpaid invoices</small></div></div>';
+  if(!list.length)h+='<div class="empty">No booked projects yet. Move an inquiry to Booked and it shows up here.</div>';
+  h+='<div class="pj">'+list.map(({i,p,due,s})=>{const dd=due?dayDiff(due):null,paid=inv.some(x=>x.status==="paid"&&x.k===i.k);
+    return '<div class="pc" data-k="'+esc(i.k)+'"><h3>'+esc(i.nm||i.em||"Unknown")+'</h3><small>'+esc(i.ed||i.tp||"Wedding edit")+(i.q?' · '+esc(money(i.q)):'')+(paid?' · Paid':'')+'</small>'+
+    '<div class="pst">'+PS.map((n,j)=>'<button type="button" data-s="'+j+'" class="'+(j===s?"on":"")+'">'+n+'</button>').join("")+'</div>'+
+    '<div class="prow"><label>Files received <input type="date" data-f value="'+esc(p.f||"")+'"></label>'+(s<5&&dd!==null?'<span class="due '+(dd<0?"late":dd<=2?"soon":"")+'">'+(dd<0?(-dd)+" days overdue":dd===0?"Due today":"Due in "+dd+" days")+' ('+esc(nice(due))+')</span>':s===5?'<span class="due">Delivered</span>':'<small>Add the files date or a deadline to start the clock</small>')+'<button type="button" class="btn ghost sm" data-o>Open inquiry</button></div></div>'}).join("")+'</div>';
+  $("prod").innerHTML=h};
+$("prod").addEventListener("click",e=>{const c=e.target.closest(".pc");if(!c)return;const b=e.target.closest("[data-s]");if(b){pset(c.dataset.k,{s:+b.dataset.s});renderProd();if(+b.dataset.s===5)toast("Marked as delivered")}else if(e.target.closest("[data-o]")){open=c.dataset.k;render()}});
+$("prod").addEventListener("change",e=>{const c=e.target.closest(".pc");if(c&&e.target.matches("[data-f]")){pset(c.dataset.k,{f:e.target.value});renderProd()}});
+/* auto-lock after 30 minutes of no activity */
+let idleT;const idle=()=>{clearTimeout(idleT);idleT=setTimeout(()=>{if(tok){$("out").click();showLogin("Locked after 30 minutes of inactivity.")}},18e5)};
+["pointerdown","keydown","scroll","visibilitychange"].forEach(ev=>addEventListener(ev,idle,{passive:true}));idle();
 
 /* ---------- boot ---------- */
 setTab("home");
