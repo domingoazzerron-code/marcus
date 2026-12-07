@@ -382,6 +382,7 @@ dialog{overflow-x:hidden}
  .sh{padding-inline:1.1rem}.pn{border-top:1px solid var(--line)}
 }
 .pj{display:grid;gap:.8rem}.pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem}.pc h3{margin:0;font:500 1.15rem var(--f-display)}.pc small{color:var(--muted)}.pst{display:flex;flex-wrap:wrap;gap:.35rem;margin:.7rem 0}.pst button{font:500 .8rem var(--f-body);padding:.35rem .7rem;border-radius:99px;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer}.pst button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.prow{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;font-size:.88rem}.prow input{font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.3rem .5rem}.due{font-weight:600}.due.late{color:var(--bad)}.due.soon{color:var(--warn)}.pkp{display:flex;gap:1.2rem;flex-wrap:wrap;margin-bottom:.4rem}.pkp div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.7rem 1rem}.pkp b{display:block;font:500 1.4rem var(--f-display)}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cg .h{font-size:.72rem;color:var(--muted);text-align:center;padding:.2rem}.cd{min-height:84px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.3rem;font-size:.72rem;overflow:hidden}.cd.o{opacity:.35}.cd.t{border-color:var(--ink)}.cd>b{display:block;font-size:.8rem}.ev{display:block;width:100%;text-align:left;border:0;border-radius:5px;padding:.1rem .3rem;margin-top:2px;font:500 .7rem var(--f-body);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}.ev.w{background:var(--info)}.ev.d{background:var(--warn)}.ev.p{background:var(--ok)}.chd{display:flex;align-items:center;gap:.6rem;margin-bottom:.7rem}.chd h3{margin:0 auto 0 0;font:500 1.3rem var(--f-display)}.lg{display:flex;gap:.8rem;font-size:.78rem;color:var(--muted);margin-top:.6rem}.lg i{display:inline-block;width:.7rem;height:.7rem;border-radius:3px;margin-right:.3rem;vertical-align:-1px}.bars{display:flex;align-items:flex-end;gap:.5rem;height:120px;margin-top:.6rem}.bars div{flex:1;text-align:center;font-size:.7rem;color:var(--muted)}.bars span{display:block;background:var(--ink);border-radius:5px 5px 0 0;margin-bottom:.25rem;min-height:2px}.rv{margin-bottom:1.2rem}@media(max-width:600px){.cd{min-height:58px;padding:.2rem}.ev{font-size:0;height:6px;padding:0}}
 </style>
 </head>
 <body>
@@ -405,6 +406,8 @@ dialog{overflow-x:hidden}
       <button class="ni" role="tab" id="t-home" aria-selected="true">Home</button>
       <button class="ni" role="tab" id="t-board" aria-selected="false">Pipeline</button>
       <button class="ni" role="tab" id="t-prod" aria-selected="false">Projects</button>
+      <button class="ni" role="tab" id="t-cal" aria-selected="false">Calendar</button>
+      <button class="ni" role="tab" id="t-cli" aria-selected="false">Clients</button>
       <button class="ni" role="tab" id="t-inq" aria-selected="false">Inbox<b class="ct" id="newdot" hidden>0</b></button>
       <button class="ni" role="tab" id="t-dash" aria-selected="false">Insights</button>
     </nav>
@@ -444,6 +447,8 @@ dialog{overflow-x:hidden}
     </section>
 
     <section id="p-prod" hidden><div id="prod"></div></section>
+    <section id="p-cal" hidden><div id="cal"></div></section>
+    <section id="p-cli" hidden><div id="cli"></div></section>
     <section id="p-dash" hidden>
       <div class="rng" id="rng"></div>
       <div id="dash"></div>
@@ -499,7 +504,7 @@ dialog{overflow-x:hidden}
 <dialog id="tplDlg" aria-labelledby="tplT">
   <form id="tplF" novalidate>
     <h2 id="tplT">Reply templates</h2>
-    <p class="hint">These words fill in from the inquiry: {first} {studio} {quote} {edits} {wedding} {deadline} {details_link}. Templates are saved on this device.</p>
+    <p class="hint">These words fill in from the inquiry: {first} {studio} {quote} {edits} {wedding} {deadline} {details_link}. Templates sync to all your devices.</p>
     <div id="tplL" style="display:grid;gap:.7rem"></div>
     <div class="dacts"><button type="button" class="link" id="tplReset">Reset to the starter set</button><span class="sp"></span><button type="button" class="btn ghost sm" id="tplAdd">Add one</button><button type="button" class="btn ghost sm" data-close>Cancel</button><button class="btn sm">Save</button></div>
   </form>
@@ -594,6 +599,7 @@ const mailto=(to,subj,body)=>"mailto:"+encodeURIComponent(to).replace(/%40/g,"@"
 const showLogin=msg=>{$("app").hidden=true;$("login").hidden=false;$("lerr").textContent=msg||"";clearInterval(timer);setTimeout(()=>$("pw").focus(),50)};
 const start=async()=>{
   $("login").hidden=true;$("app").hidden=false;
+  api("tplGet").then(r=>{if(r.list&&r.list.length){localStorage.setItem("adminTpl",JSON.stringify(r.list))}else{const l=localStorage.getItem("adminTpl");if(l)api("tplSet",{list:JSON.parse(l)}).catch(()=>{})}}).catch(()=>{});
   $("list").innerHTML='<div class="sk"></div><div class="sk"></div><div class="sk"></div>';
   try{await load(true)}catch(e){if(e.status===401||e.status===429){try{localStorage.removeItem("adminTok");sessionStorage.removeItem("adminTok")}catch(x){}showLogin(e.message)}else{$("list").innerHTML='<div class="empty">Could not reach the inquiry Worker.<br>'+esc(e.message)+'</div>'}return}
   clearInterval(timer);timer=setInterval(poll,30000)};
@@ -621,11 +627,11 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&tok)poll(
 $("refresh").onclick=()=>load(true).catch(e=>toast(e.message));
 
 /* ---------- tabs and theme ---------- */
-const TT={home:"Marcus",board:"Pipeline",prod:"Projects",inq:"Inbox",dash:"Insights"},EY={prod:()=>"Booked work, from files to delivery",home:()=>{const h=new Date().getHours();return h<12?"Good morning":h<18?"Good afternoon":"Good evening"},board:()=>"Drag cards to move them",inq:()=>"Every lead in one place",dash:()=>"How the studio is doing"};
-const setTab=t=>{tab=t;["home","board","prod","inq","dash"].forEach(k=>{$("p-"+k).hidden=k!==t;$("t-"+k).setAttribute("aria-selected",k===t)});
+const TT={home:"Marcus",board:"Pipeline",prod:"Projects",cal:"Calendar",cli:"Clients",inq:"Inbox",dash:"Insights"},EY={cal:()=>"Weddings, deadlines and due dates",cli:()=>"Everyone you have worked with",prod:()=>"Booked work, from files to delivery",home:()=>{const h=new Date().getHours();return h<12?"Good morning":h<18?"Good afternoon":"Good evening"},board:()=>"Drag cards to move them",inq:()=>"Every lead in one place",dash:()=>"How the studio is doing"};
+const setTab=t=>{tab=t;["home","board","prod","cal","cli","inq","dash"].forEach(k=>{$("p-"+k).hidden=k!==t;$("t-"+k).setAttribute("aria-selected",k===t)});
   document.querySelectorAll("#tb2 button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));
   $("sg").hidden=$("strip").hidden=t!=="inq";$("ptitle").textContent=TT[t];$("gsmall").textContent=EY[t]();$("psub").textContent="";scrollTo(0,0);render()};
-["home","board","prod","inq","dash"].forEach(k=>{$("t-"+k).onclick=()=>setTab(k)});document.querySelectorAll("#tb2 button").forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+["home","board","prod","cal","cli","inq","dash"].forEach(k=>{$("t-"+k).onclick=()=>setTab(k)});document.querySelectorAll("#tb2 button").forEach(b=>b.onclick=()=>setTab(b.dataset.t));
 const MOON='<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',SUN='<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M4.6 4.6L6 6M18 18l1.4 1.4M3 12h2M19 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/>';
 const curTheme=()=>document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
 const themeIcon=()=>{$("themeic").innerHTML=curTheme()==="dark"?SUN:MOON};
@@ -788,7 +794,7 @@ $("tplAdd").onclick=()=>{$("tplL").insertAdjacentHTML("beforeend",tplRow({name:"
 $("tplReset").onclick=()=>{$("tplL").innerHTML=TPL0.map(tplRow).join("")};
 $("tplF").addEventListener("submit",e=>{e.preventDefault();
   const list=[...$("tplL").children].map(n=>{const g=t=>n.querySelector('[data-t="'+t+'"]').value.trim();return{id:n.dataset.id||undefined,name:g("name"),subject:g("subject"),body:g("body")}}).filter(t=>t.name&&t.body);
-  try{localStorage.setItem("adminTpl",JSON.stringify(list.length?list:TPL0))}catch(x){}
+  try{localStorage.setItem("adminTpl",JSON.stringify(list.length?list:TPL0))}catch(x){}api("tplSet",{list:list.length?list:TPL0}).catch(er=>toast("Saved here, but couldn't sync: "+er.message));
   $("tplDlg").close();toast("Templates saved");if(open)render()});
 
 /* ---------- CSV export (the inquiries shown in the list, with every form answer) ---------- */
@@ -993,7 +999,7 @@ $("board").addEventListener("click",e=>{const c=e.target.closest(".kc");if(c&&Da
 const render=()=>{
   const n=items.filter(i=>isMain(i)&&i.st==="new").length;
   $("newdot").hidden=$("tbn").hidden=!n;$("newdot").textContent=$("tbn").textContent=n;document.title=(n?"("+n+") ":"")+"Inquiries | Marcus Wedding Studio";
-  if(tab==="home")renderHome();else if(tab==="board")renderBoard();else if(tab==="inq")renderList();else if(tab==="prod")renderProd();else{renderDash();$("psub").textContent=range?"Last "+range+" days":"All time"}
+  if(tab==="home")renderHome();else if(tab==="board")renderBoard();else if(tab==="inq")renderList();else if(tab==="prod")renderProd();else if(tab==="cal")renderCal();else if(tab==="cli")renderCli();else{renderDash();renderRev();$("psub").textContent=range?"Last "+range+" days":"All time"}
   const it=open&&items.find(x=>x.k===open);if(open&&!it)open=null;$("sheet").classList.toggle("on",!!open);document.body.classList.toggle("sheet-open",!!open);
   if(it){$("sh-n").textContent=it.ty==="chat"?"Chat question":(it.nm||it.em||"Unknown");$("sh-s").textContent=(LBL[it.st]||it.st)+" · "+ago(it.ts);fillBody(open)}};
 
@@ -1021,6 +1027,33 @@ const renderProd=()=>{
   $("prod").innerHTML=h};
 $("prod").addEventListener("click",e=>{const c=e.target.closest(".pc");if(!c)return;const b=e.target.closest("[data-s]");if(b){pset(c.dataset.k,{s:+b.dataset.s});renderProd();if(+b.dataset.s===5)toast("Marked as delivered")}else if(e.target.closest("[data-o]")){open=c.dataset.k;render()}});
 $("prod").addEventListener("change",e=>{const c=e.target.closest(".pc");if(c&&e.target.matches("[data-f]")){pset(c.dataset.k,{f:e.target.value});renderProd()}});
+/* ---------- calendar ---------- */
+let calM=new Date();calM.setDate(1);
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const renderCal=()=>{const ev={},addE=(d,c,t,k)=>{if(d&&DATE_RE.test(d))(ev[d]=ev[d]||[]).push({c,t,k})};
+  items.filter(i=>i.ty!=="chat"&&i.st!=="lost").forEach(i=>{const n=i.nm||i.em||"Client";if(i.st==="booked"||i.st==="replied")addE(i.wd,"w","💍 "+n,i.k);
+    if(i.st!=="archived")addE(i.dl,"d","⏰ "+n,i.k);if(i.st==="booked"&&!i.dl&&i.fr&&(i.ps||0)<5)addE(addDays(i.fr,TURN),"p","🎬 "+n,i.k)});
+  const y=calM.getFullYear(),m=calM.getMonth(),first=new Date(y,m,1),off=(first.getDay()+6)%7,today=ymd(new Date());
+  let h='<div class="chd"><h3>'+first.toLocaleDateString(undefined,{month:"long",year:"numeric"})+'</h3><button class="btn ghost sm" data-c="-1" aria-label="Previous month">‹</button><button class="btn ghost sm" data-c="0">Today</button><button class="btn ghost sm" data-c="1" aria-label="Next month">›</button></div><div class="cg">'+["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>'<div class="h">'+d+'</div>').join("");
+  for(let n=0;n<42;n++){const d=new Date(y,m,1-off+n),k=ymd(d),e=ev[k]||[];h+='<div class="cd'+(d.getMonth()!==m?" o":"")+(k===today?" t":"")+'"><b>'+d.getDate()+'</b>'+e.map(x=>'<button type="button" class="ev '+x.c+'" data-k="'+esc(x.k)+'" title="'+esc(x.t)+'">'+esc(x.t)+'</button>').join("")+'</div>'}
+  $("cal").innerHTML=h+'</div><div class="lg"><span><i style="background:var(--info)"></i>Wedding</span><span><i style="background:var(--warn)"></i>Deadline</span><span><i style="background:var(--ok)"></i>Project due</span></div>'};
+const DATE_RE=/^\d{4}-\d{2}-\d{2}$/;
+$("cal").addEventListener("click",e=>{const c=e.target.closest("[data-c]");if(c){const v=+c.dataset.c;if(v)calM.setMonth(calM.getMonth()+v);else{calM=new Date();calM.setDate(1)}renderCal();return}const b=e.target.closest(".ev");if(b){open=b.dataset.k;render()}});
+/* ---------- clients ---------- */
+const renderCli=()=>{const inv=jget("adminInv",[]),g={};
+  items.filter(i=>i.ty!=="chat").forEach(i=>{const key=(i.em||i.nm||"").toLowerCase().trim();if(!key)return;(g[key]=g[key]||[]).push(i)});
+  const rows=Object.values(g).map(l=>{l.sort((a,b)=>b.ts-a.ts);const ks=new Set(l.map(x=>x.k));return{l,nm:l.find(x=>x.nm)?.nm||l[0].em,em:l.find(x=>x.em)?.em||"",bk:l.filter(x=>x.st==="booked"||x.st==="archived").length,
+    paid:inv.filter(x=>x.status==="paid"&&ks.has(x.k)).reduce((t,x)=>t+(+x.total||0),0)}}).sort((a,b)=>b.l.length-a.l.length||b.paid-a.paid);
+  $("cli").innerHTML=rows.length?'<div class="pj">'+rows.map(r=>'<div class="pc"><h3>'+esc(r.nm)+(r.l.length>1?' <small>· repeat client</small>':'')+'</h3><small>'+esc(r.em)+'</small><div class="prow" style="margin-top:.5rem"><span>'+r.l.length+' inquir'+(r.l.length>1?"ies":"y")+'</span><span>'+r.bk+' booked</span><span>'+esc(money(r.paid))+' paid</span></div><div class="pst">'+r.l.map(x=>'<button type="button" data-k="'+esc(x.k)+'">'+esc(nice(new Date(x.ts).toISOString().slice(0,10)))+' · '+esc(LBL[x.st]||x.st)+'</button>').join("")+'</div></div>').join("")+'</div>':'<div class="empty">No clients yet.</div>'};
+$("cli").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b){open=b.dataset.k;render()}});
+/* ---------- revenue (top of Insights) ---------- */
+const renderRev=()=>{const inv=jget("adminInv",[]),now=new Date(),mo=[];
+  for(let n=5;n>=0;n--){const d=new Date(now.getFullYear(),now.getMonth()-n,1);mo.push({k:ymd(d).slice(0,7),l:d.toLocaleDateString(undefined,{month:"short"}),v:0})}
+  inv.filter(x=>x.status==="paid").forEach(x=>{const m=mo.find(z=>z.k===(x.date||"").slice(0,7));if(m)m.v+=+x.total||0});
+  const max=Math.max(1,...mo.map(z=>z.v)),unpaid=inv.filter(x=>x.status==="sent").reduce((t,x)=>t+(+x.total||0),0),qs=items.filter(i=>(i.st==="booked"||i.st==="archived")&&i.q>0).map(i=>i.q),avg=qs.length?qs.reduce((a,b)=>a+b,0)/qs.length:0;
+  const el=document.createElement("div");el.className="rv";
+  el.innerHTML='<h3 class="sech">Money</h3><div class="pkp"><div><b>'+esc(money(mo[5].v))+'</b><small>Paid this month</small></div><div><b>'+esc(money(unpaid))+'</b><small>Unpaid invoices</small></div><div><b>'+esc(money(avg))+'</b><small>Average booked quote</small></div></div><div class="bars">'+mo.map(z=>'<div><span style="height:'+Math.round(z.v/max*100)+'px" title="'+esc(money(z.v))+'"></span>'+z.l+'</div>').join("")+'</div>';
+  $("dash").prepend(el)};
 /* auto-lock after 30 minutes of no activity */
 let idleT;const idle=()=>{clearTimeout(idleT);idleT=setTimeout(()=>{if(tok){$("out").click();showLogin("Locked after 30 minutes of inactivity.")}},18e5)};
 ["pointerdown","keydown","scroll","visibilitychange"].forEach(ev=>addEventListener(ev,idle,{passive:true}));idle();
