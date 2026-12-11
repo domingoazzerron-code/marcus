@@ -125,7 +125,7 @@ const msg=$("bmsg"),btn=$("bsend"),TO="marcusweddingstudio@gmail.com",SEND=CFG.f
 btn.textContent=SEND;
 document.documentElement.classList.add("pg-c");
 /* Remember a half-finished form in this browser until it is sent */
-const KEY="briefDraft",ids=["bn","bln","bco","bw","be","bs","bm","bh"];
+const KEY="briefDraft",ids=["bn","bln","bco","bw","be","bs","bm","bh","bwhen"];
 try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(o&&typeof o==="object")ids.forEach(i=>{if(typeof o[i]!=="string")return;const el=$(i);if(el.tagName==="SELECT"&&![...el.options].some(x=>x.value===o[i]))return;el.value=o[i]})}catch(e){}
 const save=()=>{try{const o={};ids.forEach(i=>{o[i]=$(i).value});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
 f.addEventListener("input",save);f.addEventListener("change",save);
@@ -140,10 +140,32 @@ const notes=()=>{try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(!o
  if(o.br)add("Reference film: "+o.br);
  m.value=text;save()}catch(e){}};
 /* A page loaded ahead of the click (prerender) must wait until it is shown, or the note isn't saved yet */
-if(document.prerendering)document.addEventListener("prerenderingchange",notes,{once:true});else notes();
-addEventListener("pageshow",e=>{if(e.persisted)notes()});
+if(document.prerendering)document.addEventListener("prerenderingchange",()=>{notes();sync()},{once:true});else notes();
+addEventListener("pageshow",e=>{if(e.persisted){notes();sync()}});
+/* One question at a time: option cards are built from the selects (which stay the source of truth), then the contact details come last */
+f.classList.add("qz-js");
+const steps=[...f.querySelectorAll(".qstep")],bar=$("qbar"),lab=$("qlab"),back=$("bback"),nxt=$("bnext"),srow=$("srow"),picks=[$("bs"),$("bwhen")],last=steps.length-1;
+const cards=picks.map((sel,i)=>{const box=document.createElement("div"),opts=[...sel.options].filter(o=>o.value&&!o.dataset.hide);box.className="qopts"+(opts.length>4?" two":"");box.setAttribute("role","group");box.setAttribute("aria-labelledby","qh"+i);
+ opts.forEach(o=>{const b=document.createElement("button"),t=document.createElement("span"),dot=document.createElement("i");b.type="button";b.className="qopt";b.dataset.v=o.value;b.setAttribute("aria-pressed","false");t.textContent=o.dataset.l||o.textContent;dot.setAttribute("aria-hidden","true");b.append(t,dot);box.appendChild(b)});
+ sel.classList.add("qsrc");sel.after(box);return box});
+const sync=()=>cards.forEach((box,i)=>box.querySelectorAll(".qopt").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===picks[i].value))));
+let cur=0,tm=0;
+const eq=()=>{const cs=steps.slice(0,last);cs.forEach(s=>s.style.minHeight="");let m=0;cs.forEach(s=>{const h=s.hidden;s.hidden=false;m=Math.max(m,s.offsetHeight);s.hidden=h});cs.forEach(s=>s.style.minHeight=m+"px")};
+const show=(n,focus)=>{cur=n;steps.forEach((s,i)=>s.hidden=i!==n);bar.style.width=(n+1)*100/steps.length+"%";lab.textContent="Step "+(n+1)+" of "+steps.length;
+ const has=n<last&&!!picks[n].value;back.hidden=n===0;nxt.hidden=n===last||(n===0&&!has);btn.hidden=n!==last;srow.hidden=n===0&&!has;srow.classList.toggle("one",n===0);
+ if(n<last){nxt.textContent=has?"Next":"Skip";nxt.classList.toggle("qskip",!has)}
+ home();sync();
+ if(focus){steps[n].querySelector(".qh").focus({preventScroll:true});if(f.getBoundingClientRect().top<90)f.scrollIntoView({block:"start",behavior:reduce?"auto":"smooth"});track("Brief Step",{step:n+1})}};
+f.addEventListener("click",e=>{const b=e.target.closest(".qopt");if(!b)return;const i=cards.indexOf(b.parentNode);if(i<0)return;
+ picks[i].value=b.dataset.v;picks[i].dispatchEvent(new Event("change",{bubbles:true}));sync();clearTimeout(tm);
+ if(i===cur)tm=setTimeout(()=>show(cur+1,true),reduce?120:450)});
+back.addEventListener("click",()=>{clearTimeout(tm);show(cur-1,true)});
+nxt.addEventListener("click",()=>{clearTimeout(tm);show(cur+1,true)});
+f.addEventListener("reset",()=>setTimeout(()=>{$("bmore").open=false;show(0)},0));
+if($("bco").value||$("bw").value)$("bmore").open=true;
 let started=false;f.addEventListener("focusin",()=>{if(!started){started=true;track("Brief Start")}});
-const subj=()=>($("bs").value||"Editing inquiry")+" from "+name();
+const topic=()=>/^Rush/.test($("bwhen").value)&&(!$("bs").value||$("bs").value==="New Project Inquiry")?"Rush Edit Request":$("bs").value;
+const subj=()=>(topic()||"Editing inquiry")+" from "+name();
 const name=()=>($("bn").value.trim()+" "+$("bln").value.trim()).trim();
 const site=()=>webLink($("bw").value.trim());
 /* Ready-made questionnaire link for this client; it arrives in your brief email only */
@@ -154,6 +176,7 @@ const personal=()=>{const u=new URL("project-details.html",location.href),q=new 
 const home=()=>{msg.classList.remove("at");msg.textContent="";$("srow").before(msg)};
 const fixed=()=>{if(msg.textContent)home()};
 f.addEventListener("input",fixed);f.addEventListener("change",fixed);enterMovesOn(f);
+show($("bn").value.trim()||$("be").value.trim()?last:0);eq();addEventListener("resize",eq);addEventListener("load",eq);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(eq);
 /* Thank-you pop-up, shown only after the form service confirms the brief was received */
 const pop=$("bdone");
 const thanks=(who,mail)=>{if(!pop||!pop.showModal)return;$("bdt").textContent="Thank you, "+who+"!";$("bde").textContent=mail;pop.showModal();pop.scrollTop=0};
@@ -165,9 +188,9 @@ const ok=()=>{["bn","bln","be","bt2"].forEach(i=>$(i).removeAttribute("aria-inva
  const m=$("be");if(!goodEmail(m))return bad(m,"Please add a valid email so we can reply.");
  if(!$("bt2").checked)return bad($("bt2"),"Please agree to the terms and conditions to continue.");
  return true};
-const build=()=>"Hi Marcus Wedding Studio,\n\nI'd like to book an edit.\n\n"+[["Name",name()],["Email",$("be").value.trim()],["Company",$("bco").value.trim()],["Website",site()],["Subject",$("bs").value],["Message",$("bm").value.trim()],["Heard about us from",$("bh").value]].filter(r=>r[1]).map(r=>r[0]+": "+r[1]).join("\n")+"\n\nThanks!";
+const build=()=>"Hi Marcus Wedding Studio,\n\nI'd like to book an edit.\n\n"+[["Name",name()],["Email",$("be").value.trim()],["Company",$("bco").value.trim()],["Website",site()],["Subject",topic()],["Timeline",$("bwhen").value],["Message",$("bm").value.trim()],["Heard about us from",$("bh").value]].filter(r=>r[1]).map(r=>r[0]+": "+r[1]).join("\n")+"\n\nThanks!";
 const mailto=()=>"mailto:"+TO+"?subject="+encodeURIComponent(subj())+"&body="+encodeURIComponent(build());
-const payload=()=>{const o={name:name(),first_name:$("bn").value.trim(),last_name:$("bln").value.trim(),email:$("be").value.trim(),company:$("bco").value.trim(),website:site(),heard_from:$("bh").value,topic:$("bs").value,message:$("bm").value.trim(),project_details_link:personal(),_subject:subj()};
+const payload=()=>{const o={name:name(),first_name:$("bn").value.trim(),last_name:$("bln").value.trim(),email:$("be").value.trim(),company:$("bco").value.trim(),website:site(),heard_from:$("bh").value,topic:topic(),timeline:$("bwhen").value,message:$("bm").value.trim(),project_details_link:personal(),_subject:subj()};
  if(CFG.formKey){o.access_key=CFG.formKey;o.subject=o._subject}
  return Object.fromEntries(Object.entries(o).filter(([,v])=>v))};
 f.addEventListener("submit",async e=>{e.preventDefault();if(!ok())return;
