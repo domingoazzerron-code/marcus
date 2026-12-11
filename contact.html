@@ -49,6 +49,44 @@ html:has(#bdone[open]){overflow:hidden}
 #bdone .bd-btns{display:grid;gap:.6rem;margin-top:1.6rem}
 #bdone .bd-btns .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:3.1rem;margin:0}
 #bdone .bd-btns [hidden]{display:none}
+.qz [hidden]{display:none!important}
+.qz .pp{display:grid;gap:.6rem}
+.qz .pp p{margin:0;font-size:.72rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.qz .pbar{height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.qz .pbar span{display:block;height:100%;width:25%;border-radius:4px;background:linear-gradient(90deg,var(--brass),var(--accent));transition:width .6s var(--ease)}
+.qz .qstep{display:grid;gap:1.1rem;min-width:0;padding-top:.3rem}
+.qz.qz-js .qstep:not([hidden]){animation:qin .45s var(--ease)}
+@keyframes qin{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+.qz .qh{margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(1.6rem,1.35rem + 1vw,1.95rem);line-height:1.15;letter-spacing:-.02em;outline:none}
+.qz.qz-js select.qsrc{display:none!important}
+.qz .qopts{display:grid;grid-template-columns:minmax(0,1fr);gap:.65rem}
+.qz .qopts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.qz .qopts.two .qopt:last-child:nth-child(odd){grid-column:1/-1}
+.qz .qopt{display:flex;align-items:center;justify-content:space-between;gap:.8rem;width:100%;min-height:3.5rem;padding:.8rem 1.05rem;border:1px solid color-mix(in srgb,var(--line) 85%,var(--ink));border-radius:14px;background:var(--bg);color:var(--ink);font:400 1rem/1.3 var(--f-body);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .3s var(--ease),background .3s var(--ease),transform .2s var(--ease)}
+.qz .qopt i{flex:none;display:grid;place-content:center;width:1.25rem;height:1.25rem;border:1.5px solid color-mix(in srgb,var(--muted) 75%,transparent);border-radius:50%;transition:background .25s var(--ease),border-color .25s var(--ease)}
+.qz .qopt i::after{content:"";width:.6rem;height:.32rem;border-left:2px solid var(--bg);border-bottom:2px solid var(--bg);rotate:-45deg;translate:0 -1px;scale:0;transition:scale .2s var(--ease)}
+@media(hover:hover){.qz .qopt:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}}
+.qz .qopt:active{transform:scale(.985)}
+.qz .qopt[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--bg))}
+.qz .qopt[aria-pressed="true"] i{background:var(--accent);border-color:var(--accent)}
+.qz .qopt[aria-pressed="true"] i::after{scale:1}
+.qz .qopt:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:2px}
+.qz .qtwo{display:grid;grid-template-columns:minmax(0,1fr);gap:1.15rem}
+@media(min-width:34rem){.qz .qtwo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.qz .qmore{display:grid;gap:1.15rem}
+.qz .qmore summary{cursor:pointer;list-style:none;width:max-content;max-width:100%;font-size:.9rem;font-weight:500;color:var(--muted);padding:.2rem 0;display:flex;align-items:center;gap:.5rem}
+.qz .qmore summary::-webkit-details-marker{display:none}
+.qz .qmore summary::before{content:"+";display:inline-grid;place-items:center;width:1.25rem;height:1.25rem;border:1px solid var(--line);border-radius:50%;font-size:.95rem;line-height:1;transition:rotate .25s var(--ease)}
+.qz .qmore[open] summary::before{rotate:45deg}
+.qz .qmore summary small{font-weight:400}
+.qz .qmore summary:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:3px;border-radius:6px}
+.qz .qmore[open] summary{margin-bottom:.15rem}
+form.brief.qz .row{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}
+form.brief.qz .row.one{grid-template-columns:minmax(0,1fr)}
+form.brief.qz .row .btn.qskip{background:transparent;border-color:transparent;box-shadow:none;color:var(--muted);font-weight:500;text-decoration:underline;text-underline-offset:4px}
+@media(hover:hover){form.brief.qz .row .btn.qskip:hover{background:transparent;border-color:transparent;box-shadow:none;transform:none;color:var(--ink)}}
+.qz select#bh{margin-top:.1rem}
+@media(prefers-reduced-motion:reduce){.qz.qz-js .qstep:not([hidden]){animation:none}.qz .pbar span,.qz .qopt,.qz .qopt i,.qz .qopt i::after{transition:none}}
 </style>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}],"prerender":[{"where":{"href_matches":"/*"},"eagerness":"conservative"}]}</script>
 <link rel="stylesheet" href="css/sidebar.css?v=20261206a">
@@ -71,20 +109,36 @@ html:has(#bdone[open]){overflow:hidden}
 <h1>Start your brief</h1>
 <p class="lead">Tell us a little about your project. We reply within one business day with your project details form.</p>
 </div>
-<form class="brief rv" id="qb" aria-labelledby="qbt" novalidate style="--d:120ms">
+<form class="brief qz rv" id="qb" aria-labelledby="qbt" novalidate style="--d:120ms">
 <h3 class="sr" id="qbt" aria-level="2" role="heading">Contact form</h3>
+<div class="pp"><p id="qlab" aria-live="polite">Step 1 of 3</p><div class="pbar" aria-hidden="true"><span id="qbar"></span></div></div>
+<div class="qstep" data-s="0">
+<h3 class="qh" id="qh0" tabindex="-1">What do you need?</h3>
+<select id="bs" name="topic" aria-label="What do you need?"><option value="" selected>Subject</option><option value="New Project Inquiry" data-l="A new wedding edit">New Project Inquiry</option><option value="Rush Edit Request" data-hide="1">Rush Edit Request</option><option value="Pricing Inquiry" data-l="A pricing question">Pricing Inquiry</option><option value="Other" data-l="Something else">Other</option></select>
+</div>
+<div class="qstep" data-s="1" hidden>
+<h3 class="qh" id="qh1" tabindex="-1">When do you need it?</h3>
+<select id="bwhen" name="timeline" aria-label="When do you need it?"><option value="" selected>Timeline</option><option>Rush, under a week</option><option>Within 2 weeks</option><option>Within a month</option><option>No rush, just planning</option></select>
+</div>
+<div class="qstep" data-s="2" hidden>
+<h3 class="qh" id="qh2" tabindex="-1">Where should we send your reply?</h3>
+<div class="qtwo">
 <input type="text" id="bn" enterkeyhint="next" name="first_name" placeholder="First Name" aria-label="First Name" autocomplete="given-name" autocapitalize="words" aria-describedby="bmsg" required>
 <input type="text" id="bln" enterkeyhint="next" name="last_name" placeholder="Last Name" aria-label="Last Name" autocomplete="family-name" autocapitalize="words" aria-describedby="bmsg" required>
+</div>
+<input type="email" id="be" enterkeyhint="next" name="email" placeholder="Enter email" aria-label="Email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="bmsg" required>
+<textarea id="bm" name="message" rows="4" placeholder="Anything we should know (optional)" aria-label="Message"></textarea>
+<select id="bh" name="heard_from" aria-label="How did you hear about us?"><option value="" selected>How did you hear about us?</option><option>Instagram</option><option>Facebook</option><option>Google search</option><option>YouTube</option><option>Another videographer</option><option>Friend or referral</option><option>Other</option></select>
+<details class="qmore" id="bmore"><summary>Add company details <small>(optional)</small></summary>
+<div class="qtwo">
 <input type="text" id="bco" enterkeyhint="next" name="company" placeholder="Company Name" aria-label="Company Name" autocomplete="organization">
 <input type="text" id="bw" enterkeyhint="next" name="website" placeholder="Company Website" aria-label="Company Website" inputmode="url" autocomplete="url" autocapitalize="off" autocorrect="off" spellcheck="false">
-<input type="email" id="be" enterkeyhint="next" name="email" placeholder="Enter email" aria-label="Email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="bmsg" required>
-<select id="bs" name="topic" aria-label="Subject"><option value="" selected>Subject</option><option>New Project Inquiry</option><option>Rush Edit Request</option><option>Pricing Inquiry</option><option>Other</option></select>
-<textarea id="bm" name="message" rows="4" placeholder="Anything we should know" aria-label="Message"></textarea>
-<select id="bh" name="heard_from" aria-label="How did you hear about us?"><option value="" selected>How did you hear about us?</option><option>Instagram</option><option>Facebook</option><option>Google search</option><option>YouTube</option><option>Another videographer</option><option>Friend or referral</option><option>Other</option></select>
+</div></details>
 <label class="agree"><input type="checkbox" id="bt2" aria-describedby="bmsg"><span>I have read and agree with your <a class="linkbtn" href="terms.html" target="_blank" rel="noopener">terms and conditions</a></span></label>
 <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+</div>
 <p id="bmsg" role="status"></p>
-<div class="row" id="srow"><button class="btn" type="submit" id="bsend">Send my brief</button></div>
+<div class="row" id="srow"><button class="btn ghost" type="button" id="bback" hidden>Back</button><button class="btn" type="button" id="bnext" hidden>Next</button><button class="btn" type="submit" id="bsend" hidden>Send my brief</button></div>
 <p class="form-note">We only use your details to reply and plan your project. Getting footage ready? Read <a href="how-to-prep-wedding-footage-for-an-editor.html">how to prep it</a>.</p>
 </form>
 </div>
@@ -120,7 +174,7 @@ html:has(#bdone[open]){overflow:hidden}
 <button class="btn ghost" type="button" id="pvc">Close</button>
 </div></dialog>
 <script src="js/config.js?v=20261130d"></script>
-<script src="js/site.js?v=20261205a"></script>
+<script src="js/site.js?v=20261211b"></script>
 <script src="js/sidebar.js?v=20261206a"></script>
 <script src="js/fx.js?v=20261206a" defer></script><script defer src="js/voice.js?v=20261203b"></script><script defer src="js/chat.js?v=20261206a"></script>
 <div id="page-ready" hidden></div>
