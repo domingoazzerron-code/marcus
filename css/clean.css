@@ -1,0 +1,162 @@
+/* clean.css — loaded last. Removes decorative lines, shadows, gradients and pills.
+   Delete this file (and its <link> tags) to go back to the previous look. */
+:root{--sec:clamp(5rem,11vw,9rem)}
+/* 1. dividers and lines */
+html body .words,
+html body .contact,
+html body .faq,
+html body .pf-sec,
+html body .pcta,
+html body .foot,
+html body .f-base,
+html body .more,
+html body .sb-ft,
+html body .site,
+html body .site.scrolled,
+html body .pf-jump,
+html body .pf-jump.is-stuck,
+html body .faq details,
+html body .faq-qs,
+html body .q3,
+html body .q3-i,
+html body .q3-i+.q3-i,
+html body .abx-stats>div,
+html body .abx-stats>div:nth-child(even),
+html body .abx-stats>div:nth-child(n+3),
+html body .wf li,
+html body .ptrust,
+html body .abt-more,
+html body .spec,
+html body .spec>div,
+html body .feat li,
+html body .note,
+html body .pay,
+html body .abt>.abt-close,
+html body .qs blockquote,
+html body .pkg-c,
+html body .peek-front{border:0;box-shadow:none}
+html body .pricing>.wrap,
+html body .portfolio>.wrap{background-image:none}
+html body .brief::before,
+html body .pnote::before,
+html body .peek-back::before,
+html body .wf::before,
+html body .wf::after,
+html body .wf li::before,
+html body .faq-dot{display:none}
+html body .wf{padding-left:0}
+
+/* 2. cards: flat tint instead of border + shadow */
+html body .gcard,
+html body .pnote,
+html body .kw-card,
+html body .kw-feature,
+html body .mail-card,
+html body .pkg,
+html body .bp-opt,
+html body .bp-card,
+html body .next,
+html body .pbox,
+html body .brief,
+html body .m-strip,
+html body .fe-card,
+html body .peek-back{border-color:transparent;box-shadow:none;background-image:none}
+html body .brief,
+html body .pbox,
+html body .next{background-color:var(--card)}
+html body .m-strip{border:0;border-radius:0;background:none;padding-left:0;padding-right:0}
+html body .film,
+html body .film.mini,
+html body .feature,
+html body .pf-grid .film,
+html body .bp-sum,
+html body .bp-bar,
+html body .peek-back,
+html body .peek.open .peek-back,
+html body .peek:hover .peek-front,
+html body .peek.open .peek-front,
+html body .ab-photo,
+html body .abx-flow .abx-ph,
+html body .brief,
+html body .pbox{box-shadow:none}
+html body .film,
+html body .film:hover{background-image:none;background-color:var(--card)}
+html body .bp-opt:has(.bp-in:checked),
+html body .bp-card:has(.bp-sel[aria-pressed="true"]){box-shadow:none;background:color-mix(in srgb,var(--ink) 8%,var(--card))}
+html body .btn.ghost,
+html body .theme,
+html body .menu,
+html body .ctl>button,
+html body .pnav button,
+html body .dtxt button,
+html body .abx-btn,
+html body .fbtn,
+html body .pf-pill{border-color:transparent;background:var(--card)}
+html body .fbtn[aria-pressed="true"],
+html body .pf-pill.is-on{background:var(--ink);color:var(--bg)}
+html body .film:hover,
+html body .gcard:hover,
+html body .mail-card:hover,
+html body .kw-card:hover,
+html body .kw-feature:hover,
+html body .feat li:hover,
+html body .ab-m:hover,
+html body .abx-tags li:hover,
+html body .pnote:hover,
+html body .btn:hover{transform:none;translate:none;box-shadow:none}
+
+/* 3. fewer pills */
+html body .abx-tags li,
+html body .gtag,
+html body .qs .rc,
+html body .fe-chip,
+html body .pf-pill,
+html body .fbtn,
+html body .stp-time,
+html body .peek .badge,
+html body .promise li,
+html body .pex{border-radius:8px}
+html body .abx-tags li,
+html body .gtag,
+html body .qs .rc,
+html body .fe-chip,
+html body .stp-time{border-color:transparent;background:var(--card)}
+html body .chead .gr{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink)}
+html body .ts-bgl{display:none}
+html body .ts-stage{border-color:transparent}
+html body .sb,
+html body dialog.sb-sr{border-color:transparent;box-shadow:0 12px 32px -20px rgba(0,0,0,.35)}
+
+/* 4. eyebrows only where they help */
+html body .eyebrow{display:none}
+html body .s-copy .eyebrow{display:block}
+
+/* 5. sections that stand apart by tint and space, not lines */
+html body .words{background:var(--card)}
+html body .q3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2rem,5vw,3.5rem) clamp(2rem,5vw,4rem);margin-top:clamp(2rem,5vw,3.5rem)}
+html body .q3-i,html body .q3-i:first-child,html body .q3-i:last-child{padding:0}
+html body .q3-big{grid-column:1/-1}
+html body .q3-big blockquote{font-size:clamp(1.9rem,1.1rem + 3.2vw,3.5rem);line-height:1.15;letter-spacing:-.02em;max-width:24ch;font-weight:300}
+html body .q3-i:not(.q3-big) blockquote{font-size:clamp(1.15rem,1.05rem + .5vw,1.4rem);line-height:1.4}
+html body .q3-who{margin-top:1.25rem;padding-top:0}
+@media(max-width:700px){html body .q3{grid-template-columns:minmax(0,1fr)}}
+
+html body .wf li{grid-template-columns:minmax(0,1fr) auto;padding:clamp(1.1rem,2.6vw,1.6rem) 0}
+@media(max-width:640px){html body .wf li{grid-template-columns:minmax(0,1fr)}html body .wf-t{grid-column:1;justify-self:start;margin-top:.4rem}}
+
+html body .faq details{background:var(--card);border-radius:14px;padding:0 1.25rem;margin:0 0 .5rem}
+html body .faq summary{padding:1.15rem 2rem 1.15rem 0}
+html body .faq-qs{margin-left:0;padding-left:0}
+html body .faq details p{margin-bottom:0;padding-bottom:1.25rem}
+html body .faq-flow{gap:clamp(2.25rem,5vw,3.25rem)}
+
+html body .abx-stats{gap:clamp(1.5rem,4vw,2.5rem)}
+html body .abx-stats>div{padding-left:0;padding-right:0}
+html body .site{background:color-mix(in srgb,var(--bg) 94%,transparent)}
+html body .foot{padding-top:clamp(3rem,7vw,5rem)}
+
+/* about section leftovers */
+html body .abx-stats{border:0}
+html body .abx-sub::after,html body .abx-ph::after{display:none}
+html body .abx-flow .abx-ph,html body .abx-ph{box-shadow:none}
+html body .abx-tags li::before{display:none}

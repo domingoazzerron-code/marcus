@@ -40,7 +40,7 @@ var sections=[
  {k:"faq",l:"FAQ",id:"faq",d:"Answers to common questions",w:"faq questions answers help turnaround revisions"}
 ];
 var extra=[
- {k:"mail",l:"Start your brief",h:"contact.html",type:"Page",d:"Tell us about your project",w:"brief quote start project test edit free order new"},
+ {k:"mail",l:"work with me",h:"contact.html",type:"Page",d:"Tell us about your project",w:"brief quote start project test edit free order new"},
  {k:"guide",l:"How much does wedding video editing cost?",h:"how-much-does-wedding-video-editing-cost.html",type:"Guide",d:"Starting prices and how to compare quotes",w:"guide cost price pricing how much rates quote editing article blog"},
  {k:"guide",l:"How to outsource wedding video editing",h:"how-to-outsource-wedding-video-editing.html",type:"Guide",d:"A practical guide for videographers",w:"guide outsource outsourcing editor hire article blog"},
  {k:"guide",l:"How to prep wedding footage for an editor",h:"how-to-prep-wedding-footage-for-an-editor.html",type:"Guide",d:"Get your footage ready before you send it",w:"guide prep prepare footage organize files editor article blog"}
@@ -70,7 +70,7 @@ aside.innerHTML=
   '<button class="sb-close" id="sbClose" type="button" aria-label="Close menu">'+svg("x")+'</button>'+
  '</div>'+
  '<button class="sb-i sb-search" id="sbOpen" type="button" aria-haspopup="dialog" aria-label="Search the site" data-tip="Search"><span class="sb-ic">'+svg("search")+'</span><span class="sb-tx">Search</span><kbd>'+(mac?"\u2318K":"Ctrl K")+'</kbd></button>'+
- '<a class="sb-i sb-cta" href="contact.html" data-tip="Start your brief" data-ev="CTA Click" data-label="Sidebar: Start your brief"><span class="sb-ic">'+svg("mail")+'</span><span class="sb-tx">Start your brief</span></a>'+
+ '<a class="sb-i sb-cta" href="contact.html" data-tip="work with me" data-ev="CTA Click" data-label="Sidebar: Start your brief"><span class="sb-ic">'+svg("mail")+'</span><span class="sb-tx">work with me</span></a>'+
  '<div class="sb-nav" role="navigation" aria-label="Primary">'+
   '<div class="sb-lbl" aria-hidden="true"><span>Pages</span></div>'+
   pages.filter(function(p){return p.k!=="mail"&&p.k!=="guide"}).concat(pages.filter(function(p){return p.k==="mail"})).map(function(p){return link(p)}).join("")+

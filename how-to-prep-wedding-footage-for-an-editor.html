@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Hanken+Grotesk:wght@400;500;600&display=swap">
 <script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)})()</script>
-<link rel="stylesheet" href="css/guide.css?v=20261205a">
+<link rel="stylesheet" href="css/guide.css?v=20261219b">
 
 <link rel="stylesheet" href="css/transitions.css?v=20261130d"><script src="js/transitions.js?v=20261130d"></script>
 <link rel="expect" href="#page-ready" blocking="render">
@@ -75,5 +75,6 @@
 <script>document.addEventListener("click",function(e){if(!e.target.closest("[data-test]"))return;try{var o=JSON.parse(localStorage.getItem("briefDraft")||"{}")||{};o.brq="Test edit (30-60 sec)";localStorage.setItem("briefDraft",JSON.stringify(o))}catch(x){}},true)</script>
 <div id="page-ready" hidden></div>
 <script>(function(){var b=document.getElementById("theme"),r=document.documentElement,mq=matchMedia("(prefers-color-scheme:dark)");function cur(){var t=r.getAttribute("data-theme");return t==="dark"||t==="light"?t:(mq.matches?"dark":"light")}function apply(t){r.setAttribute("data-theme",t);b.setAttribute("aria-label",t==="dark"?"Switch to light mode":"Switch to dark mode");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dark"?"#0D0D0D":"#F5F5F3"}apply(cur());b.addEventListener("click",function(){var t=cur()==="dark"?"light":"dark";apply(t);try{localStorage.setItem("theme",t)}catch(e){}})})()</script>
+<script defer src="js/cursor-fx.js?v=20261220a"></script>
 </body>
 </html>

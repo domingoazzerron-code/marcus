@@ -29,7 +29,7 @@
 .stp-time svg{flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.65}
 .stp-r{display:grid;gap:1px;margin:0;border-radius:14px;overflow:hidden;background:var(--line);align-self:start}
 .stp-r>div{padding:1.15rem 1.3rem 1.3rem;background:var(--bg)}
-.stp-r dt{margin:0 0 .55rem;font:600 .75rem/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.stp-r dt{margin:0 0 .55rem;font:600 0.75rem/1 var(--f-body);letter-spacing:.03em;text-transform:lowercase;color:var(--muted)}
 .stp-r dd{margin:0;font-size:1rem;line-height:1.75}
 .stp-r a{color:var(--accent);font-weight:600;text-underline-offset:3px}
 .ic{display:inline-flex;align-items:center;vertical-align:middle;height:1.6em;padding:0 .55em;margin:0 .1em;border-radius:.5em;background:#fff;border:1px solid rgba(0,0,0,.1);transform:translateY(-.06em);white-space:nowrap}
